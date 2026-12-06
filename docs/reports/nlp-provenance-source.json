@@ -1,0 +1,123 @@
+{
+  "revision_status": 200,
+  "revision": {
+    "sha": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+    "createdAt": "2022-03-02T23:29:04.000Z",
+    "lastModified": "2026-10-12T09:04:17.000Z",
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "config.json",
+      "flax_model.msgpack",
+      "model.safetensors",
+      "pytorch_model.bin",
+      "special_tokens_map.json",
+      "tf_model.h5",
+      "tokenizer_config.json",
+      "vocab.txt"
+    ]
+  },
+  "commits_status": 200,
+  "commits": [
+    {
+      "id": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+      "title": "Add copyright holder notice",
+      "date": "2026-10-12T09:04:17.000Z"
+    },
+    {
+      "id": "2f829913942c0144ed7b1cb8bcdad3bf8494c3b4",
+      "title": "Add safetensors weights and finance tag",
+      "date": "2026-10-12T08:14:38.000Z"
+    },
+    {
+      "id": "39fddf3422cafe65ffd80a12b729a4317c4e1755",
+      "title": "Lead with model information, move license terms to the end",
+      "date": "2026-10-12T08:00:40.000Z"
+    },
+    {
+      "id": "2fd80b3d71558df93148f390cf5daadf151dd9cf",
+      "title": "Add license terms and usage disclaimers",
+      "date": "2026-10-12T07:50:10.000Z"
+    },
+    {
+      "id": "4556d13015211d73dccd3fdd39d39232506f3e43",
+      "title": "Update README.md",
+      "date": "2023-05-23T12:43:35.000Z"
+    },
+    {
+      "id": "54bddcea2cca580dd1df6a88d33242dcf4c61a71",
+      "title": "Update README.md",
+      "date": "2022-10-02T20:55:58.000Z"
+    },
+    {
+      "id": "6fb22e625407031b618804e3f4a9b23d8df18134",
+      "title": "Update README.md",
+      "date": "2022-10-02T20:44:53.000Z"
+    },
+    {
+      "id": "1f29c7221f73062a9858d1e09e6bcc86d155203f",
+      "title": "Update README.md",
+      "date": "2022-10-02T20:44:07.000Z"
+    },
+    {
+      "id": "5ea63b3d0c737ad6f06e061d9af36b1f7bbd1a4b",
+      "title": "Add TF weights (#2)",
+      "date": "2022-06-03T06:34:37.000Z"
+    },
+    {
+      "id": "661ebe853a9b7c340782ebcd2e7c220839f9d67f",
+      "title": "Update README.md",
+      "date": "2021-07-05T08:50:51.000Z"
+    },
+    {
+      "id": "e0a9afa4203ff000dcad7689508213d6b84f0920",
+      "title": "Update README.md",
+      "date": "2021-07-05T08:50:09.000Z"
+    },
+    {
+      "id": "1e0cb46f5799a028f6df335abf2437b74a6c0ba8",
+      "title": "Update README.md",
+      "date": "2021-07-05T08:48:30.000Z"
+    },
+    {
+      "id": "02aac5de1865df6f054cc84110ecc2847f2ec409",
+      "title": "upload flax model",
+      "date": "2021-05-18T21:54:10.000Z"
+    },
+    {
+      "id": "4794c7bee6b6cc4b150b22dd2afb89bcedc567a8",
+      "title": "allow flax",
+      "date": "2021-05-18T21:53:53.000Z"
+    },
+    {
+      "id": "0b25586221efa26d70ce760da350194146c3e1ec",
+      "title": "Update README.md",
+      "date": "2020-12-24T13:58:53.000Z"
+    },
+    {
+      "id": "6f8b7ad1d5e8c0ecbad4718c21c8687a6a292086",
+      "title": "Update README.md",
+      "date": "2020-12-24T13:02:57.000Z"
+    },
+    {
+      "id": "9da7f98ee6a18d139b7d95b2017b283c74048e83",
+      "title": "Update README.md",
+      "date": "2020-12-24T13:01:14.000Z"
+    },
+    {
+      "id": "a677990aaa7e6db63d673786a74d575cc071522e",
+      "title": "Update README.md",
+      "date": "2020-12-24T13:00:44.000Z"
+    },
+    {
+      "id": "268ccdd02c757f8b61c8c628095052572fae65fe",
+      "title": "Update README.md",
+      "date": "2020-12-24T13:00:13.000Z"
+    },
+    {
+      "id": "91f315a3688b6686ecdd9f96ecd557d382ac88f3",
+      "title": "Update README.md",
+      "date": "2020-12-24T12:57:24.000Z"
+    }
+  ]
+}

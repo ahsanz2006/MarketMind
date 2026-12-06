@@ -1,0 +1,96 @@
+{
+  "checked_at": "2026-12-06 12:48:02.821993+00:00",
+  "sec_identification_configured": true,
+  "contact_redacted": true,
+  "requests": [
+    {
+      "endpoint": "companyfacts",
+      "success": true,
+      "valid_json": true,
+      "headers": {
+        "user_agent_present": true,
+        "accept_encoding": "gzip, deflate"
+      },
+      "raw_file": "Data/raw/api/sec/2dd19cb235964daf8fdcf3e4accebf7c.json",
+      "cik": 320193,
+      "entity_name": "Apple Inc.",
+      "taxonomies": [
+        "dei",
+        "us-gaap",
+        "ffd"
+      ],
+      "us_gaap_concepts": 512
+    },
+    {
+      "endpoint": "submissions",
+      "success": true,
+      "valid_json": true,
+      "headers": {
+        "user_agent_present": true,
+        "accept_encoding": "gzip, deflate"
+      },
+      "raw_file": "Data/raw/api/sec/98b2cc2ff6b24e24ab39758b12ce3e77.json",
+      "cik": "0000320193",
+      "entity_name": "Apple Inc.",
+      "forms": [
+        "10-K",
+        "10-Q",
+        "144",
+        "144/A",
+        "25",
+        "25-NSE",
+        "3",
+        "3/A",
+        "4",
+        "4/A",
+        "424B2",
+        "5",
+        "8-A12B",
+        "8-K",
+        "8-K/A",
+        "CERT",
+        "CERTNYS",
+        "CORRESP",
+        "DEF 14A",
+        "DEFA14A",
+        "FWP",
+        "IRANNOTICE",
+        "NO ACT",
+        "PX14A6G",
+        "PX14A6N",
+        "S-3ASR",
+        "S-8",
+        "S-8 POS",
+        "SC 13G",
+        "SC 13G/A",
+        "SCHEDULE 13G",
+        "SCHEDULE 13G/A",
+        "SD",
+        "UPLOAD"
+      ],
+      "historical_files": 1
+    },
+    {
+      "endpoint": "ticker_map",
+      "success": true,
+      "valid_json": true,
+      "headers": {
+        "user_agent_present": true,
+        "accept_encoding": "gzip, deflate"
+      },
+      "raw_file": "Data/raw/api/sec/57398c8e0378482fbd8d3e71b67302bb.json",
+      "mapping_rows": 10341,
+      "aapl_cik": 320193
+    }
+  ],
+  "docker": {
+    "engine_reachable": true,
+    "version": "29.10.1",
+    "architecture": "aarch64",
+    "linux_vm_memory_bytes": 8319705088
+  },
+  "missing_private_configuration": [
+    "EQUITY_FINNHUB_API_KEY",
+    "EQUITY_FRED_API_KEY"
+  ]
+}

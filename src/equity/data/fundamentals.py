@@ -51,10 +51,13 @@ def normalize_facts(
     symbol: str,
     observed_at: datetime,
     accepted: dict[str, datetime] | None = None,
+    bank: bool = False,
 ) -> pl.DataFrame:
     accepted = accepted or {}
     records = []
     for metric, tags in TAGS.items():
+        if metric == "revenue" and bank:
+            tags = ["RevenuesNetOfInterestExpense"]
         unit = "USD/shares" if metric == "eps" else "USD"
         for priority, tag in enumerate(tags):
             units = payload.get("facts", {}).get("us-gaap", {}).get(tag, {}).get("units", {})

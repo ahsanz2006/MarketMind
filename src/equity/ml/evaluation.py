@@ -35,7 +35,8 @@ def evaluate_holdout(
         rank = None
         x, z = frame["expected_excess_return"].to_numpy(), frame["excess_return"].to_numpy()
         if len(frame) > 2 and np.std(x) > 0 and np.std(z) > 0:
-            rank = float(spearmanr(x, z).statistic)
+            candidate_rank = float(spearmanr(x, z).statistic)
+            rank = candidate_rank if np.isfinite(candidate_rank) else None
         ranking.append(
             {
                 "precision_at_k": float(selected["target"].to_numpy().mean()),

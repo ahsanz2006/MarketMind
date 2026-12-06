@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-12-06 13:54:59.924578+00:00",
+  "events_snapshot": "8d8570a2dc5745b6ad4d5ad153c9f512",
+  "bars_snapshot": "f0cc760106b04191900e272f514bc0bf",
+  "candidate_earnings_filings": 1454,
+  "included": 993,
+  "exclusions": {
+    "overlapping": 59,
+    "insufficient": 402
+  },
+  "windows": {
+    "1": {
+      "mean_car": 0.003342563227726757,
+      "median_car": 0.003267988341613158,
+      "issuer_cluster_95_interval": [
+        -0.0002631885055241836,
+        0.007027770995530697
+      ],
+      "events": 993,
+      "issuers": 19
+    },
+    "3": {
+      "mean_car": 0.0016023830267217819,
+      "median_car": 0.0005134763712169813,
+      "issuer_cluster_95_interval": [
+        -0.001677375528464463,
+        0.005104934690412326
+      ],
+      "events": 993,
+      "issuers": 19
+    },
+    "5": {
+      "mean_car": 0.0016513048339306335,
+      "median_car": -6.750883077804876e-05,
+      "issuer_cluster_95_interval": [
+        -0.0019500850075844282,
+        0.005963729806444471
+      ],
+      "events": 993,
+      "issuers": 19
+    },
+    "10": {
+      "mean_car": 0.0009015786806265615,
+      "median_car": 0.0005789347923923441,
+      "issuer_cluster_95_interval": [
+        -0.002214394494185478,
+        0.004320941582924177
+      ],
+      "events": 993,
+      "issuers": 19
+    },
+    "30": {
+      "mean_car": -7.153642454493702e-05,
+      "median_car": -0.0007939182781793899,
+      "issuer_cluster_95_interval": [
+        -0.0030791010352258902,
+        0.0037035501431980002
+      ],
+      "events": 993,
+      "issuers": 19
+    }
+  },
+  "abnormal_volume_ratio_5_median": 1.268281128811444,
+  "sector_relative": null,
+  "limitations": [
+    "SEC item 2.02 is verified filing metadata, not earliest IR release or verified narrative",
+    "Fixed survivor-selected watchlist",
+    "Adjusted historical vendor prices and filing-publication proxies",
+    "120-session pre-fit and 10-session gap; within-issuer 30-session post-window exclusion",
+    "Issuer cluster bootstrap has few clusters and does not eliminate cross-issuer date dependence",
+    "No point-in-time sector benchmark; no causal attribution or event impact predictor",
+    "Only pre-2024 outcomes examined; no new final-holdout tuning"
+  ]
+}

@@ -59,6 +59,79 @@ def selected(value: str) -> list[str]:
     return symbols
 
 
+@app.command("backup-database")
+def backup_database(
+    container: str,
+    key_file: Path = Path("var/backup-keys/local.key"),
+    destination: Path = Path("var/backups"),
+) -> None:
+    from equity.services.backup import backup
+
+    output({"encrypted_archive": str(backup(get_settings(), container, key_file, destination))})
+
+
+@app.command("restore-database")
+def restore_database(
+    container: str, archive: Path, database: str, key_file: Path = Path("var/backup-keys/local.key")
+) -> None:
+    from equity.services.backup import restore
+
+    restore(get_settings(), container, archive, key_file, database)
+    output({"database": database, "verified": True, "existing_database_overwritten": False})
+
+
+@app.command("retry-job")
+def retry_failed_job(name: str) -> None:
+    from sqlalchemy import select
+
+    from equity.services.db import JobRun
+
+    engine = make_engine(get_settings().database_url.get_secret_value())
+    try:
+        with sessions_for(engine).begin() as session:
+            row = session.scalar(
+                select(JobRun)
+                .where(JobRun.name == name)
+                .order_by(JobRun.started_at.desc())
+                .limit(1)
+                .with_for_update()
+            )
+            if row is None or row.status != "dead_letter":
+                raise typer.BadParameter("Latest job must be dead_letter")
+            row.detail = {**row.detail, "operator_retry_requested_at": str(datetime.now(UTC))}
+            row.status = "retry_requested"
+        output({"job": name, "retry_requested": True})
+    finally:
+        engine.dispose()
+
+
+@app.command("create-user")
+def create_user(username: str, admin: bool = False, password_stdin: bool = False) -> None:
+    """Trusted operator bootstrap; password is read privately, never from command arguments."""
+    import getpass
+    import sys
+
+    from pydantic import SecretStr
+
+    from equity.services.auth import AccountOut, Credentials, create_account
+
+    password = (
+        sys.stdin.readline().rstrip("\n")
+        if password_stdin
+        else getpass.getpass("Password (12+ characters): ")
+    )
+    settings = get_settings()
+    engine = make_engine(settings.database_url.get_secret_value())
+    try:
+        with sessions_for(engine)() as session:
+            account = create_account(
+                session, Credentials(username=username, password=SecretStr(password)), admin
+            )
+            output(AccountOut.model_validate(account).model_dump(mode="json"))
+    finally:
+        engine.dispose()
+
+
 @app.command()
 @heavy_work
 def profile() -> None:

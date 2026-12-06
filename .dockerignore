@@ -6,7 +6,9 @@ Data
 data
 var
 reference
-docs
+docs/**
+!docs/reports/
+!docs/reports/research-v2-results.json
 __pycache__
 .pytest_cache
 .mypy_cache

@@ -17,8 +17,16 @@ def quarterly_targets(quarters: pl.DataFrame, metric: str = "eps") -> pl.DataFra
     Fiscal indices must be supplied by the issuer calendar normalizer; do not infer FY from comparative
     SEC fy/fp labels. No annual-to-Q4 or basic-to-diluted EPS conversion is performed.
     """
-    if metric not in ("revenue", "net_income", "eps", "operating_income"):
-        raise ValueError("Supported quarterly metrics: revenue, net_income, eps, operating_income")
+    if metric not in (
+        "revenue",
+        "net_income",
+        "eps",
+        "operating_income",
+        "revenue_growth",
+        "net_income_growth",
+        "margin_change",
+    ):
+        raise ValueError("Unsupported reconciled quarterly objective")
     required = ["symbol", "fiscal_index", "first_release_at", f"{metric}_first_reported"]
     if not set(required).issubset(quarters.columns):
         raise ValueError("Reconciled fiscal indices and first-reported outcomes required")
@@ -37,20 +45,33 @@ def quarterly_targets(quarters: pl.DataFrame, metric: str = "eps") -> pl.DataFra
     ).height:
         raise ValueError("First releases must increase with issuer fiscal indices")
     value = f"{metric}_first_reported"
-    return q.with_columns(
-        pl.when(pl.col("fiscal_index").shift(-1).over("symbol") == pl.col("fiscal_index") + 1)
-        .then(pl.col(value).shift(-1).over("symbol"))
-        .alias(f"next_{metric}"),
-        pl.col("first_release_at").shift(-1).over("symbol").alias("next_release_at"),
-        pl.when(pl.col("fiscal_index").shift(4).over("symbol") == pl.col("fiscal_index") - 4)
-        .then(pl.col(value).shift(4).over("symbol"))
-        .alias(f"{metric}_lag4"),
-        # Next-quarter seasonal naive forecast uses the quarter three rows before the current one.
-        pl.when(pl.col("fiscal_index").shift(3).over("symbol") == pl.col("fiscal_index") - 3)
-        .then(pl.col(value).shift(3).over("symbol"))
-        .alias("seasonal_baseline"),
-        pl.col("first_release_at").dt.date().alias("session"),
-    ).with_columns(pl.col("next_release_at").dt.date().alias("label_end"))
+    # Calendar-key joins preserve a known prior-year quarter even when an intervening quarter is
+    # missing. Missing quarters are never synthesized, and next targets still require exact +1.
+    following = q.select(
+        "symbol",
+        (pl.col("fiscal_index") - 1).alias("fiscal_index"),
+        pl.col(value).alias(f"next_{metric}"),
+        pl.col("first_release_at").alias("next_release_at"),
+    )
+    lag4 = q.select(
+        "symbol",
+        (pl.col("fiscal_index") + 4).alias("fiscal_index"),
+        pl.col(value).alias(f"{metric}_lag4"),
+    )
+    seasonal = q.select(
+        "symbol",
+        (pl.col("fiscal_index") + 3).alias("fiscal_index"),
+        pl.col(value).alias("seasonal_baseline"),
+    )
+    return (
+        q.join(following, on=["symbol", "fiscal_index"], how="left", validate="1:1")
+        .join(lag4, on=["symbol", "fiscal_index"], how="left", validate="1:1")
+        .join(seasonal, on=["symbol", "fiscal_index"], how="left", validate="1:1")
+        .with_columns(
+            pl.col("first_release_at").dt.date().alias("session"),
+            pl.col("next_release_at").dt.date().alias("label_end"),
+        )
+    )
 
 
 def fit_earnings(

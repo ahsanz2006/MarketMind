@@ -1,10 +1,14 @@
+import logging
 import secrets
+import time
 from contextlib import asynccontextmanager
 from datetime import UTC, date, datetime, timedelta
 from typing import Annotated, Any
+from uuid import uuid4
 
 from fastapi import Depends, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import AwareDatetime
@@ -12,6 +16,18 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from equity.api.intelligence_schemas import (
+    CorporateEventOut,
+    FinancialForecastOut,
+    FinancialIndicatorsOut,
+    MacroOut,
+    NewsIntelligenceOut,
+    ProfileOut,
+    ReturnForecastOut,
+    SnapshotPage,
+    SnapshotQuery,
+    StatementOut,
+)
 from equity.api.schemas import (
     AlertOut,
     CompanyOut,
@@ -39,6 +55,18 @@ from equity.core.config import Settings, get_settings
 from equity.core.errors import EquityError
 from equity.domain.ledger import Transaction, replay
 from equity.domain.risk import RiskLimits, portfolio_risk
+from equity.services.auth import (
+    AccountOut,
+    Credentials,
+    RefreshRequest,
+    Tokens,
+    authenticate,
+    create_account,
+    login,
+    rate_limit,
+    refresh,
+    revoke_all,
+)
 from equity.services.db import (
     EXPECTED_SCHEMA_REVISION,
     Alert,
@@ -48,6 +76,7 @@ from equity.services.db import (
     sessions_for,
 )
 from equity.services.history import capture_valuation, history, performance
+from equity.services.holding_intelligence import ScenarioRequest
 from equity.services.portfolio import (
     append_transaction,
     create_portfolio,
@@ -75,18 +104,36 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         title="Equity Intelligence",
         version="0.1.0",
         lifespan=lifespan,
-        description="Local single-owner equity research and manual USD portfolio ledger. No trade execution.",
-        responses={status: {"model": ErrorOut} for status in (401, 404, 409, 413, 422, 503)},
+        description="Account-isolated equity research and manual USD portfolio ledger. No trade execution.",
+        responses={
+            status: {"model": ErrorOut} for status in (401, 403, 404, 409, 413, 422, 429, 503)
+        },
     )
     api.state.engine, api.state.factory = engine, factory
+
+    if config.cors_origins:
+        api.add_middleware(
+            CORSMiddleware,
+            allow_origins=config.cors_origins,
+            allow_credentials=False,
+            allow_methods=["GET", "POST", "PUT", "DELETE"],
+            allow_headers=["Authorization", "Content-Type"],
+            expose_headers=["X-Request-ID"],
+        )
 
     bearer = HTTPBearer(auto_error=False)
 
     def authorize(
         credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
     ) -> str:
-        token = config.api_token.get_secret_value()
         supplied = credentials.credentials if credentials is not None else ""
+        if config.auth_mode == "accounts":
+            with factory() as session:
+                account, _ = authenticate(session, supplied)
+                owner = account.id
+                rate_limit(session, "api:" + owner, config.api_requests_per_minute)
+                return owner
+        token = config.api_token.get_secret_value()
         if len(token) < 32 or not secrets.compare_digest(supplied.encode(), token.encode()):
             raise EquityError("unauthorized", "Valid local owner token required", 401)
         return config.owner_id
@@ -97,6 +144,98 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     Auth = Annotated[str, Depends(authorize)]
     DB = Annotated[Session, Depends(db)]
+
+    def account_mode() -> None:
+        if config.auth_mode != "accounts":
+            raise EquityError("accounts_disabled", "Account authentication is disabled", 503)
+
+    def auth_limit(request: Request, identity: str = "") -> None:
+        account_mode()
+        peer = request.client.host if request.client else "unknown"
+        with factory() as session:
+            rate_limit(session, "auth:ip:" + peer, config.auth_requests_per_minute)
+            if identity:
+                rate_limit(session, "auth:account:" + identity, config.auth_requests_per_minute)
+
+    def admin(owner: Auth) -> str:
+        if config.auth_mode == "accounts":
+            from equity.services.db import Account
+
+            with factory() as session:
+                account = session.get(Account, owner)
+                if account is None or account.role != "admin":
+                    raise EquityError("forbidden", "Administrator role required", 403)
+        return owner
+
+    Admin = Annotated[str, Depends(admin)]
+
+    @api.post("/v1/auth/register", response_model=AccountOut, status_code=201)
+    def register(payload: Credentials, request: Request) -> AccountOut:
+        auth_limit(request, payload.username)
+        if not config.allow_registration:
+            raise EquityError("registration_disabled", "Public registration is disabled", 403)
+        with factory() as session:
+            return AccountOut.model_validate(create_account(session, payload))
+
+    @api.post("/v1/auth/login", response_model=Tokens)
+    def login_account(payload: Credentials, request: Request) -> Tokens:
+        auth_limit(request, payload.username)
+        with factory() as session:
+            return login(session, payload, config)
+
+    @api.post("/v1/auth/refresh", response_model=Tokens)
+    def refresh_account(payload: RefreshRequest, request: Request) -> Tokens:
+        auth_limit(request)
+        with factory() as session:
+            return refresh(session, payload.refresh_token.get_secret_value(), config)
+
+    @api.get("/v1/auth/me", response_model=AccountOut)
+    def me(owner: Auth) -> AccountOut:
+        account_mode()
+        from equity.services.db import Account
+
+        with factory() as session:
+            return AccountOut.model_validate(session.get(Account, owner))
+
+    @api.post("/v1/auth/logout", status_code=204)
+    def logout(
+        credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)], _: Auth
+    ) -> None:
+        account_mode()
+        with factory() as session:
+            account, row = authenticate(session, credentials.credentials if credentials else "")
+            row.revoked_at = datetime.now(UTC)
+            session.commit()
+
+    @api.post("/v1/auth/logout-all", status_code=204)
+    def logout_all(owner: Auth) -> None:
+        account_mode()
+        with factory() as session:
+            revoke_all(session, owner)
+
+    @api.get("/v1/admin/jobs", response_model=Page)
+    def job_status(_: Admin, session: DB, limit: int = Query(default=50, ge=1, le=200)) -> Page:
+        from equity.services.db import JobRun
+
+        rows = session.scalars(
+            select(JobRun).order_by(JobRun.started_at.desc(), JobRun.id).limit(limit)
+        ).all()
+        return Page(
+            data=[
+                dict(
+                    id=r.id,
+                    name=r.name,
+                    status=r.status,
+                    attempt=r.attempt,
+                    started_at=r.started_at,
+                    finished_at=r.finished_at,
+                    duration_seconds=(r.finished_at - r.started_at).total_seconds()
+                    if r.finished_at
+                    else None,
+                )
+                for r in rows
+            ]
+        )
 
     @api.exception_handler(EquityError)
     async def domain_error(_: Request, exc: EquityError) -> JSONResponse:
@@ -147,7 +286,24 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     )
                 body.extend(chunk)
             request._body = bytes(body)
-        return await call_next(request)
+        started = time.perf_counter()
+        correlation = uuid4().hex
+        response = await call_next(request)
+        response.headers["X-Request-ID"] = correlation
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Cache-Control"] = "no-store"
+        route = request.scope.get("route")
+        logging.getLogger("equity.requests").info(
+            "request_completed",
+            extra={
+                "request_id": correlation,
+                "route": getattr(route, "path", "unmatched"),
+                "status": response.status_code,
+                "duration_ms": round((time.perf_counter() - started) * 1000, 2),
+            },
+        )
+        return response
 
     @api.get("/health")
     def health() -> dict[str, str]:
@@ -165,6 +321,73 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return JSONResponse(
             value.model_dump(mode="json"),
             status_code=200 if all(state[k] for k in ("database", "prices", "signals")) else 503,
+        )
+
+    def intelligence_page(dataset: str, query: SnapshotQuery) -> dict[str, Any]:
+        from equity.services.intelligence import snapshot_page
+
+        return snapshot_page(config, dataset, **query.model_dump())
+
+    @api.get("/v1/statements", response_model=SnapshotPage[StatementOut])
+    def statements(_: Auth, query: Annotated[SnapshotQuery, Query()]) -> dict[str, Any]:
+        return intelligence_page("statements", query)
+
+    @api.get("/v1/financial-indicators", response_model=SnapshotPage[FinancialIndicatorsOut])
+    def financial_indicators(_: Auth, query: Annotated[SnapshotQuery, Query()]) -> dict[str, Any]:
+        return intelligence_page("financial_indicators", query)
+
+    @api.get("/v1/macro", response_model=SnapshotPage[MacroOut])
+    def macro_intelligence(_: Auth, query: Annotated[SnapshotQuery, Query()]) -> dict[str, Any]:
+        return intelligence_page("macro_releases", query)
+
+    @api.get("/v1/news/intelligence", response_model=SnapshotPage[NewsIntelligenceOut])
+    def news_intelligence(_: Auth, query: Annotated[SnapshotQuery, Query()]) -> dict[str, Any]:
+        return intelligence_page("news_intelligence", query)
+
+    @api.get("/v1/events", response_model=SnapshotPage[CorporateEventOut])
+    def corporate_events(_: Auth, query: Annotated[SnapshotQuery, Query()]) -> dict[str, Any]:
+        return intelligence_page("events", query)
+
+    @api.get("/v1/forecasts/financial", response_model=SnapshotPage[FinancialForecastOut])
+    def financial_forecasts(_: Auth, query: Annotated[SnapshotQuery, Query()]) -> dict[str, Any]:
+        return intelligence_page("earnings_forecasts", query)
+
+    @api.get("/v1/forecasts/returns", response_model=SnapshotPage[ReturnForecastOut])
+    def return_forecasts(_: Auth, query: Annotated[SnapshotQuery, Query()]) -> dict[str, Any]:
+        return intelligence_page("return_forecasts", query)
+
+    @api.get("/v1/profiles", response_model=SnapshotPage[ProfileOut])
+    def company_profiles(_: Auth, query: Annotated[SnapshotQuery, Query()]) -> dict[str, Any]:
+        return intelligence_page("company_profiles", query)
+
+    @api.get("/v1/research/experiments", response_model=Page)
+    def experiments(_: Auth) -> Page:
+        import json
+        from pathlib import Path
+
+        # A static operator-published report; no request-supplied path or model deserialization.
+        path = Path("docs/reports/research-v2-results.json")
+        if not path.exists():
+            raise EquityError("research_unavailable", "Research report not installed", 503)
+        report = json.loads(path.read_text())
+        return Page(
+            data=[report], coverage="Experimental, unapproved; fixed survivor-selected universe"
+        )
+
+    @api.get("/v1/admin/provider-status", response_model=Page)
+    def provider_status(_: Admin) -> Page:
+        import sqlite3
+
+        path = config.state_dir / "provider-budgets.sqlite"
+        if not path.exists():
+            return Page(data=[], coverage="No provider observations recorded")
+        with sqlite3.connect(f"file:{path.resolve()}?mode=ro", uri=True) as connection:
+            rows = connection.execute(
+                "SELECT provider,outcome,calls FROM provider_metrics ORDER BY provider,outcome"
+            ).fetchall()
+        return Page(
+            data=[dict(provider=p, outcome=o, count=c) for p, o, c in rows],
+            coverage="Observed counters; credentials and endpoint URLs excluded",
         )
 
     @api.get("/v1/companies")
@@ -413,6 +636,34 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             else None
         )
         return portfolio_risk(value, returns, RiskLimits(**portfolio.risk_limits))
+
+    @api.get("/v1/portfolios/{portfolio_id}/intelligence")
+    def portfolio_intelligence(portfolio_id: str, owner: Auth, session: DB) -> dict[str, Any]:
+        from equity.services.holding_intelligence import holding_evidence
+
+        owned_portfolio(session, portfolio_id, owner)
+        value = replay(transactions(session, portfolio_id), {})
+        return holding_evidence(config, [h.symbol for h in value.holdings])
+
+    @api.get("/v1/portfolios/{portfolio_id}/industry-exposure")
+    def portfolio_industries(portfolio_id: str, owner: Auth, session: DB) -> dict[str, Any]:
+        from equity.services.holding_intelligence import industry_exposure
+
+        value = valuation(portfolio_id, owner, session)
+        if value.stale_or_missing_marks:
+            raise EquityError("valuation_stale", "Current complete marks required", 503)
+        return industry_exposure(config, value.valuation)
+
+    @api.post("/v1/portfolios/{portfolio_id}/scenarios")
+    def portfolio_scenario(
+        portfolio_id: str, payload: ScenarioRequest, owner: Auth, session: DB
+    ) -> dict[str, Any]:
+        from equity.services.holding_intelligence import scenario
+
+        value = valuation(portfolio_id, owner, session)
+        if value.stale_or_missing_marks:
+            raise EquityError("valuation_stale", "Current complete marks required", 503)
+        return scenario(value.valuation, payload)
 
     @api.put("/v1/portfolios/{portfolio_id}/risk-limits", response_model=RiskLimits)
     def risk_limits(portfolio_id: str, payload: RiskLimits, owner: Auth, session: DB) -> RiskLimits:

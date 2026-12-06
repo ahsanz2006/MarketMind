@@ -1,0 +1,146 @@
+{
+  "processed_at": "2026-12-06 13:28:04.028476+00:00",
+  "ingestion": {
+    "rows": 22623,
+    "empty_feeds": []
+  },
+  "scoring": {
+    "source_snapshot": "945e5cb52e964aeaaa1cf277eda441a6",
+    "model": "ProsusAI/finbert",
+    "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+    "weights_sha256": "e5897858ff819aad7629b96ce521ae5477952d03634ef5dd30ed2d76357a9f00",
+    "tokenizer_revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+    "inference_configuration": {
+      "device": "cpu",
+      "batch_size": 8,
+      "max_length": 512,
+      "truncation": true,
+      "safetensors_only": true
+    },
+    "processing_started_at": "2026-12-06 13:27:13.884423+00:00",
+    "scored": 22623,
+    "max_articles": null,
+    "partial": false,
+    "events_verification": "candidate only",
+    "sentiment_model_available_at": null,
+    "historical_model_vintage_verified": false,
+    "model_vintage_evidence": ""
+  },
+  "articles": 22623,
+  "near_duplicate_associations": 152,
+  "intelligence_clusters": 22471,
+  "multicompany_associations": 2011,
+  "source_categories": [
+    {
+      "source_category": "unverified_source",
+      "len": 22623
+    }
+  ],
+  "official_filing_events": [
+    {
+      "symbol": "AMZN",
+      "official_filing_events": 198,
+      "earnings_results_filings": 89
+    },
+    {
+      "symbol": "KO",
+      "official_filing_events": 313,
+      "earnings_results_filings": 91
+    },
+    {
+      "symbol": "NVDA",
+      "official_filing_events": 225,
+      "earnings_results_filings": 95
+    },
+    {
+      "symbol": "CSCO",
+      "official_filing_events": 342,
+      "earnings_results_filings": 89
+    },
+    {
+      "symbol": "XOM",
+      "official_filing_events": 8,
+      "earnings_results_filings": 2
+    },
+    {
+      "symbol": "AAPL",
+      "official_filing_events": 192,
+      "earnings_results_filings": 95
+    },
+    {
+      "symbol": "META",
+      "official_filing_events": 143,
+      "earnings_results_filings": 58
+    },
+    {
+      "symbol": "JPM",
+      "official_filing_events": 610,
+      "earnings_results_filings": 80
+    },
+    {
+      "symbol": "V",
+      "official_filing_events": 353,
+      "earnings_results_filings": 76
+    },
+    {
+      "symbol": "CVX",
+      "official_filing_events": 265,
+      "earnings_results_filings": 124
+    },
+    {
+      "symbol": "GOOGL",
+      "official_filing_events": 132,
+      "earnings_results_filings": 46
+    },
+    {
+      "symbol": "MSFT",
+      "official_filing_events": 263,
+      "earnings_results_filings": 91
+    },
+    {
+      "symbol": "IBM",
+      "official_filing_events": 378,
+      "earnings_results_filings": 124
+    },
+    {
+      "symbol": "PG",
+      "official_filing_events": 455,
+      "earnings_results_filings": 81
+    },
+    {
+      "symbol": "HD",
+      "official_filing_events": 246,
+      "earnings_results_filings": 89
+    },
+    {
+      "symbol": "WMT",
+      "official_filing_events": 286,
+      "earnings_results_filings": 92
+    },
+    {
+      "symbol": "PEP",
+      "official_filing_events": 424,
+      "earnings_results_filings": 90
+    },
+    {
+      "symbol": "COST",
+      "official_filing_events": 257,
+      "earnings_results_filings": 89
+    },
+    {
+      "symbol": "JNJ",
+      "official_filing_events": 302,
+      "earnings_results_filings": 93
+    },
+    {
+      "symbol": "UNH",
+      "official_filing_events": 391,
+      "earnings_results_filings": 93
+    }
+  ],
+  "semantic_event_truth_corpus": false,
+  "historical_nlp_strategy_approval": false,
+  "event_severity_model": null,
+  "news_snapshot": "b65888a7aab741ec88b978ce69d01fbb",
+  "events_snapshot": "8d8570a2dc5745b6ad4d5ad153c9f512"
+}

@@ -1,0 +1,7546 @@
+{
+  "collected_at": "2026-12-06 13:06:26.442370+00:00",
+  "symbols": {
+    "AAPL": {
+      "cik": 320193,
+      "name": "Apple Inc.",
+      "sic": "3571",
+      "bank_policy": false,
+      "facts": 5295,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 148
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 208
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "capex",
+          "period_kind": "annual",
+          "len": 36
+        },
+        {
+          "metric": "capex",
+          "period_kind": "quarter",
+          "len": 24
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 24
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 230
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 146
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 146
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "annual",
+          "len": 30
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "quarter",
+          "len": 16
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_6m",
+          "len": 16
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_9m",
+          "len": 16
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 154
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 24
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 208
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 268
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 28
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 28
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "quarter",
+          "len": 208
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 36
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 60
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 20
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 20
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 28
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 28
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 146
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 148
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 208
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 28
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 28
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 45
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 28
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 28
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 28
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 146
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 208
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "shares_outstanding",
+          "period_kind": "instant",
+          "len": 146
+        }
+      ],
+      "financial_first_period": "2006-09-30",
+      "financial_last_period": "2026-09-26",
+      "exact_acceptance_rows": 5295,
+      "proxy_rows": 0,
+      "filing_rows": 371,
+      "historical_pages": 1,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 31
+        },
+        {
+          "form": "10-K/A",
+          "len": 2
+        },
+        {
+          "form": "10-Q",
+          "len": 98
+        },
+        {
+          "form": "10-Q/A",
+          "len": 2
+        },
+        {
+          "form": "8-K",
+          "len": 235
+        },
+        {
+          "form": "8-K/A",
+          "len": 3
+        }
+      ],
+      "direct_quarters": 63,
+      "forecast_complete_quarters": 63
+    },
+    "MSFT": {
+      "cik": 789019,
+      "name": "MICROSOFT CORP",
+      "sic": "7372",
+      "bank_policy": false,
+      "facts": 5618,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 144
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 214
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "capex",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "capex",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 268
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 66
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 116
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 38
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 144
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 144
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 112
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 214
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 216
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 78
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 26
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 26
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "annual",
+          "len": 58
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "quarter",
+          "len": 194
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_6m",
+          "len": 28
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_9m",
+          "len": 28
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 84
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 28
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 28
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 78
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 26
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 26
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 136
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 276
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 214
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 78
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 26
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 26
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "annual",
+          "len": 18
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "quarter",
+          "len": 26
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "ytd_6m",
+          "len": 8
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "ytd_9m",
+          "len": 8
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 152
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 132
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 212
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "shares_outstanding",
+          "period_kind": "instant",
+          "len": 184
+        },
+        {
+          "metric": "short_term_debt",
+          "period_kind": "instant",
+          "len": 56
+        }
+      ],
+      "financial_first_period": "2007-06-30",
+      "financial_last_period": "2026-09-30",
+      "exact_acceptance_rows": 5618,
+      "proxy_rows": 0,
+      "filing_rows": 428,
+      "historical_pages": 2,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 33
+        },
+        {
+          "form": "10-Q",
+          "len": 99
+        },
+        {
+          "form": "10-Q/A",
+          "len": 6
+        },
+        {
+          "form": "8-K",
+          "len": 285
+        },
+        {
+          "form": "8-K/A",
+          "len": 5
+        }
+      ],
+      "direct_quarters": 62,
+      "forecast_complete_quarters": 62
+    },
+    "NVDA": {
+      "cik": 1045810,
+      "name": "NVIDIA CORP",
+      "sic": "3674",
+      "bank_policy": false,
+      "facts": 4796,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 138
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 185
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 39
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "capex",
+          "period_kind": "annual",
+          "len": 3
+        },
+        {
+          "metric": "capex",
+          "period_kind": "quarter",
+          "len": 18
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 18
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 16
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 219
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 183
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 37
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 138
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 138
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "annual",
+          "len": 15
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "quarter",
+          "len": 10
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_6m",
+          "len": 10
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_9m",
+          "len": 10
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 61
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 28
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 26
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 185
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 39
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 248
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 38
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "quarter",
+          "len": 183
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_6m",
+          "len": 37
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 45
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 62
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 20
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 20
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 86
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 146
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 185
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 39
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 38
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 48
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 98
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 32
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 45
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 27
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 27
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 138
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 183
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 37
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "shares_outstanding",
+          "period_kind": "instant",
+          "len": 34
+        }
+      ],
+      "financial_first_period": "2007-01-28",
+      "financial_last_period": "2026-07-26",
+      "exact_acceptance_rows": 4796,
+      "proxy_rows": 0,
+      "filing_rows": 363,
+      "historical_pages": 1,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 25
+        },
+        {
+          "form": "10-K/A",
+          "len": 2
+        },
+        {
+          "form": "10-Q",
+          "len": 83
+        },
+        {
+          "form": "10-Q/A",
+          "len": 2
+        },
+        {
+          "form": "8-K",
+          "len": 246
+        },
+        {
+          "form": "8-K/A",
+          "len": 5
+        }
+      ],
+      "direct_quarters": 56,
+      "forecast_complete_quarters": 56
+    },
+    "AMZN": {
+      "cik": 1018724,
+      "name": "AMAZON COM INC",
+      "sic": "5961",
+      "bank_policy": false,
+      "facts": 5403,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 151
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 194
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "capex",
+          "period_kind": "annual",
+          "len": 72
+        },
+        {
+          "metric": "capex",
+          "period_kind": "quarter",
+          "len": 48
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 16
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 16
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 272
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "annual",
+          "len": 106
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "quarter",
+          "len": 58
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_6m",
+          "len": 20
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_9m",
+          "len": 20
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 194
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 254
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 157
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "annual",
+          "len": 3
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "quarter",
+          "len": 4
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_6m",
+          "len": 2
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_9m",
+          "len": 2
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 45
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 90
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 157
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 241
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 157
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 194
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 157
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "annual",
+          "len": 3
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "quarter",
+          "len": 10
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "ytd_6m",
+          "len": 4
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "ytd_9m",
+          "len": 4
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 170
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 194
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 24
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 8
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 9
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 194
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "shares_outstanding",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "short_term_debt",
+          "period_kind": "instant",
+          "len": 32
+        }
+      ],
+      "financial_first_period": "2006-12-31",
+      "financial_last_period": "2026-09-30",
+      "exact_acceptance_rows": 5403,
+      "proxy_rows": 0,
+      "filing_rows": 349,
+      "historical_pages": 1,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 24
+        },
+        {
+          "form": "10-K/A",
+          "len": 2
+        },
+        {
+          "form": "10-Q",
+          "len": 80
+        },
+        {
+          "form": "8-K",
+          "len": 239
+        },
+        {
+          "form": "8-K/A",
+          "len": 4
+        }
+      ],
+      "direct_quarters": 64,
+      "forecast_complete_quarters": 64
+    },
+    "GOOGL": {
+      "cik": 1652044,
+      "name": "Alphabet Inc.",
+      "sic": "7370",
+      "bank_policy": false,
+      "facts": 2661,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 92
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 28
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 62
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 20
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 21
+        },
+        {
+          "metric": "capex",
+          "period_kind": "annual",
+          "len": 36
+        },
+        {
+          "metric": "capex",
+          "period_kind": "quarter",
+          "len": 42
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 22
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 123
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 36
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 68
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 22
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 92
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 92
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 18
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 4
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 6
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 8
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 28
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 62
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 20
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 21
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 196
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 36
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 22
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 22
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 30
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 52
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 16
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 18
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 36
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 22
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 22
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 86
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 71
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 36
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 69
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 22
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 36
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 22
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 22
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 36
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 68
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 22
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 68
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 22
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 22
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 22
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 22
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 92
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 36
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 80
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 26
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 26
+        },
+        {
+          "metric": "shares_outstanding",
+          "period_kind": "instant",
+          "len": 90
+        }
+      ],
+      "financial_first_period": "2012-12-31",
+      "financial_last_period": "2026-09-30",
+      "exact_acceptance_rows": 2661,
+      "proxy_rows": 0,
+      "filing_rows": 164,
+      "historical_pages": 1,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 11
+        },
+        {
+          "form": "10-K/A",
+          "len": 2
+        },
+        {
+          "form": "10-Q",
+          "len": 34
+        },
+        {
+          "form": "8-K",
+          "len": 116
+        },
+        {
+          "form": "8-K/A",
+          "len": 1
+        }
+      ],
+      "direct_quarters": 34,
+      "forecast_complete_quarters": 30
+    },
+    "META": {
+      "cik": 1326801,
+      "name": "Meta Platforms, Inc.",
+      "sic": "7370",
+      "bank_policy": false,
+      "facts": 3265,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 119
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 91
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "capex",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "capex",
+          "period_kind": "quarter",
+          "len": 28
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 197
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 88
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 116
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 116
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "quarter",
+          "len": 28
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 6
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 44
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 6
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 6
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 91
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 220
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 29
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 31
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 31
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 27
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 10
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 4
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 4
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 28
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 119
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 60
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 91
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 29
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 31
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 31
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 88
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 88
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 27
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 20
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 20
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 20
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 119
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 94
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 32
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 32
+        }
+      ],
+      "financial_first_period": "2009-12-31",
+      "financial_last_period": "2026-09-30",
+      "exact_acceptance_rows": 3265,
+      "proxy_rows": 0,
+      "filing_rows": 203,
+      "historical_pages": 2,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 14
+        },
+        {
+          "form": "10-K/A",
+          "len": 2
+        },
+        {
+          "form": "10-Q",
+          "len": 44
+        },
+        {
+          "form": "8-K",
+          "len": 136
+        },
+        {
+          "form": "8-K/A",
+          "len": 7
+        }
+      ],
+      "direct_quarters": 45,
+      "forecast_complete_quarters": 44
+    },
+    "JPM": {
+      "cik": 19617,
+      "name": "JPMORGAN CHASE & CO",
+      "sic": "6021",
+      "bank_policy": true,
+      "facts": 3231,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 209
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 112
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 16
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 38
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 112
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 261
+        },
+        {
+          "metric": "excluded_legacy_revenue_definition",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "excluded_legacy_revenue_definition",
+          "period_kind": "quarter",
+          "len": 40
+        },
+        {
+          "metric": "excluded_legacy_revenue_definition",
+          "period_kind": "ytd_6m",
+          "len": 14
+        },
+        {
+          "metric": "excluded_legacy_revenue_definition",
+          "period_kind": "ytd_9m",
+          "len": 12
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 38
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 48
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 96
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 32
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 38
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 149
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 46
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 62
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 126
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 42
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 40
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 38
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 83
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 126
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 42
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 40
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 32
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 20
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 23
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 20
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 148
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 33
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 72
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 24
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "shares_outstanding",
+          "period_kind": "instant",
+          "len": 51
+        },
+        {
+          "metric": "short_term_debt",
+          "period_kind": "instant",
+          "len": 72
+        }
+      ],
+      "financial_first_period": "2007-12-31",
+      "financial_last_period": "2026-09-30",
+      "exact_acceptance_rows": 3231,
+      "proxy_rows": 0,
+      "filing_rows": 1084,
+      "historical_pages": 70,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 20
+        },
+        {
+          "form": "10-Q",
+          "len": 60
+        },
+        {
+          "form": "10-Q/A",
+          "len": 1
+        },
+        {
+          "form": "8-K",
+          "len": 993
+        },
+        {
+          "form": "8-K/A",
+          "len": 10
+        }
+      ],
+      "direct_quarters": 53,
+      "forecast_complete_quarters": 36
+    },
+    "V": {
+      "cik": 1403161,
+      "name": "VISA INC.",
+      "sic": "7389",
+      "bank_policy": false,
+      "facts": 3207,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 224
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 270
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 9
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 12
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 4
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 4
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 136
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 102
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 208
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 66
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 68
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 112
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 70
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 24
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 30
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 29
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 31
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 112
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "short_term_debt",
+          "period_kind": "instant",
+          "len": 6
+        }
+      ],
+      "financial_first_period": "2006-09-30",
+      "financial_last_period": "2026-09-30",
+      "exact_acceptance_rows": 3207,
+      "proxy_rows": 0,
+      "filing_rows": 403,
+      "historical_pages": 1,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 20
+        },
+        {
+          "form": "10-K/A",
+          "len": 2
+        },
+        {
+          "form": "10-Q",
+          "len": 57
+        },
+        {
+          "form": "10-Q/A",
+          "len": 1
+        },
+        {
+          "form": "8-K",
+          "len": 318
+        },
+        {
+          "form": "8-K/A",
+          "len": 5
+        }
+      ],
+      "direct_quarters": 53,
+      "forecast_complete_quarters": 0
+    },
+    "WMT": {
+      "cik": 104169,
+      "name": "Walmart Inc.",
+      "sic": "5331",
+      "bank_policy": false,
+      "facts": 5617,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 210
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 188
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "capex",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "capex",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 232
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 188
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 196
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 196
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "annual",
+          "len": 21
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 188
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 498
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 248
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 102
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 409
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 76
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 72
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 108
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 108
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 196
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 102
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 360
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 76
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 72
+        },
+        {
+          "metric": "shares_outstanding",
+          "period_kind": "instant",
+          "len": 6
+        },
+        {
+          "metric": "short_term_debt",
+          "period_kind": "instant",
+          "len": 190
+        }
+      ],
+      "financial_first_period": "2007-01-31",
+      "financial_last_period": "2026-10-31",
+      "exact_acceptance_rows": 5617,
+      "proxy_rows": 0,
+      "filing_rows": 476,
+      "historical_pages": 2,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 32
+        },
+        {
+          "form": "10-K/A",
+          "len": 3
+        },
+        {
+          "form": "10-Q",
+          "len": 96
+        },
+        {
+          "form": "10-Q/A",
+          "len": 2
+        },
+        {
+          "form": "8-K",
+          "len": 333
+        },
+        {
+          "form": "8-K/A",
+          "len": 10
+        }
+      ],
+      "direct_quarters": 63,
+      "forecast_complete_quarters": 63
+    },
+    "JNJ": {
+      "cik": 200406,
+      "name": "JOHNSON & JOHNSON",
+      "sic": "2834",
+      "bank_policy": false,
+      "facts": 4669,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 145
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 194
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "capex",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "capex",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 222
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 194
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 276
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "quarter",
+          "len": 194
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 45
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 90
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 152
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 200
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 40
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 12
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 24
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 8
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 8
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 194
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 24
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 84
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 20
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 22
+        },
+        {
+          "metric": "short_term_debt",
+          "period_kind": "instant",
+          "len": 140
+        }
+      ],
+      "financial_first_period": "2006-12-31",
+      "financial_last_period": "2026-09-27",
+      "exact_acceptance_rows": 4669,
+      "proxy_rows": 0,
+      "filing_rows": 399,
+      "historical_pages": 1,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 23
+        },
+        {
+          "form": "10-Q",
+          "len": 70
+        },
+        {
+          "form": "10-Q/A",
+          "len": 1
+        },
+        {
+          "form": "8-K",
+          "len": 298
+        },
+        {
+          "form": "8-K/A",
+          "len": 7
+        }
+      ],
+      "direct_quarters": 64,
+      "forecast_complete_quarters": 33
+    },
+    "PG": {
+      "cik": 80424,
+      "name": "PROCTER & GAMBLE Co",
+      "sic": "2840",
+      "bank_policy": false,
+      "facts": 4862,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 170
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 69
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 98
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 32
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 32
+        },
+        {
+          "metric": "capex",
+          "period_kind": "annual",
+          "len": 69
+        },
+        {
+          "metric": "capex",
+          "period_kind": "quarter",
+          "len": 36
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 184
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 69
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 150
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 150
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "quarter",
+          "len": 10
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_6m",
+          "len": 4
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_9m",
+          "len": 4
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 69
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 36
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 69
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 226
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 32
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 32
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 276
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 69
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 36
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 90
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 69
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 36
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 150
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 156
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 129
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 314
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 61
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 62
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 69
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 36
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 69
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 232
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 9
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 69
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 150
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 72
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 232
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 34
+        }
+      ],
+      "financial_first_period": "2006-06-30",
+      "financial_last_period": "2026-09-30",
+      "exact_acceptance_rows": 4862,
+      "proxy_rows": 0,
+      "filing_rows": 541,
+      "historical_pages": 2,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 20
+        },
+        {
+          "form": "10-K/A",
+          "len": 2
+        },
+        {
+          "form": "10-Q",
+          "len": 61
+        },
+        {
+          "form": "8-K",
+          "len": 451
+        },
+        {
+          "form": "8-K/A",
+          "len": 7
+        }
+      ],
+      "direct_quarters": 63,
+      "forecast_complete_quarters": 60
+    },
+    "KO": {
+      "cik": 21344,
+      "name": "COCA COLA CO",
+      "sic": "2080",
+      "bank_policy": false,
+      "facts": 4932,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 148
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "capex",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "capex",
+          "period_kind": "quarter",
+          "len": 38
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 287
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 148
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 148
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "quarter",
+          "len": 42
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 28
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 384
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 30
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 32
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 102
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 30
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 32
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 244
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 126
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 212
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 72
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 72
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 30
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 32
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 57
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 92
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 32
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 171
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 30
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 50
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 16
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 18
+        },
+        {
+          "metric": "short_term_debt",
+          "period_kind": "instant",
+          "len": 6
+        }
+      ],
+      "financial_first_period": "2006-12-31",
+      "financial_last_period": "2026-10-02",
+      "exact_acceptance_rows": 4932,
+      "proxy_rows": 0,
+      "filing_rows": 413,
+      "historical_pages": 1,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 22
+        },
+        {
+          "form": "10-Q",
+          "len": 68
+        },
+        {
+          "form": "10-Q/A",
+          "len": 3
+        },
+        {
+          "form": "8-K",
+          "len": 316
+        },
+        {
+          "form": "8-K/A",
+          "len": 4
+        }
+      ],
+      "direct_quarters": 52,
+      "forecast_complete_quarters": 25
+    },
+    "PEP": {
+      "cik": 77476,
+      "name": "PEPSICO INC",
+      "sic": "2080",
+      "bank_policy": false,
+      "facts": 4805,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 149
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "other",
+          "len": 2
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 110
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 216
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 144
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 144
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "eps",
+          "period_kind": "other",
+          "len": 2
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 110
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 368
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "other",
+          "len": 2
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "quarter",
+          "len": 78
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_6m",
+          "len": 24
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 102
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 144
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 94
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 120
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "other",
+          "len": 2
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 214
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 68
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 72
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "other",
+          "len": 2
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 110
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 57
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 33
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 33
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 35
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 144
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 60
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "other",
+          "len": 2
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 110
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "short_term_debt",
+          "period_kind": "instant",
+          "len": 110
+        }
+      ],
+      "financial_first_period": "2006-12-30",
+      "financial_last_period": "2026-09-05",
+      "exact_acceptance_rows": 4805,
+      "proxy_rows": 0,
+      "filing_rows": 570,
+      "historical_pages": 1,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 29
+        },
+        {
+          "form": "10-K/A",
+          "len": 2
+        },
+        {
+          "form": "10-Q",
+          "len": 87
+        },
+        {
+          "form": "10-Q/A",
+          "len": 2
+        },
+        {
+          "form": "8-K",
+          "len": 443
+        },
+        {
+          "form": "8-K/A",
+          "len": 7
+        }
+      ],
+      "direct_quarters": 52,
+      "forecast_complete_quarters": 52
+    },
+    "COST": {
+      "cik": 909832,
+      "name": "COSTCO WHOLESALE CORP /NEW",
+      "sic": "5331",
+      "bank_policy": false,
+      "facts": 5899,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 183
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 48
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "other",
+          "len": 20
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 162
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "capex",
+          "period_kind": "annual",
+          "len": 78
+        },
+        {
+          "metric": "capex",
+          "period_kind": "quarter",
+          "len": 70
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 236
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "other",
+          "len": 22
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 168
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 136
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 136
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "annual",
+          "len": 78
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "quarter",
+          "len": 74
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 28
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 48
+        },
+        {
+          "metric": "eps",
+          "period_kind": "other",
+          "len": 20
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 162
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 420
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 39
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 26
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 26
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 26
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "annual",
+          "len": 1
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "quarter",
+          "len": 3
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_6m",
+          "len": 1
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_9m",
+          "len": 1
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "other",
+          "len": 22
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 168
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 39
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 26
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 26
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 26
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 136
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 219
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 99
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "other",
+          "len": 44
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 324
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 64
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 64
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 39
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 26
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 26
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 26
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 96
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "other",
+          "len": 22
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 168
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 48
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "other",
+          "len": 20
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 138
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 26
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 26
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 136
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 144
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "other",
+          "len": 38
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 316
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 68
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 66
+        },
+        {
+          "metric": "shares_outstanding",
+          "period_kind": "instant",
+          "len": 128
+        },
+        {
+          "metric": "short_term_debt",
+          "period_kind": "instant",
+          "len": 23
+        }
+      ],
+      "financial_first_period": "2007-09-02",
+      "financial_last_period": "2026-08-30",
+      "exact_acceptance_rows": 5899,
+      "proxy_rows": 0,
+      "filing_rows": 407,
+      "historical_pages": 1,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 28
+        },
+        {
+          "form": "10-K/A",
+          "len": 5
+        },
+        {
+          "form": "10-Q",
+          "len": 99
+        },
+        {
+          "form": "10-Q/A",
+          "len": 4
+        },
+        {
+          "form": "8-K",
+          "len": 264
+        },
+        {
+          "form": "8-K/A",
+          "len": 7
+        }
+      ],
+      "direct_quarters": 51,
+      "forecast_complete_quarters": 51
+    },
+    "HD": {
+      "cik": 354950,
+      "name": "HOME DEPOT, INC.",
+      "sic": "5211",
+      "bank_policy": false,
+      "facts": 4924,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 178
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 226
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 178
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 193
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 32
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "quarter",
+          "len": 194
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 48
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 90
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 32
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 11
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 178
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 51
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 32
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "other",
+          "len": 2
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 31
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 31
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 194
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "shares_outstanding",
+          "period_kind": "instant",
+          "len": 175
+        },
+        {
+          "metric": "short_term_debt",
+          "period_kind": "instant",
+          "len": 6
+        }
+      ],
+      "financial_first_period": "2007-01-28",
+      "financial_last_period": "2026-11-01",
+      "exact_acceptance_rows": 4924,
+      "proxy_rows": 0,
+      "filing_rows": 366,
+      "historical_pages": 1,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 25
+        },
+        {
+          "form": "10-Q",
+          "len": 78
+        },
+        {
+          "form": "8-K",
+          "len": 257
+        },
+        {
+          "form": "8-K/A",
+          "len": 6
+        }
+      ],
+      "direct_quarters": 63,
+      "forecast_complete_quarters": 61
+    },
+    "UNH": {
+      "cik": 731766,
+      "name": "UNITEDHEALTH GROUP INC",
+      "sic": "6324",
+      "bank_policy": true,
+      "facts": 4877,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 163
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 146
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "capex",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "capex",
+          "period_kind": "quarter",
+          "len": 32
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 246
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 66
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "other",
+          "len": 43
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "unknown",
+          "len": 66
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 146
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 304
+        },
+        {
+          "metric": "excluded_legacy_revenue_definition",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "excluded_legacy_revenue_definition",
+          "period_kind": "quarter",
+          "len": 146
+        },
+        {
+          "metric": "excluded_legacy_revenue_definition",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "excluded_legacy_revenue_definition",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 93
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 230
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 64
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 64
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 146
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "shares_outstanding",
+          "period_kind": "instant",
+          "len": 142
+        }
+      ],
+      "financial_first_period": "2006-12-31",
+      "financial_last_period": "2026-09-30",
+      "exact_acceptance_rows": 4877,
+      "proxy_rows": 0,
+      "filing_rows": 594,
+      "historical_pages": 2,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 29
+        },
+        {
+          "form": "10-K/A",
+          "len": 4
+        },
+        {
+          "form": "10-Q",
+          "len": 96
+        },
+        {
+          "form": "10-Q/A",
+          "len": 4
+        },
+        {
+          "form": "8-K",
+          "len": 445
+        },
+        {
+          "form": "8-K/A",
+          "len": 16
+        }
+      ],
+      "direct_quarters": 57,
+      "forecast_complete_quarters": 0
+    },
+    "XOM": {
+      "cik": 2115436,
+      "name": "ExxonMobil Holdings Corp",
+      "sic": "2911",
+      "bank_policy": false,
+      "facts": 140,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 4
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 4
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 2
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 2
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 2
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 2
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 4
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 4
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 4
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "quarter",
+          "len": 4
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_6m",
+          "len": 2
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_9m",
+          "len": 2
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 2
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 2
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 4
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 2
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 2
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 16
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 2
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 2
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 4
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 2
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 2
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 2
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 2
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 4
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 8
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 4
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 4
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 2
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 2
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 4
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 2
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 2
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 2
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 2
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 4
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 4
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 2
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 2
+        },
+        {
+          "metric": "shares_outstanding",
+          "period_kind": "instant",
+          "len": 12
+        }
+      ],
+      "financial_first_period": "2024-12-31",
+      "financial_last_period": "2026-09-30",
+      "exact_acceptance_rows": 140,
+      "proxy_rows": 0,
+      "filing_rows": 8,
+      "historical_pages": 0,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-Q",
+          "len": 2
+        },
+        {
+          "form": "8-K",
+          "len": 6
+        }
+      ],
+      "direct_quarters": 2,
+      "forecast_complete_quarters": 2
+    },
+    "CVX": {
+      "cik": 93410,
+      "name": "CHEVRON CORP",
+      "sic": "2911",
+      "bank_policy": false,
+      "facts": 4325,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 146
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 110
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 210
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 24
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 54
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 18
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 18
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 146
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 146
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "quarter",
+          "len": 108
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 38
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 38
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 38
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 110
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 454
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 38
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 38
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 146
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 111
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 108
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 218
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 72
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 72
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 38
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 110
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 32
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 146
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 78
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 164
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 54
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 54
+        },
+        {
+          "metric": "short_term_debt",
+          "period_kind": "instant",
+          "len": 146
+        }
+      ],
+      "financial_first_period": "2006-12-31",
+      "financial_last_period": "2026-09-30",
+      "exact_acceptance_rows": 4325,
+      "proxy_rows": 0,
+      "filing_rows": 475,
+      "historical_pages": 1,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 30
+        },
+        {
+          "form": "10-K/A",
+          "len": 1
+        },
+        {
+          "form": "10-Q",
+          "len": 99
+        },
+        {
+          "form": "10-Q/A",
+          "len": 3
+        },
+        {
+          "form": "8-K",
+          "len": 331
+        },
+        {
+          "form": "8-K/A",
+          "len": 11
+        }
+      ],
+      "direct_quarters": 54,
+      "forecast_complete_quarters": 54
+    },
+    "IBM": {
+      "cik": 51143,
+      "name": "INTERNATIONAL BUSINESS MACHINES CORP",
+      "sic": "3570",
+      "bank_policy": false,
+      "facts": 4443,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 156
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "capex",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "capex",
+          "period_kind": "quarter",
+          "len": 32
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 32
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 32
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 220
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 84
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 158
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 54
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 54
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 34
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 453
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 33
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 24
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 26
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 33
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 24
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 26
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 174
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 72
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 136
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 48
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 48
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 33
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 24
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 26
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 63
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 39
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 21
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 23
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 23
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 142
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 57
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 106
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 36
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 36
+        },
+        {
+          "metric": "shares_outstanding",
+          "period_kind": "instant",
+          "len": 17
+        },
+        {
+          "metric": "short_term_debt",
+          "period_kind": "instant",
+          "len": 60
+        }
+      ],
+      "financial_first_period": "2006-12-31",
+      "financial_last_period": "2026-09-30",
+      "exact_acceptance_rows": 4443,
+      "proxy_rows": 0,
+      "filing_rows": 497,
+      "historical_pages": 2,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 20
+        },
+        {
+          "form": "10-Q",
+          "len": 60
+        },
+        {
+          "form": "8-K",
+          "len": 415
+        },
+        {
+          "form": "8-K/A",
+          "len": 2
+        }
+      ],
+      "direct_quarters": 52,
+      "forecast_complete_quarters": 52
+    },
+    "CSCO": {
+      "cik": 858877,
+      "name": "CISCO SYSTEMS, INC.",
+      "sic": "3576",
+      "bank_policy": false,
+      "facts": 5273,
+      "metrics": [
+        {
+          "metric": "assets",
+          "period_kind": "instant",
+          "len": 144
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "quarter",
+          "len": 159
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "basic_eps",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "capex",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "capex",
+          "period_kind": "quarter",
+          "len": 36
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "capex",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "cash",
+          "period_kind": "instant",
+          "len": 214
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "annual",
+          "len": 81
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "quarter",
+          "len": 158
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_6m",
+          "len": 52
+        },
+        {
+          "metric": "cost_of_revenue",
+          "period_kind": "ytd_9m",
+          "len": 52
+        },
+        {
+          "metric": "current_assets",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "current_liabilities",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "depreciation_amortization",
+          "period_kind": "annual",
+          "len": 39
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "annual",
+          "len": 45
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "quarter",
+          "len": 46
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_6m",
+          "len": 29
+        },
+        {
+          "metric": "dividends_paid",
+          "period_kind": "ytd_9m",
+          "len": 31
+        },
+        {
+          "metric": "eps",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "eps",
+          "period_kind": "quarter",
+          "len": 159
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "eps",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "equity",
+          "period_kind": "instant",
+          "len": 392
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "quarter",
+          "len": 28
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 28
+        },
+        {
+          "metric": "financing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 28
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "quarter",
+          "len": 161
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "gross_profit",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "annual",
+          "len": 45
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "quarter",
+          "len": 90
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_6m",
+          "len": 30
+        },
+        {
+          "metric": "interest_expense",
+          "period_kind": "ytd_9m",
+          "len": 30
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "quarter",
+          "len": 28
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 28
+        },
+        {
+          "metric": "investing_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 28
+        },
+        {
+          "metric": "liabilities",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "long_term_debt",
+          "period_kind": "instant",
+          "len": 264
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "quarter",
+          "len": 162
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "net_income",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "quarter",
+          "len": 28
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_6m",
+          "len": 28
+        },
+        {
+          "metric": "operating_cash_flow",
+          "period_kind": "ytd_9m",
+          "len": 28
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "quarter",
+          "len": 104
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "operating_expenses",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "quarter",
+          "len": 136
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "operating_income",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "annual",
+          "len": 42
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "quarter",
+          "len": 74
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_6m",
+          "len": 24
+        },
+        {
+          "metric": "pretax_income",
+          "period_kind": "ytd_9m",
+          "len": 24
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "annual",
+          "len": 54
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "quarter",
+          "len": 36
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_6m",
+          "len": 34
+        },
+        {
+          "metric": "repurchases",
+          "period_kind": "ytd_9m",
+          "len": 34
+        },
+        {
+          "metric": "retained_earnings",
+          "period_kind": "instant",
+          "len": 144
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "annual",
+          "len": 69
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "quarter",
+          "len": 191
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_6m",
+          "len": 44
+        },
+        {
+          "metric": "revenue",
+          "period_kind": "ytd_9m",
+          "len": 44
+        },
+        {
+          "metric": "shares_outstanding",
+          "period_kind": "instant",
+          "len": 140
+        },
+        {
+          "metric": "short_term_debt",
+          "period_kind": "instant",
+          "len": 8
+        }
+      ],
+      "financial_first_period": "2007-07-28",
+      "financial_last_period": "2026-10-24",
+      "exact_acceptance_rows": 5273,
+      "proxy_rows": 0,
+      "filing_rows": 417,
+      "historical_pages": 1,
+      "new_historical_requests": 0,
+      "forms": [
+        {
+          "form": "10-K",
+          "len": 22
+        },
+        {
+          "form": "10-Q",
+          "len": 67
+        },
+        {
+          "form": "8-K",
+          "len": 320
+        },
+        {
+          "form": "8-K/A",
+          "len": 8
+        }
+      ],
+      "direct_quarters": 58,
+      "forecast_complete_quarters": 58
+    }
+  },
+  "first_release_basis": "First available SEC filing, not independently established issuer IR release",
+  "survivor_selected": true,
+  "snapshots": {
+    "statements": "8f4ea73dbac7493b8c62eeb984b40e35",
+    "filings": "f1bd9afbfb69445293bd716894708689",
+    "fundamentals": "de5b98f46ccf4e7181fe1992db542568",
+    "quarters": "a4a4bc4470a443059c19030035a47303"
+  }
+}

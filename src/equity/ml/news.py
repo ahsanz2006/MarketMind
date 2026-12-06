@@ -64,13 +64,19 @@ class FinBert:
     """Explicit, revision-pinned local CPU inference with bounded batches and persistent score cache."""
 
     model_name = "ProsusAI/finbert"
+    trusted_weights = {
+        "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031": "e5897858ff819aad7629b96ce521ae5477952d03634ef5dd30ed2d76357a9f00"
+    }
 
-    def __init__(self, revision: str, cache: Path, local_only: bool = True) -> None:
+    def __init__(
+        self, revision: str, cache: Path, local_only: bool = True, expected_sha256: str = ""
+    ) -> None:
         if not re.fullmatch(r"[a-f0-9]{40}", revision):
             raise ValueError("Pin FinBERT to an exact 40-character repository revision")
         self.revision = revision
         self.cache = cache
         self.local_only = local_only
+        self.expected_sha256 = expected_sha256 or self.trusted_weights.get(revision, "")
         cache.parent.mkdir(parents=True, exist_ok=True)
         with sqlite3.connect(cache) as db:
             db.execute(
@@ -83,7 +89,25 @@ class FinBert:
         if self._model is not None:
             return
         import torch
+        from huggingface_hub import hf_hub_download
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+        from equity.core.errors import EquityError
+        from equity.data.storage import sha256
+
+        if not re.fullmatch(r"[a-f0-9]{64}", self.expected_sha256):
+            raise ValueError("Trusted FinBERT artifact hash required before loading")
+        weights = Path(
+            hf_hub_download(
+                self.model_name,
+                "model.safetensors",
+                revision=self.revision,
+                local_files_only=self.local_only,
+                cache_dir=str(self.cache.parent / "huggingface"),
+            )
+        )
+        if sha256(weights) != self.expected_sha256:
+            raise EquityError("model_corrupt", "FinBERT artifact checksum mismatch", 503)
 
         torch.set_num_threads(2)
         self._tokenizer = AutoTokenizer.from_pretrained(

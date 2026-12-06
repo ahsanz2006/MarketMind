@@ -1,5 +1,6 @@
 import json
-import time
+import signal
+import threading
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
@@ -15,8 +16,6 @@ from equity.jobs.monitor import monitor
 from equity.jobs.pipelines import (
     build_features,
     ingest_live_news,
-    ingest_macro,
-    ingest_sec,
     refresh_prices,
 )
 from equity.jobs.runner import run_job
@@ -40,27 +39,76 @@ def schedule_tick(
             feature_result = build_features(settings, wanted, date(2010, 1, 1))
             return {"prices": price_result, "features": feature_result}
 
-        tasks = {"monitor": (3600, lambda: monitor(settings, factory))}
+        from equity.jobs.forecasts import candidate_forecasts
+        from equity.jobs.intelligence import collect_statements
+        from equity.jobs.macro import collect_macro
+        from equity.jobs.maintenance import (
+            reconcile_statements,
+            refresh_intelligence_features,
+            valuation_tick,
+        )
+        from equity.jobs.profiles import collect_profiles
+
+        def statements() -> dict[str, Any]:
+            result = collect_statements(settings, list(SYMBOLS))
+            return {"collection": result, "reconciliation": reconcile_statements(settings)}
+
+        tasks = {
+            "monitor": (3600, lambda: monitor(settings, factory)),
+            "valuations": (3600, lambda: valuation_tick(settings, factory)),
+        }
+        candidate_selection = settings.state_dir / "candidate-selection.json"
+        if candidate_selection.exists():
+            tasks["candidate_predictions"] = (
+                3600,
+                lambda: candidate_forecasts(settings, json.loads(candidate_selection.read_text())),
+            )
         # Price refresh only once per completed-session identity after success, hourly retry on failure.
         state = json.loads(path.read_text()) if path.exists() else {}
-        if state.get("price_session") != str(completed_session(instant)):
+        if settings.provider_jobs_enabled and state.get("price_session") != str(
+            completed_session(instant)
+        ):
             tasks["prices"] = (3600, prices)
-        if settings.finnhub_api_key.get_secret_value():
+        if settings.provider_jobs_enabled and settings.finnhub_api_key.get_secret_value():
             # 20 tickers every three hours: <=160 calls/day, below our configured 200-call budget.
-            tasks["news"] = (
-                10800,
-                lambda: ingest_live_news(
+            def news() -> dict[str, Any]:
+                from importlib.util import find_spec
+
+                if settings.finbert_revision and find_spec("transformers") is not None:
+                    from equity.jobs.news_intelligence import news_intelligence
+
+                    return news_intelligence(
+                        settings, list(SYMBOLS), instant.date() - timedelta(days=2), instant.date()
+                    )
+                result = ingest_live_news(
                     settings, list(SYMBOLS), instant.date() - timedelta(days=2), instant.date()
-                ),
-            )
-        if "@" in settings.sec_user_agent:
-            tasks["sec"] = (86400, lambda: ingest_sec(settings, list(SYMBOLS)))
-        if settings.fred_api_key.get_secret_value():
+                )
+                return {
+                    **result,
+                    "nlp_status": "unavailable; install trusted optional NLP runtime and pin revision",
+                }
+
+            tasks["news"] = (10800, news)
+        if settings.provider_jobs_enabled and "@" in settings.sec_user_agent:
+            tasks["statements"] = (86400, statements)
+        if settings.provider_jobs_enabled and settings.finnhub_api_key.get_secret_value():
+            tasks["profiles"] = (604800, lambda: collect_profiles(settings, list(SYMBOLS)))
+        if settings.provider_jobs_enabled and settings.fred_api_key.get_secret_value():
             tasks["macro"] = (
                 86400,
-                lambda: ingest_macro(
-                    settings, ["CPIAUCSL", "UNRATE", "DGS10", "DFF"], instant.date()
-                ),
+                lambda: collect_macro(settings),
+            )
+        if settings.provider_jobs_enabled:
+            tasks["intelligence_features"] = (
+                86400,
+                lambda: refresh_intelligence_features(settings),
+            )
+        if settings.candidate_retraining_enabled:
+            from equity.jobs.maintenance import retrain_candidate_development
+
+            tasks["candidate_retraining"] = (
+                2592000,
+                lambda: retrain_candidate_development(settings),
             )
     results: dict[str, Any] = {}
     with FileLock(str(settings.state_dir / "scheduler.lock"), timeout=0):
@@ -89,10 +137,17 @@ def worker(
 ) -> None:
     if not 10 <= interval <= 3600:
         raise ValueError("Worker interval must be 10–3600 seconds")
-    while True:
+    stopped = threading.Event()
+
+    def stop(signum: int, frame: Any) -> None:
+        stopped.set()
+
+    if threading.current_thread() is threading.main_thread():
+        signal.signal(signal.SIGTERM, stop)
+        signal.signal(signal.SIGINT, stop)
+    while not stopped.is_set():
         schedule_tick(settings, factory)
         if once:
             return
         # Bounded sleeps preserve responsiveness to shutdown/interrupts.
-        for _ in range(interval):
-            time.sleep(1)
+        stopped.wait(interval)

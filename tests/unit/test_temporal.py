@@ -111,6 +111,26 @@ def test_quarter_gaps_do_not_create_targets():
     assert result["next_eps"].to_list() == [2.0, None, None]
 
 
+def test_seasonal_quarter_lags_use_fiscal_keys_across_missing_periods():
+    q = pl.DataFrame(
+        {
+            "symbol": ["SYN"] * 4,
+            "fiscal_index": [1, 2, 4, 5],
+            "first_release_at": [
+                datetime(2020, 1, 1, tzinfo=UTC),
+                datetime(2020, 4, 1, tzinfo=UTC),
+                datetime(2020, 10, 1, tzinfo=UTC),
+                datetime(2021, 1, 1, tzinfo=UTC),
+            ],
+            "eps_first_reported": [1.0, 2.0, 4.0, 5.0],
+        }
+    )
+    output = quarterly_targets(q)
+    assert output["next_eps"].to_list() == [2.0, None, 5.0, None]
+    assert output["eps_lag4"][-1] == 1
+    assert output["seasonal_baseline"][2] == 1
+
+
 @pytest.mark.parametrize(
     "features", [["future_return"], ["next_eps"], ["target"], ["ret_1", "ret_1"], []]
 )
@@ -147,3 +167,21 @@ def test_first_report_uses_earliest_tag_not_later_preferred_tag():
     assert (
         known_facts(facts, datetime(2020, 8, 1, tzinfo=UTC), first_reported=True)["value"][0] == 10
     )
+
+
+def test_growth_levels_do_not_bridge_missing_fiscal_quarters():
+    from equity.ml.financial_growth import growth_levels
+
+    q = pl.DataFrame(
+        {
+            "symbol": ["SYN"] * 4,
+            "fiscal_index": [1, 2, 5, 7],
+            "revenue_first_reported": [100.0, 200.0, 120.0, 140.0],
+            "net_income_first_reported": [-10.0, 20.0, -5.0, 14.0],
+        }
+    )
+    result = growth_levels(q).sort("fiscal_index")
+    assert result["revenue_growth_first_reported"][2] == pytest.approx(0.2)
+    assert result["net_income_growth_first_reported"][2] == pytest.approx(0.5)
+    assert result["margin_change_first_reported"][2] is None
+    assert result["margin_change_first_reported"][3] is None

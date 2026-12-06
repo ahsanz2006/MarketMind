@@ -13,6 +13,7 @@ COPY --from=build /app/.venv /app/.venv
 COPY --from=build /app/uv.lock /app/pyproject.toml /app/
 COPY migrations ./migrations
 COPY alembic.ini ./
+COPY docs/reports/research-v2-results.json ./docs/reports/research-v2-results.json
 ENV PATH="/app/.venv/bin:$PATH" POLARS_MAX_THREADS=2 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 RUN mkdir -p /app/Data /app/var && chown -R equity:equity /app
 USER equity

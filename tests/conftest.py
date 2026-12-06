@@ -79,7 +79,9 @@ def pg(postgres_url: str) -> Iterator[Engine]:
     engine = create_engine(postgres_url, hide_parameters=True)
     with engine.begin() as conn:
         conn.execute(
-            text("TRUNCATE valuation_snapshots, watchlists, ledger, alerts, job_runs, portfolios")
+            text(
+                "TRUNCATE refresh_credentials, login_sessions, accounts, rate_buckets, valuation_snapshots, watchlists, ledger, alerts, job_runs, portfolios"
+            )
         )
     yield engine
     engine.dispose()

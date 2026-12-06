@@ -1,0 +1,24 @@
+{
+  "frozen_at": "2026-12-06 13:43:36.950102+00:00",
+  "stock": {
+    "7": {
+      "direction": "randomforest",
+      "return": "randomforest"
+    },
+    "30": {
+      "direction": "lightgbm",
+      "return": "lightgbm"
+    },
+    "90": {
+      "direction": "randomforest",
+      "return": "randomforest"
+    }
+  },
+  "financial": {
+    "revenue": "linear",
+    "net_income": "linear",
+    "eps": "linear"
+  },
+  "selection_data": "Development only, before 2024",
+  "protocol_sha256": "1b4832a5fc076a9b25fa5031d9081f0b22e9bdf5bc15e75b89235b6f928e9df2"
+}

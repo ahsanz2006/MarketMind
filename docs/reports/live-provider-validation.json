@@ -1,0 +1,157 @@
+{
+  "checked_at": "2026-12-06 12:55:07.523958+00:00",
+  "credentials_present": {
+    "finnhub": true,
+    "fred": true
+  },
+  "finnhub": {
+    "profile": {
+      "success": true,
+      "schema_keys": [
+        "ticker",
+        "name",
+        "country",
+        "currency",
+        "estimateCurrency",
+        "exchange",
+        "ipo",
+        "marketCapitalization",
+        "logo",
+        "shareOutstanding",
+        "finnhubIndustry",
+        "phone",
+        "weburl",
+        "floatingShare"
+      ],
+      "rows": null,
+      "company": "Apple Inc.",
+      "ticker": "AAPL",
+      "industry": "Technology"
+    },
+    "quote": {
+      "success": true,
+      "schema_keys": [
+        "c",
+        "d",
+        "dp",
+        "h",
+        "l",
+        "o",
+        "pc",
+        "t"
+      ],
+      "rows": null,
+      "quote_timestamp": 1796418000,
+      "nonzero_price": true
+    },
+    "news": {
+      "success": true,
+      "schema_keys": null,
+      "rows": 247,
+      "oldest": 1796206363,
+      "latest": 1796538462
+    },
+    "earnings_calendar": {
+      "success": true,
+      "schema_keys": [
+        "earningsCalendar"
+      ],
+      "rows": null
+    },
+    "earnings_history": {
+      "success": true,
+      "schema_keys": null,
+      "rows": 4
+    },
+    "metrics": {
+      "success": true,
+      "schema_keys": [
+        "metric",
+        "metricType",
+        "series",
+        "symbol"
+      ],
+      "rows": null
+    },
+    "candles": {
+      "success": false,
+      "error_code": "provider_rejected"
+    }
+  },
+  "fred": {
+    "series": {
+      "success": true,
+      "schema_keys": [
+        "realtime_start",
+        "realtime_end",
+        "seriess"
+      ],
+      "rows": 0
+    },
+    "observations": {
+      "success": true,
+      "schema_keys": [
+        "realtime_start",
+        "realtime_end",
+        "observation_start",
+        "observation_end",
+        "units",
+        "output_type",
+        "file_type",
+        "order_by",
+        "sort_order",
+        "count",
+        "offset",
+        "limit",
+        "observations"
+      ],
+      "rows": 82
+    },
+    "vintages": {
+      "success": true,
+      "schema_keys": [
+        "realtime_start",
+        "realtime_end",
+        "order_by",
+        "sort_order",
+        "count",
+        "offset",
+        "limit",
+        "vintage_dates"
+      ],
+      "rows": 671
+    },
+    "historical_vintage": {
+      "success": true,
+      "schema_keys": [
+        "realtime_start",
+        "realtime_end",
+        "observation_start",
+        "observation_end",
+        "units",
+        "output_type",
+        "file_type",
+        "order_by",
+        "sort_order",
+        "count",
+        "offset",
+        "limit",
+        "observations"
+      ],
+      "rows": 4
+    },
+    "series_release": {
+      "success": true,
+      "schema_keys": [
+        "realtime_start",
+        "realtime_end",
+        "releases"
+      ],
+      "rows": 0
+    },
+    "release_dates": {
+      "success": true,
+      "rows": 951
+    }
+  }
+}

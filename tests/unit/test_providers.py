@@ -53,7 +53,15 @@ def test_retry_after_and_json_schema(tmp_path, monkeypatch):
 
 
 def test_provider_contracts_fail_without_credentials(tmp_path):
-    adapters = Adapters(Settings(state_dir=tmp_path))
+    adapters = Adapters(
+        Settings(
+            state_dir=tmp_path,
+            sec_user_agent="",
+            finnhub_api_key="",
+            fred_api_key="",
+            _env_file=None,
+        )
+    )
     with pytest.raises(ValueError):
         adapters.sec(1)
     from datetime import date

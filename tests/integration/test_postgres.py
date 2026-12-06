@@ -234,7 +234,7 @@ def test_migration_roundtrip_isolated_schema(pg, postgres_url):
     with pg.connect() as conn:
         assert (
             conn.execute(text("SELECT version_num FROM alembic_version")).scalar()
-            == "0004_watchlists_valuations"
+            == "0005_accounts"
         )
 
 

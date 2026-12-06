@@ -201,3 +201,106 @@ full third-file download, Git commit/push or public deployment were created.
 The fresh audit PostgreSQL instance was stopped successfully after verification. No application/API
 server or public deployment remains running from this phase. Docker, pg_dump and pg_restore were
 confirmed unavailable on PATH. The final generated frontend artifact inventory is empty.
+
+
+# Financial intelligence continuation — Phase A
+
+Baseline commit e7f9495 had a clean working tree. Reused the reviewed handbook, source and audit
+evidence, and inspected current settings/provider/worker/storage/migration/container/CI implementation.
+Locked Python environment sync completed. Finnhub/FRED project keys are empty; the user was asked to
+configure them locally, without disclosing secrets. SEC identification was configured only in ignored
+mode-0600 .env. Actual official Apple Company Facts, submissions and ticker-map requests returned valid
+JSON: Apple CIK 320193, 512 US-GAAP concepts, recent 10-K/10-Q/8-K metadata and one historical filings
+index. Safe receipt: docs/reports/provider-activation.json; new raw response UUID files preserve inputs.
+Docker Desktop 29.10.1 is reachable via its app-bundled CLI, running native Linux aarch64 with an 8 GB
+VM budget. The existing GitHub HTTPS remote is configured; remote CI has not yet been executed.
+
+Provider client now supports shared persistent response cache, endpoint failure cooldowns, safe
+outcome counters and configurable timeout. SEC spacing is 0.4 seconds (2.5 requests/sec) across shared
+state processes, with explicit gzip/deflate headers. Mocked header/cache/circuit/shared-budget/timeout
+regressions were added; final checks for this phase follow below. No provider key, SEC contact or raw
+credential-bearing URL was written into public documentation/log output.
+
+Phase A activation completed after local key configuration: Finnhub profile/quote/news/earnings/metrics
+responded, company-news returned 247 AAPL associations; candles returned HTTP 403 and were not treated
+as available. FRED/ALFRED authentication, series, observations, vintage dates, historical as-of and
+release metadata calls succeeded. Existing GitHub access works; baseline commit e7f9495 has an actual
+successful remote backend-ci run (47650499204). New code has not yet run remotely.
+
+## Phase B: financial source collection and reconciliation
+
+Collected all 20 current CIK mappings with full Company Facts and financial/material filing metadata
+from historical pages covering 2008 onward, preserving original/raw responses. First collection yielded
+88,089 normalized source observations and 1,061 directly reported quarters. An incremental refresh
+reused historical metadata rather than re-requesting all pages. Bank revenue selection explicitly uses
+net revenue after interest; inappropriate industrial ratios are suppressed. Original values/units,
+concepts, fiscal labels, acceptance/proxy availability and accession lineage are retained. Standalone
+quarter labels require matching filing report dates; comparative FY labels are not silently reused.
+Visa company-wide EPS is absent; XOM maps to a new holding-company CIK with short history. Neither gap
+was filled using invented EPS or an unverified predecessor merge.
+
+Source duration/revision/fiscal and ratio reconciliation checks: 24 selected tests passed; updated
+macro/statement unit checks: 8 passed. Mypy passed 54 source modules at that point. Same-filing YTD
+differencing excludes EPS and cross-vintage inputs. Actual ratio timeline/reconciliation outputs are
+being produced before advancing to macro collection. Earlier pagination guard failures promoted no
+accepted snapshot and are not represented as successful runs.
+
+Phase B completed: the incremental collection made zero new historical-page requests, retained 88,242
+source facts and 1,061 direct quarters, with 866 revenue/income/EPS-complete quarters. Reconciliation
+produced 14 explicitly same-filing derived quarters, ratio timelines for 20 companies and zero release
+order inversions. Detailed coverage is in financial-data-reconciliation.md and its JSON receipts.
+
+## Phase C: macro integration
+
+Authenticated FRED/ALFRED collection completed all 12 candidate series: 227,369 accepted real-time
+observation rows. Daily-series 2,000-vintage response limits required bounded five-year windows and
+pagination. Earlier failed attempts promoted no accepted snapshot; immutable source pages were reused.
+Rows with observation dates after claimed vintage dates (VIXCLS) were quarantined, not silently assigned
+fictional release times. VIX's affected history is excluded from PIT feature eligibility. Date-only
+vintages use explicit next-day UTC availability proxies; clipped boundary as-of snapshots are flagged.
+Revision counters distinguish changed values from duplicate window-boundary values. Synthetic macro
+revision/missing/stale/future-date checks pass; full regression results follow after integration.
+A new research protocol was locked before outcome comparisons: 2021-2023 is exposed development,
+2025 onward is final evaluation only after freezing selection, and retrospective NLP is never promoted.
+
+## Phase D: news and corporate event intelligence
+
+All 20 company news feeds were synchronized. Current intelligence has 22,623 associations (2,711
+new), 152 near-duplicate associations, 22,471 clusters and 2,011 candidate multi-company associations.
+FinBERT scores retain artifact/tokenizer/inference/text/processing provenance and hash-before-load.
+23 candidate event types and official 8-K filing-item evidence are separate from verified narratives.
+The pinned HF revision's primary-source date is 2026-10-12; historical training cutoff is not established
+and retrospective 2015-2020 NLP cannot pass approval. Extended event windows are 1/3/5/10/30 full
+sessions; dates before a full post-disclosure session are not used as if the event preceded the open.
+Selected news/event/feature tests passed (16-test and 22-test checks); no sentiment/event accuracy or
+causal impact claim follows from those tests.
+
+## Phase E: features and protocol
+
+Created separate version-two panels for 7/30/90 sessions: 85,140 rows each. Retrospective news panel has
+30,220 input rows; all eight feature-arm intersection has 8,418 rows. Technical RSI/MACD/Bollinger/ATR/
+EMA/drawdown/gap features are trailing with missing-bar resets. Financial and macro joins enforce
+strict availability and age limits; original features/model artifacts remain unchanged. The protocol
+was locked before outcome comparisons; 2025+ is reserved until frozen selection. One Ridge development
+smoke used 13,755/6,435/9,794 purged rows and remains unapproved. Full family/ablation/financial trials
+are running serially under the heavy-job lease, with two numerical threads.
+
+## Continuation Phase F/G/H work package — 2026-12-06
+
+- Completed locked v2 development comparisons and untouched 2025+ final evaluation. Serialization failed before final fitting on undefined development Spearman correlation; preserved frozen choices and recovered existing artifacts using an explicit one-use resume claim. No final-based retuning. Full positive/negative results and uncertainty are in the new research reports. All candidates remain unapproved.
+- Executed 993 non-overlapping development-only filing association studies across 19 issuers. Official filing metadata is distinguished from verified event narratives; no causal severity model.
+- Wrote 52 current financial candidate forecasts; stock inference abstained on all 60 company/horizon combinations because required complete inputs were absent.
+- Added holding evidence, deterministic deterioration/drawdown review alerts and Decimal hypothetical scenarios. Added paginated immutable-snapshot statement/indicator/macro/news/event/forecast contracts and operational status routes.
+- Added explicit Alembic 0005 accounts, Argon2id password hashing, expiring opaque access tokens, rotating refresh credentials, replay family revocation, logout/all, disabled-by-default registration, role-gated admin reads, persistent limits and explicit CORS. Disposable native PostgreSQL account tests: 3 passed.
+- Full preliminary suite: 103 passed, 2 optional boosting failures from the missing macOS OpenMP runtime environment. A corrected run with the documented runtime environment is in progress; failures are retained, not skipped.
+- Upgraded filelock/Transformers after final training; original research locks remain archived. Installed-environment pip-audit found no known vulnerabilities. Pinned/hash-verified FinBERT loaded and scored a labeled synthetic compatibility fixture under the upgraded dependency set.
+- Docker ARM PostgreSQL container actually started after image download; full image build, disposable Docker integration tests and encrypted restore exercise are in progress. No production acceptance claim.
+
+## Continuation Phase I acceptance checks — 2026-12-06
+
+- Native ARM PostgreSQL container started on an isolated loopback port. Full current suite against that disposable PostgreSQL: **112 passed, 0 skipped**, 69% overall coverage. This includes account isolation/revocation, database cross-worker lease, immediate abandoned-job recovery, three-attempt dead-letter handling, migration roundtrip, and actual backup restoration. No failing test was suppressed.
+- Encrypted pg_dump custom archive used an exported repeatable-read snapshot. Fernet authentication, owner-only key/archive permissions, pg_restore into a fresh restore_* database, all row-count/schema/hash checks and Decimal ledger replay matched. Existing-target and authenticated-corruption rejection passed. Synthetic seven-transaction fixture only; original working database untouched. Receipt: reports/backup-restore-v2.json.
+- Current profiles were collected for all 20 companies; labels are current Finnhub industries, not historical GICS sectors.
+- Growth objectives completed 21 additional development-only fits. Final results were not reused; these new objectives require future holdout evidence.
+- Extended worker schedules now cover statements/reconciliation, macro, profiles, financial feature generation, opt-in candidate inference, portfolio valuations and review alerts; optional NLP is explicitly reported unavailable if its runtime/revision is absent. Training is opt-in, development-only and cannot approve/activate a policy.
+- ARM backend image build is executing with actual dependency downloads. Isolated Compose runtime/restart checks and remote CI remain pending until their observed receipts are recorded.

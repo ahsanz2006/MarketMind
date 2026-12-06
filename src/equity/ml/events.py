@@ -9,7 +9,7 @@ def event_study(
     event_index: int,
     estimation_sessions: int = 120,
     gap: int = 10,
-    windows: tuple[int, ...] = (1, 3, 5),
+    windows: tuple[int, ...] = (1, 3, 5, 10, 30),
 ) -> dict[str, Any]:
     """Market-model association, not a causal impact claim. Inputs are aligned session returns.
 
@@ -30,16 +30,24 @@ def event_study(
         raise ValueError("Degenerate market returns")
     alpha, beta = np.linalg.lstsq(np.column_stack([np.ones(len(x)), x]), y, rcond=None)[0]
     result = {}
+    residual = y - (alpha + beta * x)
+    residual_sd = float(np.std(residual, ddof=2))
+    intervals = {}
     for window in windows:
         actual = stock_returns[event_index : event_index + window]
         expected = alpha + beta * market_returns[event_index : event_index + window]
         if not np.isfinite(actual).all() or not np.isfinite(expected).all():
             raise ValueError("Incomplete post-event window")
         result[str(window)] = float(np.sum(actual - expected))
+        se = residual_sd * np.sqrt(window)
+        intervals[str(window)] = [result[str(window)] - 1.96 * se, result[str(window)] + 1.96 * se]
     return {
         "alpha": float(alpha),
         "beta": float(beta),
         "car": result,
+        "car_iid_residual_95_intervals": intervals,
+        "uncertainty_limit": "Illustrative iid pre-event residual approximation; not clustered event inference",
+        "estimation_observations": len(y),
         "estimation_sessions": estimation_sessions,
         "gap_sessions": gap,
         "interpretation": "Historical abnormal-return association; no causal attribution",

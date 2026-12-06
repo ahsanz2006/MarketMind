@@ -49,7 +49,7 @@ services:
     user: "${EQUITY_WORKER_UID:-10001}:${EQUITY_WORKER_GID:-10001}"
     profiles: [tools]
     entrypoint: ["equity"]
-    command: ["--help"]
+    command: ["worker"]
     volumes: ["./Data:/app/Data", "./var:/app/var"]
     mem_limit: 5g
     cpus: 2

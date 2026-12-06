@@ -1,0 +1,16 @@
+{
+  "fixture": "SYNTHETIC only; original working database untouched",
+  "encrypted_backup": true,
+  "isolated_restore": true,
+  "existing_target_rejected": true,
+  "authenticated_corruption_rejected": true,
+  "schema_counts_hashes_equal": true,
+  "ledger_replay_equal": true,
+  "ledger_rows": 7,
+  "revision": "0005_accounts",
+  "elapsed_seconds": 1.2414922079988173,
+  "cash": "774.4600000000000000",
+  "nav": "1004.147500000000000000",
+  "holdings": 1,
+  "key_owner_only": true
+}

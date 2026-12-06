@@ -1,4 +1,6 @@
+import hashlib
 import json
+from datetime import UTC, datetime
 from typing import Any
 
 import polars as pl
@@ -23,6 +25,16 @@ def score_news(
         "source_snapshot": source.name,
         "model": scorer.model_name,
         "revision": scorer.revision,
+        "weights_sha256": scorer.expected_sha256,
+        "tokenizer_revision": scorer.revision,
+        "inference_configuration": {
+            "device": "cpu",
+            "batch_size": 8,
+            "max_length": 512,
+            "truncation": True,
+            "safetensors_only": True,
+        },
+        "processing_started_at": datetime.now(UTC),
         "scored": 0,
         "max_articles": max_articles,
         "partial": max_articles is not None,
@@ -49,6 +61,14 @@ def score_news(
                 ]
                 output = frame.hstack(pl.DataFrame(scores)).with_columns(
                     pl.Series("event_candidates", events),
+                    pl.Series(
+                        "source_text_sha256",
+                        [
+                            hashlib.sha256(text.encode()).hexdigest()
+                            for text in frame["headline"].to_list()
+                        ],
+                    ),
+                    pl.lit(datetime.now(UTC)).alias("processed_at"),
                     pl.lit(scorer.revision).alias("sentiment_revision"),
                     pl.lit(settings.finbert_available_at, dtype=pl.Datetime("us", "UTC")).alias(
                         "sentiment_model_available_at"

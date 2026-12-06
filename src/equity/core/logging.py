@@ -12,6 +12,11 @@ class JSONFormatter(logging.Formatter):
                 "level": record.levelname,
                 "logger": record.name,
                 "event": record.getMessage(),
+                **{
+                    key: getattr(record, key)
+                    for key in ("request_id", "route", "status", "duration_ms")
+                    if hasattr(record, key)
+                },
             }
         )
 

@@ -5,10 +5,14 @@ from typing import Any
 import numpy as np
 import polars as pl
 from sklearn.metrics import (
+    accuracy_score,
     average_precision_score,
     brier_score_loss,
+    f1_score,
     log_loss,
     mean_absolute_error,
+    precision_score,
+    recall_score,
     roc_auc_score,
 )
 
@@ -65,6 +69,11 @@ def classification_metrics(y: np.ndarray, p: np.ndarray) -> dict[str, Any]:
             }
         )
     return {
+        "accuracy": float(accuracy_score(y, p >= 0.5)),
+        "precision": float(precision_score(y, p >= 0.5, zero_division=0)),
+        "recall": float(recall_score(y, p >= 0.5, zero_division=0)),
+        "f1": float(f1_score(y, p >= 0.5, zero_division=0)),
+        "classification_threshold": 0.5,
         "roc_auc": float(roc_auc_score(y, p)) if len(np.unique(y)) == 2 else None,
         "pr_auc": float(average_precision_score(y, p)) if y.sum() else None,
         "brier": float(brier_score_loss(y, p)),
@@ -77,6 +86,8 @@ def classification_metrics(y: np.ndarray, p: np.ndarray) -> dict[str, Any]:
 def regression_metrics(y: np.ndarray, p: np.ndarray) -> dict[str, float]:
     return {
         "mae": float(mean_absolute_error(y, p)),
+        "rmse": float(np.sqrt(np.mean((y - p) ** 2))),
+        "forecast_bias": float(np.mean(p - y)),
         "median_absolute_error": float(np.median(np.abs(y - p))),
     }
 

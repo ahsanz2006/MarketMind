@@ -1,11 +1,12 @@
 import hashlib
+import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import polars as pl
 
-from equity.core.clock import cutoff_at, sessions
+from equity.core.clock import calendar, sessions
 from equity.core.config import Settings
 from equity.core.errors import EquityError
 from equity.data.storage import SnapshotStore, sha256
@@ -53,7 +54,7 @@ def study_event(
         scan_bars(source, [symbol, benchmark])
         .filter(
             pl.col("session").is_between(
-                (event_at - timedelta(days=500)).date(), (event_at + timedelta(days=30)).date()
+                (event_at - timedelta(days=500)).date(), (event_at + timedelta(days=70)).date()
             )
         )
         .select("symbol", "session", "adj_close")
@@ -82,7 +83,7 @@ def study_event(
     eligible = [
         i
         for i, day in enumerate(frame["session"].to_list())
-        if cutoff_at(day) - timedelta(minutes=30) > event_at
+        if calendar().session_open(str(day)).to_pydatetime() > event_at
     ]
     if not eligible:
         raise ValueError("No observed post-event market session")
@@ -106,6 +107,13 @@ def study_event(
         "interpretation": result["interpretation"],
         "estimation_sessions": result["estimation_sessions"],
         "gap_sessions": result["gap_sessions"],
+        "uncertainty": json.dumps(
+            {
+                "intervals": result["car_iid_residual_95_intervals"],
+                "limitation": result["uncertainty_limit"],
+                "observations": result["estimation_observations"],
+            }
+        ),
     }
     output = pl.DataFrame([record])
     try:

@@ -1,0 +1,55 @@
+{
+  "declared_at": "2026-12-06 13:20:39.211450+00:00",
+  "version": "research-v2",
+  "purpose": "Separate engineering validity, retrospective NLP association and deployable point-in-time forecasting",
+  "survivor_selected": true,
+  "stock_horizons_sessions": [
+    7,
+    30,
+    90
+  ],
+  "entry": "next adjusted open",
+  "exit": "adjusted open h sessions after entry",
+  "downside_threshold": -0.08,
+  "technical_version": "technical-v2",
+  "financial_target_basis": "earliest available SEC filing standalone quarter, not independent issuer IR release",
+  "development": {
+    "train_end_exclusive": "2019-01-01",
+    "calibration_end_exclusive": "2021-01-01",
+    "evaluation_end_exclusive": "2024-01-01",
+    "evaluation_status": "Previously exposed 2021-2023; development evidence only"
+  },
+  "retrospective_news_comparison": {
+    "train_end_exclusive": "2018-01-01",
+    "calibration_end_exclusive": "2019-01-01",
+    "evaluation_end_exclusive": "2021-01-01",
+    "matched_rows": "Exact symbol/session intersection across all feature arms",
+    "historically_deployable": false,
+    "use": "Retrospective association only; cannot pass approval gate"
+  },
+  "final": {
+    "train_end_exclusive": "2024-01-01",
+    "calibration_end_exclusive": "2025-01-01",
+    "test_start": "2025-01-01",
+    "test_metrics_allowed": "One frozen candidate per horizon/objective after development selection; no test-driven retuning"
+  },
+  "engines": [
+    "linear",
+    "ridge",
+    "elasticnet",
+    "randomforest",
+    "hist",
+    "xgboost",
+    "lightgbm"
+  ],
+  "hyperparameters": "Fixed code defaults; no final-test tuning",
+  "embargo_sessions": 5,
+  "purge": "Labels must end before next split, with additional 5 XNYS sessions before boundary",
+  "approval": "Must beat appropriate baselines with date-block uncertainty, temporal/provenance/coverage stability and independent policy/rights review. All research candidates remain unapproved without independent review. Retrospective NLP never promoted.",
+  "resource_budget": {
+    "threads": 2,
+    "managed_memory": "2GB",
+    "heavy_jobs": 1
+  },
+  "seed": 42
+}

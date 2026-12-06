@@ -16,7 +16,10 @@ class Adapters:
     def __init__(self, settings: Settings, client: ProviderClient | None = None) -> None:
         self.settings = settings
         self.client = client or ProviderClient(
-            Budget(settings.state_dir / "provider-budgets.sqlite")
+            Budget(settings.state_dir / "provider-budgets.sqlite"),
+            timeout=settings.provider_timeout_seconds,
+            cache_seconds=settings.provider_cache_seconds,
+            circuit_seconds=settings.provider_circuit_seconds,
         )
 
     def sec(self, cik: int, submissions: bool = False) -> dict[str, Any]:
@@ -28,9 +31,12 @@ class Adapters:
         data = self.client.get_json(
             "sec",
             f"https://data.sec.gov/{route}/CIK{cik:010d}.json",
-            headers={"User-Agent": self.settings.sec_user_agent},
+            headers={
+                "User-Agent": self.settings.sec_user_agent,
+                "Accept-Encoding": "gzip, deflate",
+            },
             daily_limit=5000,
-            spacing=0.3,
+            spacing=0.4,
         )
         if not isinstance(data, dict) or ("filings" if submissions else "facts") not in data:
             raise EquityError("provider_schema", "Unexpected SEC schema", 503)
@@ -42,11 +48,87 @@ class Adapters:
         data = self.client.get_json(
             "sec",
             "https://www.sec.gov/files/company_tickers.json",
-            headers={"User-Agent": self.settings.sec_user_agent},
+            headers={
+                "User-Agent": self.settings.sec_user_agent,
+                "Accept-Encoding": "gzip, deflate",
+            },
             daily_limit=5000,
-            spacing=0.3,
+            spacing=0.4,
         )
         return {row["ticker"]: int(row["cik_str"]) for row in data.values()}
+
+    def sec_history(self, name: str) -> dict[str, Any]:
+        import re
+
+        if (
+            not re.fullmatch(r"CIK[0-9]{10}-submissions-[0-9]+\.json", name)
+            or "@" not in self.settings.sec_user_agent
+        ):
+            raise ValueError("Verified SEC historical submission filename required")
+        data = self.client.get_json(
+            "sec",
+            f"https://data.sec.gov/submissions/{name}",
+            headers={
+                "User-Agent": self.settings.sec_user_agent,
+                "Accept-Encoding": "gzip, deflate",
+            },
+            daily_limit=5000,
+            spacing=0.4,
+        )
+        if not isinstance(data, dict) or "accessionNumber" not in data:
+            raise EquityError(
+                "provider_schema", "Unexpected historical SEC submissions schema", 503
+            )
+        return data
+
+    def finnhub(self, endpoint: str, params: dict[str, Any]) -> Any:
+        allowed = {
+            "stock/profile2",
+            "quote",
+            "stock/candle",
+            "calendar/earnings",
+            "stock/metric",
+            "stock/earnings",
+            "company-news",
+        }
+        if endpoint not in allowed:
+            raise ValueError("Unsupported Finnhub endpoint")
+        key = self.settings.finnhub_api_key.get_secret_value()
+        if not key:
+            raise ValueError("EQUITY_FINNHUB_API_KEY is required")
+        return self.client.get_json(
+            "finnhub",
+            f"https://finnhub.io/api/v1/{endpoint}",
+            params=params,
+            headers={"X-Finnhub-Token": key},
+            daily_limit=200,
+            spacing=1.1,
+        )
+
+    def fred(self, endpoint: str, params: dict[str, Any]) -> dict[str, Any]:
+        if endpoint not in {
+            "series",
+            "series/observations",
+            "series/vintagedates",
+            "series/release",
+            "release/dates",
+        }:
+            raise ValueError("Unsupported FRED endpoint")
+        key = self.settings.fred_api_key.get_secret_value()
+        if not key:
+            raise ValueError("EQUITY_FRED_API_KEY is required")
+        data = self.client.get_json(
+            "fred",
+            f"https://api.stlouisfed.org/fred/{endpoint}",
+            params={**params, "api_key": key, "file_type": "json"},
+            daily_limit=500,
+            spacing=0.6,
+        )
+        if not isinstance(data, dict) or "error_code" in data:
+            raise EquityError(
+                "provider_schema", "FRED endpoint returned an error or invalid schema", 503
+            )
+        return data
 
     def news(self, symbol: str, start: date, end: date) -> list[dict[str, Any]]:
         key = self.settings.finnhub_api_key.get_secret_value()

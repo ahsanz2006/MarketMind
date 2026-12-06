@@ -1,0 +1,644 @@
+{
+  "source_snapshot": "a4a4bc4470a443059c19030035a47303",
+  "development_only": true,
+  "final_evaluation": "BLOCKED: additional objectives were not frozen before final outcomes became exposed; await future data",
+  "approval": false,
+  "objectives": {
+    "revenue_growth": {
+      "linear": {
+        "model_id": "4a91ffa798a241f69ed68c268b1fcd34",
+        "rows": {
+          "train": 262,
+          "calibration": 81,
+          "test": 101
+        },
+        "metrics": {
+          "mae": 0.10349512720480171,
+          "rmse": 0.2285815640345437,
+          "forecast_bias": -0.03613712928613944,
+          "median_absolute_error": 0.03846892611442296,
+          "seasonal_baseline": {
+            "mae": 0.22611892639504194,
+            "rmse": 0.4062205160546246,
+            "forecast_bias": -0.04036457030648951,
+            "median_absolute_error": 0.11527396582948746
+          },
+          "last_quarter_baseline": {
+            "mae": 0.10928549039254896,
+            "rmse": 0.22959284159444085,
+            "forecast_bias": -0.025812174778868907,
+            "median_absolute_error": 0.04403774262968784
+          },
+          "interval_coverage": 0.8415841584158416,
+          "interval_radius": 0.15922402439394834,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "ridge": {
+        "model_id": "abff0874bb3644649d166d70e6d68257",
+        "rows": {
+          "train": 262,
+          "calibration": 81,
+          "test": 101
+        },
+        "metrics": {
+          "mae": 0.10338081486348533,
+          "rmse": 0.22864517479513802,
+          "forecast_bias": -0.036263925910477286,
+          "median_absolute_error": 0.03872381582010864,
+          "seasonal_baseline": {
+            "mae": 0.22611892639504194,
+            "rmse": 0.4062205160546246,
+            "forecast_bias": -0.04036457030648951,
+            "median_absolute_error": 0.11527396582948746
+          },
+          "last_quarter_baseline": {
+            "mae": 0.10928549039254896,
+            "rmse": 0.22959284159444085,
+            "forecast_bias": -0.025812174778868907,
+            "median_absolute_error": 0.04403774262968784
+          },
+          "interval_coverage": 0.8415841584158416,
+          "interval_radius": 0.15644057389888044,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "elasticnet": {
+        "model_id": "502c4da7c43f46a49669e6655946a9b8",
+        "rows": {
+          "train": 262,
+          "calibration": 81,
+          "test": 101
+        },
+        "metrics": {
+          "mae": 0.10339520475287496,
+          "rmse": 0.22858382506462305,
+          "forecast_bias": -0.036253692267942964,
+          "median_absolute_error": 0.03867186087341956,
+          "seasonal_baseline": {
+            "mae": 0.22611892639504194,
+            "rmse": 0.4062205160546246,
+            "forecast_bias": -0.04036457030648951,
+            "median_absolute_error": 0.11527396582948746
+          },
+          "last_quarter_baseline": {
+            "mae": 0.10928549039254896,
+            "rmse": 0.22959284159444085,
+            "forecast_bias": -0.025812174778868907,
+            "median_absolute_error": 0.04403774262968784
+          },
+          "interval_coverage": 0.8415841584158416,
+          "interval_radius": 0.15730799274677276,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "randomforest": {
+        "model_id": "36ad5a5b1dd94dbda135e5ef10ac0ce1",
+        "rows": {
+          "train": 262,
+          "calibration": 81,
+          "test": 101
+        },
+        "metrics": {
+          "mae": 0.10837589311959211,
+          "rmse": 0.25702108138148555,
+          "forecast_bias": -0.05083515151219458,
+          "median_absolute_error": 0.03990031968138247,
+          "seasonal_baseline": {
+            "mae": 0.22611892639504194,
+            "rmse": 0.4062205160546246,
+            "forecast_bias": -0.04036457030648951,
+            "median_absolute_error": 0.11527396582948746
+          },
+          "last_quarter_baseline": {
+            "mae": 0.10928549039254896,
+            "rmse": 0.22959284159444085,
+            "forecast_bias": -0.025812174778868907,
+            "median_absolute_error": 0.04403774262968784
+          },
+          "interval_coverage": 0.8514851485148515,
+          "interval_radius": 0.15816696781384895,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "hist": {
+        "model_id": "e5840b2aa13847b3a597d9e836d6d9eb",
+        "rows": {
+          "train": 262,
+          "calibration": 81,
+          "test": 101
+        },
+        "metrics": {
+          "mae": 0.10918376688635431,
+          "rmse": 0.25959233051185643,
+          "forecast_bias": -0.050356993081669285,
+          "median_absolute_error": 0.03634999213444923,
+          "seasonal_baseline": {
+            "mae": 0.22611892639504194,
+            "rmse": 0.4062205160546246,
+            "forecast_bias": -0.04036457030648951,
+            "median_absolute_error": 0.11527396582948746
+          },
+          "last_quarter_baseline": {
+            "mae": 0.10928549039254896,
+            "rmse": 0.22959284159444085,
+            "forecast_bias": -0.025812174778868907,
+            "median_absolute_error": 0.04403774262968784
+          },
+          "interval_coverage": 0.8514851485148515,
+          "interval_radius": 0.16721001820196088,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "xgboost": {
+        "model_id": "1154336c9220491da8bded4fd2d55858",
+        "rows": {
+          "train": 262,
+          "calibration": 81,
+          "test": 101
+        },
+        "metrics": {
+          "mae": 0.12020996603660705,
+          "rmse": 0.2626463499407248,
+          "forecast_bias": -0.04577793609276124,
+          "median_absolute_error": 0.047512731253116135,
+          "seasonal_baseline": {
+            "mae": 0.22611892639504194,
+            "rmse": 0.4062205160546246,
+            "forecast_bias": -0.04036457030648951,
+            "median_absolute_error": 0.11527396582948746
+          },
+          "last_quarter_baseline": {
+            "mae": 0.10928549039254896,
+            "rmse": 0.22959284159444085,
+            "forecast_bias": -0.025812174778868907,
+            "median_absolute_error": 0.04403774262968784
+          },
+          "interval_coverage": 0.8316831683168316,
+          "interval_radius": 0.16321379104453437,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "lightgbm": {
+        "model_id": "fd983cb2bd4a49b2b194de14ed7d1fed",
+        "rows": {
+          "train": 262,
+          "calibration": 81,
+          "test": 101
+        },
+        "metrics": {
+          "mae": 0.10947562754008615,
+          "rmse": 0.26119173136856694,
+          "forecast_bias": -0.055889978713526856,
+          "median_absolute_error": 0.03861696250096815,
+          "seasonal_baseline": {
+            "mae": 0.22611892639504194,
+            "rmse": 0.4062205160546246,
+            "forecast_bias": -0.04036457030648951,
+            "median_absolute_error": 0.11527396582948746
+          },
+          "last_quarter_baseline": {
+            "mae": 0.10928549039254896,
+            "rmse": 0.22959284159444085,
+            "forecast_bias": -0.025812174778868907,
+            "median_absolute_error": 0.04403774262968784
+          },
+          "interval_coverage": 0.8712871287128713,
+          "interval_radius": 0.1767197537594221,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      }
+    },
+    "net_income_growth": {
+      "linear": {
+        "model_id": "4b489b01e38d4ddc8b377449457d303c",
+        "rows": {
+          "train": 329,
+          "calibration": 96,
+          "test": 107
+        },
+        "metrics": {
+          "mae": 1.1712712497950446,
+          "rmse": 3.2286889624770563,
+          "forecast_bias": 0.04539127296152006,
+          "median_absolute_error": 0.647589557249174,
+          "seasonal_baseline": {
+            "mae": 1.5878899804392543,
+            "rmse": 4.679109976022416,
+            "forecast_bias": -0.39093130718327884,
+            "median_absolute_error": 0.4044884022241287
+          },
+          "last_quarter_baseline": {
+            "mae": 0.9176265612781717,
+            "rmse": 3.099777023017156,
+            "forecast_bias": -0.3851968586154451,
+            "median_absolute_error": 0.2186146348344567
+          },
+          "interval_coverage": 0.897196261682243,
+          "interval_radius": 1.2372074138176656,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "ridge": {
+        "model_id": "afa30e7cb7b74452b35782c4809cbd06",
+        "rows": {
+          "train": 329,
+          "calibration": 96,
+          "test": 107
+        },
+        "metrics": {
+          "mae": 1.1714577700198807,
+          "rmse": 3.22899450791316,
+          "forecast_bias": 0.04522558746252789,
+          "median_absolute_error": 0.6478468837582725,
+          "seasonal_baseline": {
+            "mae": 1.5878899804392543,
+            "rmse": 4.679109976022416,
+            "forecast_bias": -0.39093130718327884,
+            "median_absolute_error": 0.4044884022241287
+          },
+          "last_quarter_baseline": {
+            "mae": 0.9176265612781717,
+            "rmse": 3.099777023017156,
+            "forecast_bias": -0.3851968586154451,
+            "median_absolute_error": 0.2186146348344567
+          },
+          "interval_coverage": 0.897196261682243,
+          "interval_radius": 1.2360200754722883,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "elasticnet": {
+        "model_id": "bf9e9a7804f34bd694b191a17d3294ff",
+        "rows": {
+          "train": 329,
+          "calibration": 96,
+          "test": 107
+        },
+        "metrics": {
+          "mae": 1.1713102097379482,
+          "rmse": 3.22872851697876,
+          "forecast_bias": 0.04531132287563612,
+          "median_absolute_error": 0.647738900798848,
+          "seasonal_baseline": {
+            "mae": 1.5878899804392543,
+            "rmse": 4.679109976022416,
+            "forecast_bias": -0.39093130718327884,
+            "median_absolute_error": 0.4044884022241287
+          },
+          "last_quarter_baseline": {
+            "mae": 0.9176265612781717,
+            "rmse": 3.099777023017156,
+            "forecast_bias": -0.3851968586154451,
+            "median_absolute_error": 0.2186146348344567
+          },
+          "interval_coverage": 0.897196261682243,
+          "interval_radius": 1.233626901893484,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "randomforest": {
+        "model_id": "18d9cd209cd74eceb1be2bf2fc4ea0b4",
+        "rows": {
+          "train": 329,
+          "calibration": 96,
+          "test": 107
+        },
+        "metrics": {
+          "mae": 1.6670293674877552,
+          "rmse": 3.6726809073123143,
+          "forecast_bias": 0.2098291631453288,
+          "median_absolute_error": 0.6800625105952836,
+          "seasonal_baseline": {
+            "mae": 1.5878899804392543,
+            "rmse": 4.679109976022416,
+            "forecast_bias": -0.39093130718327884,
+            "median_absolute_error": 0.4044884022241287
+          },
+          "last_quarter_baseline": {
+            "mae": 0.9176265612781717,
+            "rmse": 3.099777023017156,
+            "forecast_bias": -0.3851968586154451,
+            "median_absolute_error": 0.2186146348344567
+          },
+          "interval_coverage": 0.9158878504672897,
+          "interval_radius": 4.770714228257319,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "hist": {
+        "model_id": "b62c84e946da421c96e3c94059fcee65",
+        "rows": {
+          "train": 329,
+          "calibration": 96,
+          "test": 107
+        },
+        "metrics": {
+          "mae": 1.613938876474982,
+          "rmse": 3.50183029290098,
+          "forecast_bias": 0.2353514150530288,
+          "median_absolute_error": 0.9080933614251073,
+          "seasonal_baseline": {
+            "mae": 1.5878899804392543,
+            "rmse": 4.679109976022416,
+            "forecast_bias": -0.39093130718327884,
+            "median_absolute_error": 0.4044884022241287
+          },
+          "last_quarter_baseline": {
+            "mae": 0.9176265612781717,
+            "rmse": 3.099777023017156,
+            "forecast_bias": -0.3851968586154451,
+            "median_absolute_error": 0.2186146348344567
+          },
+          "interval_coverage": 0.9065420560747663,
+          "interval_radius": 3.7599500509573365,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "xgboost": {
+        "model_id": "53b540f5722349878f995c4c77d4ef1d",
+        "rows": {
+          "train": 329,
+          "calibration": 96,
+          "test": 107
+        },
+        "metrics": {
+          "mae": 1.5188008732702685,
+          "rmse": 3.9337817384667115,
+          "forecast_bias": -0.9043989766517214,
+          "median_absolute_error": 0.4795946320835374,
+          "seasonal_baseline": {
+            "mae": 1.5878899804392543,
+            "rmse": 4.679109976022416,
+            "forecast_bias": -0.39093130718327884,
+            "median_absolute_error": 0.4044884022241287
+          },
+          "last_quarter_baseline": {
+            "mae": 0.9176265612781717,
+            "rmse": 3.099777023017156,
+            "forecast_bias": -0.3851968586154451,
+            "median_absolute_error": 0.2186146348344567
+          },
+          "interval_coverage": 0.897196261682243,
+          "interval_radius": 3.267292636068714,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "lightgbm": {
+        "model_id": "3323a5758b5c43ab853767fdf2704093",
+        "rows": {
+          "train": 329,
+          "calibration": 96,
+          "test": 107
+        },
+        "metrics": {
+          "mae": 1.6442241662731052,
+          "rmse": 3.6448793472101375,
+          "forecast_bias": 0.16461305848409882,
+          "median_absolute_error": 0.789836702304146,
+          "seasonal_baseline": {
+            "mae": 1.5878899804392543,
+            "rmse": 4.679109976022416,
+            "forecast_bias": -0.39093130718327884,
+            "median_absolute_error": 0.4044884022241287
+          },
+          "last_quarter_baseline": {
+            "mae": 0.9176265612781717,
+            "rmse": 3.099777023017156,
+            "forecast_bias": -0.3851968586154451,
+            "median_absolute_error": 0.2186146348344567
+          },
+          "interval_coverage": 0.897196261682243,
+          "interval_radius": 3.6694634379249025,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      }
+    },
+    "margin_change": {
+      "linear": {
+        "model_id": "29a5f39526814397947ef51366620db9",
+        "rows": {
+          "train": 243,
+          "calibration": 69,
+          "test": 56
+        },
+        "metrics": {
+          "mae": 0.05701594251719665,
+          "rmse": 0.16168611292267,
+          "forecast_bias": -0.007068474218080529,
+          "median_absolute_error": 0.025021805574173033,
+          "seasonal_baseline": {
+            "mae": 0.07480768285855856,
+            "rmse": 0.1708523991303138,
+            "forecast_bias": -0.009637731684089611,
+            "median_absolute_error": 0.034060185310817365
+          },
+          "last_quarter_baseline": {
+            "mae": 0.059067353118138856,
+            "rmse": 0.13290556002002785,
+            "forecast_bias": -0.00850422569576226,
+            "median_absolute_error": 0.023238902520840314
+          },
+          "interval_coverage": 0.9642857142857143,
+          "interval_radius": 0.17417836911216233,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "ridge": {
+        "model_id": "4634eb821e634f9e9822585e7104a45c",
+        "rows": {
+          "train": 243,
+          "calibration": 69,
+          "test": 56
+        },
+        "metrics": {
+          "mae": 0.05696757657339683,
+          "rmse": 0.16161257914671537,
+          "forecast_bias": -0.007055998926831437,
+          "median_absolute_error": 0.024938740319543684,
+          "seasonal_baseline": {
+            "mae": 0.07480768285855856,
+            "rmse": 0.1708523991303138,
+            "forecast_bias": -0.009637731684089611,
+            "median_absolute_error": 0.034060185310817365
+          },
+          "last_quarter_baseline": {
+            "mae": 0.059067353118138856,
+            "rmse": 0.13290556002002785,
+            "forecast_bias": -0.00850422569576226,
+            "median_absolute_error": 0.023238902520840314
+          },
+          "interval_coverage": 0.9642857142857143,
+          "interval_radius": 0.17557791077976287,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "elasticnet": {
+        "model_id": "e9399ff710024b4caf9af2ca2a67aed7",
+        "rows": {
+          "train": 243,
+          "calibration": 69,
+          "test": 56
+        },
+        "metrics": {
+          "mae": 0.05676300608425463,
+          "rmse": 0.16143860359809634,
+          "forecast_bias": -0.006881569567767786,
+          "median_absolute_error": 0.02491912391321316,
+          "seasonal_baseline": {
+            "mae": 0.07480768285855856,
+            "rmse": 0.1708523991303138,
+            "forecast_bias": -0.009637731684089611,
+            "median_absolute_error": 0.034060185310817365
+          },
+          "last_quarter_baseline": {
+            "mae": 0.059067353118138856,
+            "rmse": 0.13290556002002785,
+            "forecast_bias": -0.00850422569576226,
+            "median_absolute_error": 0.023238902520840314
+          },
+          "interval_coverage": 0.9642857142857143,
+          "interval_radius": 0.1777784783292452,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "randomforest": {
+        "model_id": "b32793f73ca14da3b52d992db90af3b5",
+        "rows": {
+          "train": 243,
+          "calibration": 69,
+          "test": 56
+        },
+        "metrics": {
+          "mae": 0.06395277339323178,
+          "rmse": 0.1648411562713856,
+          "forecast_bias": 0.0012637844605290968,
+          "median_absolute_error": 0.023899425389864525,
+          "seasonal_baseline": {
+            "mae": 0.07480768285855856,
+            "rmse": 0.1708523991303138,
+            "forecast_bias": -0.009637731684089611,
+            "median_absolute_error": 0.034060185310817365
+          },
+          "last_quarter_baseline": {
+            "mae": 0.059067353118138856,
+            "rmse": 0.13290556002002785,
+            "forecast_bias": -0.00850422569576226,
+            "median_absolute_error": 0.023238902520840314
+          },
+          "interval_coverage": 0.9642857142857143,
+          "interval_radius": 0.18636903521138543,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "hist": {
+        "model_id": "546eabe8ff964240b8519a1a65690c69",
+        "rows": {
+          "train": 243,
+          "calibration": 69,
+          "test": 56
+        },
+        "metrics": {
+          "mae": 0.06753314341003502,
+          "rmse": 0.16562998413083943,
+          "forecast_bias": -0.0004574583932730747,
+          "median_absolute_error": 0.029840631778271245,
+          "seasonal_baseline": {
+            "mae": 0.07480768285855856,
+            "rmse": 0.1708523991303138,
+            "forecast_bias": -0.009637731684089611,
+            "median_absolute_error": 0.034060185310817365
+          },
+          "last_quarter_baseline": {
+            "mae": 0.059067353118138856,
+            "rmse": 0.13290556002002785,
+            "forecast_bias": -0.00850422569576226,
+            "median_absolute_error": 0.023238902520840314
+          },
+          "interval_coverage": 0.9642857142857143,
+          "interval_radius": 0.17474447633414633,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "xgboost": {
+        "model_id": "572d6afad589467d8a14114e7afc26bd",
+        "rows": {
+          "train": 243,
+          "calibration": 69,
+          "test": 56
+        },
+        "metrics": {
+          "mae": 0.0623304751487515,
+          "rmse": 0.15868717599997523,
+          "forecast_bias": -0.005811722861275286,
+          "median_absolute_error": 0.021244093649795903,
+          "seasonal_baseline": {
+            "mae": 0.07480768285855856,
+            "rmse": 0.1708523991303138,
+            "forecast_bias": -0.009637731684089611,
+            "median_absolute_error": 0.034060185310817365
+          },
+          "last_quarter_baseline": {
+            "mae": 0.059067353118138856,
+            "rmse": 0.13290556002002785,
+            "forecast_bias": -0.00850422569576226,
+            "median_absolute_error": 0.023238902520840314
+          },
+          "interval_coverage": 0.9464285714285714,
+          "interval_radius": 0.24242588205103666,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      },
+      "lightgbm": {
+        "model_id": "f3760675544c4245ac48dbf78500eee9",
+        "rows": {
+          "train": 243,
+          "calibration": 69,
+          "test": 56
+        },
+        "metrics": {
+          "mae": 0.07188790026859014,
+          "rmse": 0.1669286186939651,
+          "forecast_bias": -0.0027414895439732767,
+          "median_absolute_error": 0.033466804199252645,
+          "seasonal_baseline": {
+            "mae": 0.07480768285855856,
+            "rmse": 0.1708523991303138,
+            "forecast_bias": -0.009637731684089611,
+            "median_absolute_error": 0.034060185310817365
+          },
+          "last_quarter_baseline": {
+            "mae": 0.059067353118138856,
+            "rmse": 0.13290556002002785,
+            "forecast_bias": -0.00850422569576226,
+            "median_absolute_error": 0.023238902520840314
+          },
+          "interval_coverage": 0.9642857142857143,
+          "interval_radius": 0.16133372239476856,
+          "interval_nominal": 0.9
+        },
+        "approved": false
+      }
+    }
+  }
+}

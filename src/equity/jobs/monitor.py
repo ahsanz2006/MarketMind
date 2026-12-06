@@ -18,18 +18,35 @@ def monitor(settings: Settings, factory: sessionmaker[Session]) -> dict[str, Any
     now = datetime.now(UTC)
     created = 0
     with factory.begin() as session:
-        portfolios = session.scalars(
-            select(Portfolio).where(Portfolio.owner_id == settings.owner_id)
-        ).all()
+        query = select(Portfolio)
+        if settings.auth_mode == "local":
+            query = query.where(Portfolio.owner_id == settings.owner_id)
+        portfolios = session.scalars(query).all()
         for portfolio in portfolios:
             ledger = transactions(session, portfolio.id)
             symbols = [h.symbol for h in replay(ledger, {}).holdings]
             _, marks, stale = research.marks(symbols)
             value = replay(ledger, marks)
+            from equity.services.holding_intelligence import holding_evidence
+
+            intelligence = holding_evidence(settings, symbols, now)
+            for item in intelligence["evidence"]:
+                identity = item.get(
+                    "evidence_id", item.get("metric", item.get("session", "unknown"))
+                )
+                record_alert(
+                    session,
+                    portfolio.owner_id,
+                    f"{portfolio.id}:{item['code']}:{item['symbol']}:{identity}:{now.date()}",
+                    item["symbol"],
+                    "review",
+                    {**item, "portfolio_id": portfolio.id},
+                )
+                created += 1
             if stale:
                 record_alert(
                     session,
-                    settings.owner_id,
+                    portfolio.owner_id,
                     f"{portfolio.id}:stale:{now.date()}",
                     None,
                     "warning",
@@ -49,7 +66,7 @@ def monitor(settings: Settings, factory: sessionmaker[Session]) -> dict[str, Any
             for alert in summary["alerts"]:
                 record_alert(
                     session,
-                    settings.owner_id,
+                    portfolio.owner_id,
                     f"{portfolio.id}:{alert['code']}:{alert['symbol']}:{now.date()}",
                     alert["symbol"],
                     "warning",

@@ -1,0 +1,34 @@
+{
+  "/v1/statements": {
+    "http_status": 200,
+    "rows": 2
+  },
+  "/v1/financial-indicators": {
+    "http_status": 200,
+    "rows": 2
+  },
+  "/v1/macro": {
+    "http_status": 200,
+    "rows": 2
+  },
+  "/v1/news/intelligence": {
+    "http_status": 200,
+    "rows": 2
+  },
+  "/v1/events": {
+    "http_status": 200,
+    "rows": 2
+  },
+  "/v1/forecasts/financial": {
+    "http_status": 200,
+    "rows": 2
+  },
+  "/v1/forecasts/returns": {
+    "http_status": 503,
+    "rows": 0
+  },
+  "/v1/admin/provider-status": {
+    "http_status": 200,
+    "rows": 7
+  }
+}

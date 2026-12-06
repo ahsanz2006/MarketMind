@@ -28,6 +28,25 @@ from equity.ml.validation import (
 
 def estimator(engine: str, classifier: bool = False) -> BaseEstimator:
     params: dict[str, Any] = {"random_state": 42}
+    if engine in ("linear", "ridge", "elasticnet"):
+        from sklearn.linear_model import ElasticNet, LinearRegression, Ridge
+
+        if classifier:
+            model = LogisticRegression(max_iter=2000, random_state=42)
+        else:
+            model = (
+                LinearRegression()
+                if engine == "linear"
+                else Ridge(alpha=1.0)
+                if engine == "ridge"
+                else ElasticNet(alpha=0.001, l1_ratio=0.5, max_iter=5000, random_state=42)
+            )
+        return make_pipeline(StandardScaler(), model)
+    if engine == "randomforest":
+        from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
+
+        cls = RandomForestClassifier if classifier else RandomForestRegressor
+        return cls(n_estimators=100, max_depth=6, min_samples_leaf=10, n_jobs=2, **params)
     if engine == "hist":
         cls = HistGradientBoostingClassifier if classifier else HistGradientBoostingRegressor
         return cls(
@@ -48,7 +67,9 @@ def estimator(engine: str, classifier: bool = False) -> BaseEstimator:
 
         cls = LGBMClassifier if classifier else LGBMRegressor
         return cls(n_estimators=80, num_leaves=15, n_jobs=2, verbosity=-1, **params)
-    raise ValueError("Supported engines: hist, xgboost, lightgbm")
+    raise ValueError(
+        "Supported engines: hist, linear, ridge, elasticnet, randomforest, xgboost, lightgbm"
+    )
 
 
 def positive_probability(model: Any, x: np.ndarray) -> np.ndarray:

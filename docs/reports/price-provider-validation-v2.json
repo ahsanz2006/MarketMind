@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-06 13:34:31.001731+00:00",
+  "expected_session": "2026-12-04",
+  "symbols": {
+    "AAPL": {
+      "success": true,
+      "rows": 4257,
+      "first": "2010-01-04",
+      "last": "2026-12-04",
+      "calendar_gaps": 0,
+      "dividend_observations": 58,
+      "split_observations": 2,
+      "fresh": true,
+      "columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "dividend",
+        "split",
+        "session",
+        "symbol",
+        "currency",
+        "observed_at"
+      ]
+    },
+    "SPY": {
+      "success": true,
+      "rows": 4257,
+      "first": "2010-01-04",
+      "last": "2026-12-04",
+      "calendar_gaps": 0,
+      "dividend_observations": 67,
+      "split_observations": 0,
+      "fresh": true,
+      "columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "dividend",
+        "split",
+        "session",
+        "symbol",
+        "currency",
+        "observed_at"
+      ]
+    }
+  }
+}

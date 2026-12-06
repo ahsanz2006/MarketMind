@@ -1,0 +1,308 @@
+{
+  "return_forecasts": 0,
+  "financial_forecasts": 52,
+  "unavailable": [
+    {
+      "symbol": "AAPL",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "AMZN",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "COST",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "CSCO",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "CVX",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "GOOGL",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "HD",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "IBM",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "JNJ",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "JPM",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "KO",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "META",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "MSFT",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "NVDA",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "PEP",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "PG",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "UNH",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "V",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "WMT",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "XOM",
+      "horizon_sessions": 7,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "AAPL",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "AMZN",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "COST",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "CSCO",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "CVX",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "GOOGL",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "HD",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "IBM",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "JNJ",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "JPM",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "KO",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "META",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "MSFT",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "NVDA",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "PEP",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "PG",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "UNH",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "V",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "WMT",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "XOM",
+      "horizon_sessions": 30,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "AAPL",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "AMZN",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "COST",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "CSCO",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "CVX",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "GOOGL",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "HD",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "IBM",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "JNJ",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "JPM",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "KO",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "META",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "MSFT",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "NVDA",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "PEP",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "PG",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "UNH",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "V",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "WMT",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    },
+    {
+      "symbol": "XOM",
+      "horizon_sessions": 90,
+      "reason": "Missing required financial/macro/technical inputs; WAIT"
+    }
+  ],
+  "approved": false,
+  "action": "WAIT"
+}
