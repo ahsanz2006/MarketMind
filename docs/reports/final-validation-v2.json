@@ -1,0 +1,51 @@
+{
+  "recorded_at": "2026-12-06 14:36:40.658907+00:00",
+  "local_tests": {
+    "passed": 113,
+    "failed": 0,
+    "skipped": 0,
+    "latest_seconds": 15.75,
+    "coverage_previous_full_run_percent": 69
+  },
+  "checks": {
+    "uv_sync_locked": true,
+    "ruff_check": true,
+    "ruff_format_check": true,
+    "mypy_source_files": 67,
+    "compileall": true,
+    "openapi_current": true,
+    "postgres_migration_roundtrip": true,
+    "encrypted_restore": true,
+    "arm_docker_compose_restart": true,
+    "original_raw_checksums_match": true,
+    "configured_secret_scan": true
+  },
+  "third_party_audit": {
+    "installed_distributions": 118,
+    "known_vulnerabilities": 0,
+    "unpublished_application": "Source checked, excluded only from PyPI matching",
+    "advice_warning": "Collector recommends requirement hashes; resolved versions locked by uv"
+  },
+  "verified_code_ci": {
+    "id": 47661197153,
+    "url": "https://github.com/ahsanz2006/MarketMind/actions/runs/47661197153",
+    "sha": "aa0eab1dc1f9d06c6f179cdb60ca5f279770bcac",
+    "conclusion": "success",
+    "tests": {
+      "passed": 112,
+      "skipped": 1,
+      "warnings": 1,
+      "optional_boosting_passed": 2,
+      "skip": "Cached optional FinBERT weights/runtime absent; local test passed",
+      "warning": "Starlette TestClient httpx compatibility deprecation"
+    }
+  },
+  "policy_approved": false,
+  "public_production_accepted": false,
+  "signals": {
+    "WAIT": 20,
+    "BUY": 0,
+    "HOLD": 0,
+    "SELL": 0
+  }
+}

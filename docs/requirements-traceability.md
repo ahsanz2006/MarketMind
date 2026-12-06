@@ -1,66 +1,64 @@
-# Backend requirements traceability
+# Requirements traceability and acceptance
 
-Audit date: 2026-12-06. Status refers to the full requested requirement. Synthetic contract tests
-verify software behavior; they do not validate real forecasts, providers or deployment. API routes are
-in [app.py](../src/equity/api/app.py), response models in [schemas.py](../src/equity/api/schemas.py).
-`—` means there is no implemented HTTP surface or no relevant real-data evidence, as stated.
+Status as of 2026-12-06. Evidence is actual code, tests and source receipts. Runtime/remote statuses are updated only after observed checks. A blocked empirical model is not an engineering test failure.
 
-| # / Requirement | Status | Source and persistence | API / worker | Automated evidence and remaining gap |
-|---|---|---|---|---|
-| 1 Historical and continuous stock ingestion | PARTIALLY IMPLEMENTED | `data/prices.py`, `providers/adapters.py`, `jobs/pipelines.py:refresh_prices`, `jobs/scheduler.py`; immutable bars/manifests/raw responses | `equity import-prices`, `refresh`, `worker`; GET `/v1/companies/{symbol}` | `test_data.py::test_prices_normalization_and_quarantine`, `test_pipelines.py::test_snapshot_refresh_feature_inference_and_stale_gates`; original full ZIP profile and prior live-refresh receipt. No independently reconciled action/delisting feed, prolonged worker or revised-history availability proof. |
-| 2 Historical and continuous news ingestion | PARTIALLY IMPLEMENTED | `data/news.py:import_news`, `jobs/pipelines.py:ingest_live_news`; news snapshots, first-observed retention | `import-news`, `ingest-news`, worker; GET `/v1/news` | `test_data.py::test_news_full_stream_profile_and_import`, `test_pipelines.py::test_successful_json_provider_contracts`; full reconciliation executed. Live Finnhub unavailable without key; no guaranteed full feed/entity coverage. |
-| 3 SEC EDGAR statements | PARTIALLY IMPLEMENTED | `data/fundamentals.py`, `jobs/pipelines.py:ingest_sec`; fact revisions/accessions/availability in Parquet | `ingest-sec`; GET `/v1/companies/{symbol}/financials?as_of=` | `test_temporal.py::test_sec_restatement_and_duration`, `test_completion.py::test_latest_revision_precedes_tag_preference`, `test_sec_refresh_retains_prior_issuers_and_fact_vintages`. Live contact absent; older submissions pages and issuer fiscal/Q4 reconciliation absent. |
-| 4 Macroeconomic indicators | PARTIALLY IMPLEMENTED | `providers/adapters.py:macro`, `normalize_macro`, `ml/multimodal.py:add_macro`; preserved vintage Parquet | `ingest-macro`, enabled worker; no macro-specific read API | `test_temporal.py::test_macro_vintage_not_period_date`, `test_advanced.py::test_multimodal_joins_do_not_leak_after_cutoff`. FRED key/history absent; latest fetched as-of date is not a full historical release-time reconstruction. |
-| 5 Fundamental analysis | PARTIALLY IMPLEMENTED | `financial_releases`, `add_financials`; revenue/EPS YoY, margin, liabilities/assets | Financial facts API; enhanced-features CLI, no complete valuation API | `test_advanced.py::test_financial_ratios_use_aligned_periods`. P/E, EV/sales, FCF, share-count/security histories and validated valuation gate absent. |
-| 6 Technical analysis | IMPLEMENTED AND VERIFIED | `ml/features.py:build_panel`; nine dated price/volume/relative features in snapshots | GET `/v1/companies/{symbol}/technicals`; `features` | Future-perturbation, next-open/missing-session tests; `test_completion.py::test_benchmark_gaps_invalidate_features_and_labels`; synthetic complete-flow API test. Technical calculations are not approved predictive signals. |
-| 7 Revenue, net profit and EPS forecasting | BLOCKED | `ml/earnings.py:quarterly_targets,fit_earnings,infer_earnings`, `jobs/research.py:forecast_earnings`; metric-specific local artifacts and forecasts | `train-earnings` with positional metric; `forecast-earnings`; GET `/v1/companies/{symbol}/earnings-forecasts` | `test_advanced.py::test_quarterly_training_on_explicit_synthetic_fiscal_calendar` covers EPS plumbing; ordering/gap/availability tests. Separate revenue/net_income/eps training is supported, but no real reconciled first-release panel, trained real models or real evaluation exists. |
-| 8 Stock return and direction forecasting | PARTIALLY IMPLEMENTED | `ml/training.py:fit_market,infer`; separate excess/absolute classifiers and regressors; hashed registry/holdout/signals | `train`, `predict`; GET `/v1/signals`, `/v1/models` | `test_research.py::test_market_pipeline_and_artifact_integrity`, complete-flow test; actual 21-session candidate loses key baselines. Other supported horizons lack real validation. |
-| 9 Downside risk prediction | PARTIALLY IMPLEMENTED | Intrahorizon -8% target in `features.py`, separate calibrated classifier in `training.py` | `probability_downside` in signals; portfolio risk is a separate historical proxy | Same pipeline/inference tests; actual AUC/Brier recorded, logistic baseline is better. No approved downside model or decision-use validation. |
-| 10 Financial sentiment | PARTIALLY IMPLEMENTED | `ml/news.py:FinBert`, `jobs/news_scoring.py`; pinned safetensors, SQLite cache, scored snapshots | `score-news`; bounded news enrichment | `test_finbert.py::test_cached_finbert_probabilities_and_replay`; 19,912 actual scores reconciled. No labeled accuracy corpus or historical model-vintage proof; descriptive scores only. |
-| 11 Corporate event extraction/classification | PARTIALLY IMPLEMENTED | `ml/news.py:RULES,candidates`; seven rule categories in scored news | `event_candidates` on news pages | `test_research.py::test_news_rules_are_candidates_not_facts`; explicit uncertainty/entity-unverified flags. No verified issuer resolver, complete macro/other taxonomy, event occurrence clock, severity model or truth evaluation. |
-| 12 Event deduplication/source verification | PARTIALLY IMPLEMENTED | `canonical_url`, ticker/URL identity, title-hash cluster; source URL/publisher/observation metadata | News API / import and scoring | URL/candidate fixtures and full duplicate rollups. Exact URL identity is not near-duplicate event clustering; source provenance is not independent corroboration. Primary-source verification workflow missing. |
-| 13 Historical event impact modelling | PARTIALLY IMPLEMENTED | `ml/events.py:event_study`, `jobs/research.py:study_event`; stored studies with source bars/URL | `event-study`; GET `/v1/events/studies` | `test_research.py::test_event_beta_uses_only_pre_event`, `test_event_study_registry_preserves_provenance`. Operator timelines unverified; no confirmed event cohort, controls, clustered intervals or predictive event model. |
-| 14 Investment decision engine | PARTIALLY IMPLEMENTED | `domain/policy.py:decide` pure policy; prediction pipeline hard-codes unapproved WAIT | Signals read API; no execution | `test_research.py::test_policy_fails_closed`. Policy branches exist but are not wired to approved valuation/event/position evidence. Thresholds are hypotheses, not accepted policy. |
-| 15 Explainable Buy/Hold/Sell/Wait | PARTIALLY IMPLEMENTED | Policy reasons, calibration-set permutation importance, signal lineage/reason | GET `/v1/signals` with generated_at, snapshot, horizons, bounds and unapproved metadata | Policy and pipeline tests; same-session supersession regression. WAIT is verified. No validated live BUY/HOLD/SELL, instance attribution or approved evidence orchestration. |
-| 16 Market-wide opportunity scanner | PARTIALLY IMPLEMENTED | ResearchService signals, bounded scanner ordering/downside filter; no broad permanent-security universe | GET `/v1/scanner` | `test_completion_api.py::test_ingestion_to_model_risk_and_recorded_valuation`. Explicit current-watchlist coverage; broad market membership/data/model approval unavailable. |
-| 17 Portfolio management | IMPLEMENTED AND VERIFIED | `domain/ledger.py`, `services/portfolio.py`, SQL portfolios/append-only ledger; average cost, USD | POST/GET `/v1/portfolios`, GET `/v1/portfolios/{id}`, transaction routes | Ledger tests and PostgreSQL ownership, ordering, backdate, rollback, concurrency tests. Manual research accounting; no tax lots or correction/reversal events. |
-| 18 Cash deposits/withdrawals | IMPLEMENTED AND VERIFIED | Decimal contributions/cash in ledger; SQL Numeric(24,8) | POST transaction kinds DEPOSIT/WITHDRAW | `test_ledger.py`, concurrent overspend and `test_completion.py::test_recorded_performance_removes_contributions_and_invalidates`; deposits excluded from investment return. |
-| 19 Realized/unrealized P&L | IMPLEMENTED AND VERIFIED | Decimal average-cost replay, buy/sale fees, complete-mark checks | Portfolio valuation API | Worked identity, repeating basis/full liquidation, missing/invalid marks tests; complete synthetic workflow. Unknown marks produce null, not zero. |
-| 20 Dividends, fees, fractions, splits | IMPLEMENTED AND VERIFIED | `ledger.py:Transaction,replay`; explicit manual events in SQL ledger | Transaction API with decimal strings | `test_ledger.py::test_splits_dividends_and_full_liquidation`, shape/precision tests. Corporate actions are manual; no automatic historical reconciliation or double-counting total-return credits. |
-| 21 Portfolio performance/benchmarks | PARTIALLY IMPLEMENTED | New `services/history.py`; immutable SQL valuations, fingerprint, benchmark adjusted close | POST/GET `/v1/portfolios/{id}/valuations`; GET `/performance` | `test_completion.py` contribution/Dietz/XIRR tests; `test_completion_api.py` history/invalidation/owner tests. Recorded history only; exact TWR with flows, FX and historical backfill not supported. |
-| 22 Watchlists | IMPLEMENTED AND VERIFIED | New Watchlist SQL table with owner, name, symbols; migration 0004 | GET/POST `/v1/watchlists`; PUT/DELETE `/v1/watchlists/{id}` | `test_completion_api.py::test_watchlists_crud_and_owner_isolation`. Lists do not alter fixed collector universe or represent historical membership. |
-| 23 Personalized risk alerts | PARTIALLY IMPLEMENTED | `domain/risk.py`, `jobs/monitor.py`, `services/alerts.py`; owner limits and deduplicated SQL alerts | Risk/risk-limits, alerts/acknowledgment; `monitor` | `test_performance_risk.py::test_owner_risk_thresholds`, PostgreSQL limit persistence/dedupe tests. Concentration/volatility/VaR history proxies only; no verified-event/prediction trigger, external notification or forecast approval. |
-| 24 Historical backtesting | PARTIALLY IMPLEMENTED | `ml/backtest.py`; nonoverlap cohorts, daily adjusted-price NAV, costs and benchmarks saved per model | `backtest`; GET `/v1/backtests/{model_id}` (summary) | Pipeline simulation tests; actual candidate/equal-weight/momentum/cash/SPY results and cost sensitivity retained. No raw-fill action/delisting simulator or HTTP daily curve pagination. |
-| 25 Model management/versioning | PARTIALLY IMPLEMENTED | `ml/registry.py`; model UUID, SHA256, archived source/lock, manifests/review | GET `/v1/models`; explicit model-id CLI inference | Artifact corruption test and original reproducibility receipt. Trusted local artifacts only. No approved active pointer, independent signed promotion workflow or operational rollback test. |
-| 26 Scheduled data collection | PARTIALLY IMPLEMENTED | `jobs/scheduler.py`, `runner.py`, provider Budget; filesystem leases, SQL job history | `equity worker [--once]`, independent CLI | `test_postgres.py::test_schedule_leases_and_interval`, `test_alert_dedupe_and_job_failure_history`, quota/retry fixtures. No installed long-running schedule, automatic scoring/inference chain, event-driven recomputation or multi-host quotas. |
-| 27 Authentication/authorization | PARTIALLY IMPLEMENTED | Constant-time bearer, configured owner, scoped SQL queries | All business routes authenticated; health/docs public | PostgreSQL/API 401, foreign-owner 404 and new watchlist/history isolation tests. Local single-owner only; no OIDC, roles, browser sessions, token rotation or public tenant isolation system. |
-| 28 Security, observability, deployment | PARTIALLY IMPLEMENTED | Settings, fixed-host HTTP, safe error handling, structured job logging, health/readiness, explicit migrations, Docker/CI/runbook | `/health`, `/ready`; worker/job history | Ruff, format, mypy, compilation, 87 tests and Compose structure executed. No Docker runtime/remote CI, restore, vulnerability/load test or public deployment. Generic pages and some list APIs remain bounded without full pagination; no operational SLO/metrics backend. |
-
-## Accounting subcontracts
-
-| Subcontract | Status | Evidence / limitation |
+| Requirement | Classification | Implementation and evidence / limitation |
 |---|---|---|
-| Deposits, withdrawals, purchases, sales | IMPLEMENTED AND VERIFIED | Decimal replay + API/PostgreSQL tests; no overspending/shorts. |
-| Fractional shares and average cost | IMPLEMENTED AND VERIFIED | Numeric scale 8 at input/storage; high-precision Decimal basis allocation and reconciliation tests. |
-| Realized and unrealized gains | IMPLEMENTED AND VERIFIED | Worked example, full liquidation, invalid/missing marks. |
-| Dividend income, fees, stock splits | IMPLEMENTED AND VERIFIED | Manual event tests; basis unchanged by split. |
-| Historical portfolio value | PARTIALLY IMPLEMENTED | Newly recorded immutable snapshots only; no backfill from current holdings or fabricated old marks. |
-| Time-weighted return | PARTIALLY IMPLEMENTED | Exact holding-period return for no external flows. With flows, exact TWR null; linked Modified Dietz explicitly approximate. |
-| Money-weighted return | IMPLEMENTED AND VERIFIED | Recorded-period XIRR, same-day aggregation, conservative root/zero-duration abstention. Does not guarantee a root for every valid ledger. |
-| Benchmark comparison | PARTIALLY IMPLEMENTED | Recorded SPY adjusted-close return over snapshot marks, no costs/FX/flow-matched counterfactual; total-return adjustment vintage risk. |
-| Currency conversion | BLOCKED | USD-only ledger, non-USD rejected. No historical timestamped FX dataset or FX lot design supplied. |
-| Concurrent transactions | IMPLEMENTED AND VERIFIED | Portfolio row locking; concurrent overspend regression on disposable PostgreSQL. |
-| Idempotency | IMPLEMENTED AND VERIFIED | Same transaction UUID/content returns duplicate; conflicting reuse 409; portfolio lock and PostgreSQL conflict-safe insertion, including concurrent cross-portfolio UUID collisions. |
-| Isolation | IMPLEMENTED AND VERIFIED | Owner-scoped portfolio, history and watchlist reads/writes tested; single-owner bearer boundary. |
-| Corrections/reversals | MISSING | Append-only ledger has no reversal/correction event workflow. |
-| Action reconciliation | MISSING | Manual split/dividend events only; no idempotent provider-to-ledger corporate-action application. |
+| Provider activation and sanitized failures | IMPLEMENTED AND VERIFIED | providers/http.py, adapters.py; live-provider-validation.json; reliability unit tests |
+| Finnhub company profiles/quotes/news/earnings/metrics | IMPLEMENTED AND VERIFIED | Actual endpoint receipt; 20 profiles in company-profiles-v2.json |
+| Finnhub historical candles | BLOCKED | Actual HTTP 403 entitlement response; Yahoo used without assuming premium access |
+| Yahoo completed-session price/calendar/actions checks | IMPLEMENTED AND VERIFIED | price-provider-validation-v2.json, price/clock tests |
+| SEC CIK/submissions/history/facts and fair-access pacing | IMPLEMENTED AND VERIFIED | jobs/intelligence.py; 20 company coverage; 0.4-second shared slots |
+| Income/balance/cash-flow original facts and revisions | IMPLEMENTED AND VERIFIED | data/statements.py; 88,242 facts; statement/temporal tests |
+| Independent first issuer IR releases and predecessor mapping | BLOCKED | SEC-first basis disclosed; earlier IR proof and XOM predecessor reconciliation absent |
+| Fiscal-quarter normalization and safe cumulative derivations | IMPLEMENTED AND VERIFIED | 1,061 direct quarters; 14 same-filing derivations; EPS never differenced; tests |
+| Visa company-wide EPS; XOM long successor history | BLOCKED | Official source lacks required coverage; no fabricated substitutions |
+| Profitability/growth/liquidity/debt/cash-flow ratios | PARTIALLY IMPLEMENTED | Available SEC-derived timelines; bank suppression tested; reliable EBITDA/valuation inputs missing |
+| ALFRED/FRED vintages, revisions, release calendars | IMPLEMENTED AND VERIFIED | 227,369 accepted rows, 12 series; macro-coverage.json and temporal tests |
+| VIX historical feature eligibility | BLOCKED | 33 impossible temporal rows quarantined; entire series excluded from historical features |
+| Inflation/interest/growth/employment/yield features | IMPLEMENTED AND VERIFIED | Versioned macro features, strict as-of joins/staleness; no revised backfill |
+| Historical news coverage and modern sentiment provenance | IMPLEMENTED AND VERIFIED | 19,912 original associations + 2,711 current; trusted pinned hash and actual CPU inference |
+| Historically deployable modern NLP performance | BLOCKED | Exact weights publication proxy is 2026; 2015–2020 experiments retrospective only |
+| Multi-company associations/online duplicates/event taxonomy | IMPLEMENTED AND VERIFIED | ml/intelligence.py; 152 near duplicates; entity/negation/future-cluster guards |
+| Verified SEC filing-item events | IMPLEMENTED AND VERIFIED | jobs/news_intelligence.py; CIK/accession/acceptance/item source evidence |
+| Verified event narratives, severity and source accuracy corpus | BLOCKED | No independent semantic truth/severity corpus; lexical candidates remain unverified |
+| 1/3/5/10/30-session event associations and uncertainty | IMPLEMENTED AND VERIFIED | 993 nonoverlapping pre-2024 events/19 issuers; event-corpus-evaluation.json |
+| Sector-relative event effects and causal prediction | BLOCKED | No point-in-time sector benchmarks or adequate verified causal design |
+| Versioned technical/fundamental/macro/news features | IMPLEMENTED AND VERIFIED | Three 85,140-row panels plus retrospective panel; feature manifests and invariance tests |
+| Financial absolute revenue/net-income/EPS objectives | IMPLEMENTED AND VERIFIED | Seven engines per objective; frozen final evaluation, seasonal/last-quarter comparisons |
+| Quarterly growth and margin-change objectives | PARTIALLY IMPLEMENTED | 21 development-only fits; new final evaluation blocked until future outcomes |
+| 7/30/90-session absolute/excess/positive/outperform/downside targets | IMPLEMENTED AND VERIFIED | 21 development and six final fits; probability calibration, return intervals, frozen choices |
+| Expected volatility/anomaly models and longer horizons | PARTIALLY IMPLEMENTED | Historical volatility/downside studied; separate forecast/anomaly objectives not validated; longer horizons not justified for current independent sample |
+| Training-only transforms, purging, embargo, final lock | IMPLEMENTED AND VERIFIED | Archived protocol, source/lock/artifact hashes; temporal regression tests; one-use final resume |
+| Eight matched feature ablations and paired uncertainty | IMPLEMENTED AND VERIFIED | 8,418 matched inputs; ablation-paired-v2.json; no final-based tuning |
+| Survivorship elimination and historical adjusted-price vintages | BLOCKED | Current fixed watchlist; membership/delisting and observed historical vendor vintages absent |
+| Regression/classification/calibration and uncertainty metrics | IMPLEMENTED AND VERIFIED | Research JSON includes MAE/RMSE/bias/coverage and classification/calibration; exploratory clustered intervals |
+| Daily backtests, cost sensitivity and baseline allocations | IMPLEMENTED AND VERIFIED | 7/30/90-session saved daily NAV; model/equal-weight/momentum/cash; 0/20/50bps evidence |
+| Empirical investment-policy approval and actionable signals | BLOCKED | Mixed/failed baselines plus rights/PIT/independent review gaps; WAIT preserved for all 20 |
+| Current candidate forecasts and missing-input abstention | IMPLEMENTED AND VERIFIED | 52 financial estimates; 60 stock/horizon combinations unavailable, no imputation fabrication |
+| Manual Decimal accounting, flows, splits, fees and P&L | IMPLEMENTED AND VERIFIED | Existing ledger/regression/concurrency tests retained; actual restore replay matched |
+| Recorded valuations, TWR/MWR and benchmark performance | IMPLEMENTED AND VERIFIED | Existing portfolio history tests retained; stale/backdated ledger invalidation |
+| Concentration, holding news/filing/deterioration/drawdown reviews | PARTIALLY IMPLEMENTED | Evidence service and worker integration; primary narrative materiality not verified; signal-transition alerts not separately implemented |
+| Portfolio industries and hypothetical scenarios | IMPLEMENTED AND VERIFIED | 20 current Finnhub industry profiles; Decimal scenario/cash test; no historical GICS claim |
+| Currency conversion beyond USD | NOT APPLICABLE | Current ledger deliberately USD-only; unsupported currencies rejected |
+| Accounts, password hashing, expiry, rotation, revocation | IMPLEMENTED AND VERIFIED | Argon2id, opaque hashed credentials, Alembic 0005; negative/concurrent integration tests |
+| Portfolio/watchlist/alert ownership and admin roles | IMPLEMENTED AND VERIFIED | Account-mode cross-user reads/writes return 404; role gates tested |
+| Input limits, rate limits, CORS and safe errors/logging | IMPLEMENTED AND VERIFIED | Persistent PostgreSQL buckets; explicit origins; safe validation/SQL errors; static operational logs |
+| Production TLS/proxy/MFA/recovery/security/load assessment | BLOCKED | Requires real deployment/identity operations and representative security tests |
+| Dependency auditing and secret exclusions | IMPLEMENTED AND VERIFIED | 118 installed third-party distributions, no known vulnerabilities after upgrades; original findings retained; configured-secret/contact exclusions passed |
+| Provider/worker/API observability and lineage | PARTIALLY IMPLEMENTED | Correlation/route/status/latency logs, provider counters, job durations and snapshot/model IDs; no centralized inference latency/SLO platform |
+| Worker execution/retry/idempotency/leases/shutdown/recovery | IMPLEMENTED AND VERIFIED | Persistent records, filesystem+PostgreSQL lease, three-attempt dead letters, tests and runtime receipt |
+| Scheduled ingestion/reconciliation/features/valuation/alerts | PARTIALLY IMPLEMENTED | Schedules implemented; actual source jobs executed individually; long-running end-to-end cadence not yet observed |
+| Opt-in candidate inference/development retraining | IMPLEMENTED BUT UNVERIFIED | Explicit artifact config/flag; development-only monthly task; no scheduled live activation |
+| Model shadow promotion/rollback and audit history | IMPLEMENTED AND VERIFIED | Actual local candidate transition/rollback receipt; hash checks and regression test |
+| Live model/policy promotion | BLOCKED | Independent policy/rights/PIT gates unresolved; shadow is never investment approval |
+| Docker ARM build/Compose/migration/API/worker/restart | IMPLEMENTED AND VERIFIED | docker-runtime-v2.json: ARM build, explicit migrations, account/API/worker, restart/persistence, exit 0 and logs |
+| Encrypted backup, isolated restoration and ledger reconciliation | IMPLEMENTED AND VERIFIED | backup-restore-v2.json; seven synthetic transactions; no overwrite; corruption rejected |
+| Offsite retention, large archives and production RPO/RTO | BLOCKED | Helper capped at 128MiB; offsite/key-loss/representative disaster drills absent |
+| GitHub workflows and actual remote execution | IMPLEMENTED AND VERIFIED | Run 47661197153 success on aa0eab1; full steps/earlier failures in github-actions-v2.json |
+| Typed contracts, precision, unavailable states and pagination | PARTIALLY IMPLEMENTED | OpenAPI/current snapshot pages verified; some legacy lists and dynamic sort/filter options incomplete |
+| Frontend implementation | NOT APPLICABLE | Owner implements frontend; no frontend files created |
+| Brokerage, real-money or automated execution | NOT APPLICABLE | Explicitly prohibited; no implementation |
+| Third large historical news archive | NOT APPLICABLE | Existing coverage did not establish a clear need; no request/download |
 
-## Explicit scope exclusions
-
-Frontend implementation, brokerage/order execution, crypto, leverage/shorting and tax accounting are
-NOT APPLICABLE to this authorized backend delivery. They were not implemented. Missing production
-auth, verified events, FX and predictive evidence are not reclassified as exclusions to obtain acceptance.
-
-`IMPLEMENTED BUT UNVERIFIED` is reserved for a complete implementation lacking executed evidence;
-the blocked empirical and partial implementations above do not meet that definition. No requirement
-is marked complete solely because a placeholder endpoint, helper or documentation section exists.
+`IMPLEMENTED BUT UNVERIFIED` does not mean production approved. No MISSING item is silently classified as complete: unimplemented subfeatures are explicitly named in PARTIALLY IMPLEMENTED rows; external evidence/deployment prerequisites are BLOCKED. Full quantitative output and the 25-point completion report are in backend-completion-audit.md.

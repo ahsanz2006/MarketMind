@@ -1,72 +1,17 @@
-# Security review
+# Security and account boundary
 
-Reviewed 2026-12-06 for the **single-owner, loopback-only research boundary**. Public production and
-multi-user security acceptance are withheld. See [production-readiness.md](production-readiness.md)
-and the executed final receipt for verification; this document is not a penetration-test certificate.
+Account mode resolves the former shared-bearer identity blocker: canonical unique usernames, Argon2id passwords (64 MiB, three iterations, parallelism two, bounded concurrent KDF work), opaque random 48-byte access/refresh credentials, hashed token storage, 15-minute default access life and seven-day absolute session life. Refresh rotates once; reuse revokes its session family and commits revocation before returning 401. Logout and logout-all revoke database sessions. Disabled accounts cannot authenticate. No custom cryptography is used.
 
-## Implemented boundary and checks
+Registration is disabled by default and can create only the user role. Operators bootstrap administrators through the trusted CLI with private password input. Account mode has no fallback to the local owner token. All business resources remain owner-scoped, including for admins; foreign portfolio/watchlist/alert IDs return 404. Admin job/provider routes require the admin role. Synthetic disposable PostgreSQL tests cover negative credentials, expiry, cross-user reads/writes, replay/concurrent rotation, logout, registration policy, persistent limits and role restrictions.
 
-`api/app.py:authorize` requires a configured token of at least 32 characters and constant-time byte
-comparison. The owner comes from settings, never an arbitrary owner header. Portfolio, risk-limit,
-transaction, recorded valuation/history/performance, watchlist and alert operations scope queries by
-owner; foreign resources return 404. API and disposable PostgreSQL tests exercise 401, ownership,
-conflicting IDs, invalid requests and missing data. New watchlist/history tests cover a second configured
-owner. A bearer token is a local-owner credential, not a public session/tenant architecture.
+Persistent fixed-minute PostgreSQL limits apply by authentication peer/account and authenticated user. Limits default to ten auth attempts and 120 API requests per minute. Do not trust arbitrary forwarded headers; configure known reverse-proxy addresses at the server boundary. Explicit HTTP origins are required; wildcard/credential-bearing/path origins are rejected. CORS does not issue authentication cookies. A production frontend should keep refresh credentials in its server-side session architecture. HTTPS, trusted proxy configuration, operator provisioning, password recovery/MFA decisions and deployment security review remain owner responsibilities.
 
-Ledger mutations lock the portfolio for validation and insertion, bind SQL values, and replay backdated
-events before commit. Same UUID/content is idempotent; conflict-safe PostgreSQL insertion handles
-concurrent collisions across portfolios. Unique sequence/indexes and Decimal/Numeric arithmetic protect
-ordering and precision. Alembic 0002 enforces ledger shape and rejects updates/deletes; migration 0004
-also makes valuation snapshots append-only. New schema creation is explicit, never application-startup
-`create_all`. The test fixture was repaired to remove `public` from its search path; tests now initialize
-all migrations in their own schema on a fresh disposable cluster.
+Validation errors expose field locations/types, not submitted values. SQL failures return static errors; parameter hiding is enabled. Requests have actual-byte write limits, bounded research pagination and safe no-store/nosniff/referrer headers. Server-generated correlation IDs, route templates, status and latency are logged without query strings, payloads or authorization headers. Provider errors never echo query credentials or private SEC contact strings. The configured-secret/contact scanner checks publishable files; it is not proof against unknown secret patterns.
 
-Input monetary fields reject nonfinite, negative or excess-scale values; UTC-aware, nonfuture ledger
-times are required. Output financial amounts/prices/shares are decimal strings. Writes have a 64 KiB
-actual-body limit including streamed requests. Query limits are bounded where documented. Some ledger
-reads still replay the complete portfolio; there is no load-tested public resource isolation.
+Provider clients enforce fixed HTTPS hosts, redirects off, payload/time/retry limits, shared quotas, short-lived caches and failure cooldowns. Model artifacts are trusted local files only and checksums are verified before deserialization. Shadow pointers and rollback retain audit history and never grant investment-policy approval. API data is read-only in Compose. Original data, .env, keys, backups, state and model binaries are excluded from Git/image contexts.
 
-Provider JSON HTTP uses fixed HTTPS hosts, no redirects, request/payload limits, bounded retries,
-Retry-After handling and persistent host-wide quotas. Auth and JSON/schema failures return safe static
-errors; exception bodies/URLs/auth headers are not echoed. News evidence URLs are normalized but never
-fetched by the event-study command. `http(s)` provenance does not prove safety, relevance or primary
-verification; a future frontend must validate/escape links/text. No LLM executes instructions from news.
+The first dependency audit found vulnerable filelock/Transformers versions. They were upgraded after research finished; original research locks were retained. Adding backup encryption then exposed cryptography 47 advisories in the stricter third-party scan; it was upgraded to 51.0.1 and the findings were retained, not ignored. The subsequent third-party installed-environment scan found no known vulnerabilities (the unpublished editable application is covered by source checks, not PyPI matching), and pinned/hash-verified FinBERT inference succeeded under the new runtime. Reports preserve both scans. This does not constitute an image vulnerability scan or penetration test.
 
-Snapshots retain hashes/manifests and atomic current pointers. Model UUID syntax is constrained and
-SHA256 is checked **before** trusted local joblib deserialization. Hashes do not make arbitrary pickle
-safe: only trusted local researchers may write the model directory. API data is mounted read-only in
-Compose; model serving never accepts uploaded artifacts. There is no cryptographically signed registry
-or separately approved active pointer; immutable model IDs are the current selection boundary.
+Backups use established Fernet authenticated encryption and owner-only keys/files, validate custom archive format, and restore only into new restore_* databases. The tested helper bounds plaintext archives to 128 MiB; larger deployments need an operator-managed streaming backup service. A seven-transaction synthetic restore passed exact ledger replay and record-hash checks. This is not proof of offsite disaster recovery.
 
-Settings use SecretStr for credentials; SQL engine parameter hiding is enabled. Provider failures and
-job error history store categories rather than raw exception messages. JSON logging has static
-operational events and suppresses noisy provider/SQL clients; it is not a general-purpose redactor for
-arbitrary future log messages. Configured-secret scans and file exclusions are checked in the final
-receipt. A configured-secret scan cannot prove absence of every unknown credential. Synthetic test
-tokens/passwords are deliberately labeled and are not deployment secrets.
-
-Compose binds API/DB ports to loopback, requires a nonempty database password, drops backend Linux
-capabilities, uses no-new-privileges, a nonroot API, read-only API root/data and bounded CPU/memory.
-Raw data, state, .env and model files are excluded from the image build context. The Python/PostgreSQL
-images use digests; uv's build-stage image and GitHub action references still use version tags.
-Only YAML/structural checks were executable here; no image, runtime isolation or vulnerability scan
-was validated because Docker is unavailable.
-
-## Material gaps and operating restrictions
-
-- No OIDC, roles, public sessions, CSRF/session lifecycle, tenant identity binding, TLS termination,
-  token rotation or per-owner public rate limiting. Keep API/DB local and token server-side in the
-  future frontend proxy. CORS is not broadly enabled. No public deployment is authorized by this audit.
-- No encrypted backup/restore exercise, tested recovery objective, retention/deletion policy or durable
-  disaster-recovery proof. pg_dump/pg_restore are absent from the provided standalone PostgreSQL binary
-  set. Runbook commands are procedures, not execution evidence.
-- No load/penetration testing, supply-chain/image vulnerability scan, centralized security audit sink,
-  request-correlation system, operational metrics/SLOs or multi-host quota enforcement.
-- No verified primary-source event workflow, approved predictive policy, independent signed model
-  promotion/rollback lifecycle, or clearance for market/news/model redistribution.
-- Known local analytics limitations remain: managed DuckDB memory is not a process RSS guarantee;
-  library pools must be configured before numerical imports; no public resource-exhaustion guarantee
-  follows from the single-host lease or row bounds.
-
-These gaps block production acceptance. They are not grounds to invent data, approve a failed model,
-or weaken stale/missing-input abstention.
+Production acceptance remains withheld pending deployment TLS/secrets/retention/recovery operations, load and penetration testing, provider/data redistribution rights, and independent empirical policy review. Account software being verified does not approve financial recommendations.

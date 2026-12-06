@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-06 14:26:32.147369+00:00",
+  "architecture": "arm64",
+  "image_build": true,
+  "canonical_build_executed": true,
+  "updated_runtime_build": "Trusted prior local runtime used as builder seed; frozen dependency synchronization applied",
+  "compose_config": true,
+  "migration_head": "0005_accounts",
+  "api_health": true,
+  "account_bootstrap_login_me": true,
+  "unauthenticated_private_rejected": true,
+  "missing_research_readiness_503": true,
+  "empty_readonly_data_returns_503": true,
+  "ledger_deposit_persisted": true,
+  "admin_job_contract": true,
+  "worker_and_restart_tests": "PASSED",
+  "original_working_database_touched": false,
+  "graceful_exit_codes": {
+    "api": 0,
+    "worker": 0
+  },
+  "worker_jobs_succeeded": [
+    "monitor",
+    "valuations"
+  ],
+  "database_restart_recovered": true,
+  "access_session_persisted": true,
+  "portfolio_ledger_persisted": true,
+  "schedule_state_prevented_duplicate_jobs": true,
+  "structured_request_correlation": true,
+  "worker_heartbeat_present": true,
+  "api_readonly_root_and_data": true,
+  "nonroot_user": "equity",
+  "cryptography_version": "51.0.1",
+  "completed_at": "2026-12-06 14:33:35.732185+00:00",
+  "image_id": "sha256:3c5cea14465a4679ae1376e275acd629af65f89588b9a4fbe466d6fd100f5f18"
+}

@@ -70,3 +70,7 @@ surfaces, all requested documentation and honest engineering versus empirical ac
 No API keys/contact go into docs/logs/Git. All heavy analytics/NLP/research run sequentially under the
 host lease with at most 2 library threads and 2 GB managed analytics budget. Record each phase's actual
 checks in progress.md; do not infer successful deployment from YAML or successful models from tests.
+
+## Final continuation acceptance
+
+A–C source activation/financial/macro software executed; remaining IR/PIT/source gaps blocked and documented. D news/filing metadata and corpus association evaluation executed; narrative truth/severity and causal/sector evidence remain blocked. E–F feature/research comparisons and frozen final evaluation executed; all investment policies unapproved. G portfolio evidence/scenarios implemented, with signal-transition/sector-history limitations explicit. H account software/security tests verified; public deployment controls remain external acceptance work. I native ARM Docker/Compose, encrypted isolated restoration and actual remote CI passed. J required documentation, classifications and frontend contracts delivered; public/empirical acceptance withheld.

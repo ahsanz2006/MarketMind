@@ -45,3 +45,21 @@ Fixed parameters were compared on development; no broad tuning sweep was justifi
 Training durations for stock fits are retained. The interrupted pre-final serialization lost in-memory financial durations and paired ablation summaries; durations are not reconstructed or fabricated. Financial models were recovered from immutable artifacts in locked loop order with checksum verification. Paired ablation uncertainty is reported separately after recomputation from saved development predictions, without changing selection.
 
 Final metrics, financial uncertainty and daily simulation results: [enhanced-model-evaluation.md](enhanced-model-evaluation.md). No candidates are policy approved.
+
+## Paired development uncertainty
+
+Recomputed from saved predictions without refitting or changing frozen selection. Thirty-date blocks, 1,000 draws, seed 42. Negative favors the comparison arm; retrospective NLP is not historically deployable.
+
+| Arm | Mean Brier difference | 95% date-block interval | Mean excess MAE difference |
+|---|---:|---|---:|
+| combined | -0.003806 | [-0.012940, 0.004926] | 0.012461 |
+| technical_fundamental_macro | -0.001322 | [-0.003520, 0.000842] | 0.031606 |
+| news_events | -0.003076 | [-0.006357, 0.000318] | 0.005873 |
+| macro | 0.001691 | [-0.000888, 0.004732] | -0.002844 |
+| technical_news | 0.000865 | [-0.003135, 0.005236] | 0.002179 |
+| fundamental | 0.024437 | [0.012808, 0.039090] | -0.003438 |
+| technical_fundamental | 0.001637 | [0.000250, 0.003951] | 0.037559 |
+
+## Additional financial objectives
+
+Revenue growth, net-income growth (absolute prior-year denominator for negative profits) and profit-margin change use exact fiscal keys, no quarter interpolation and no zero-denominator division. All seven engines completed development-only comparisons: 21 fits in reports/growth-development-v2.json. These objectives were added after final outcomes became exposed, so no final-period tuning/evaluation was performed. Future holdout evidence is required before any promotion.

@@ -1,0 +1,182 @@
+{
+  "verified_code_run": {
+    "id": 47661197153,
+    "html_url": "https://github.com/ahsanz2006/MarketMind/actions/runs/47661197153",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "aa0eab1dc1f9d06c6f179cdb60ca5f279770bcac",
+    "jobs": [
+      {
+        "name": "optional-ml",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run astral-sh/setup-uv@v6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run uv sync --locked --extra boosting",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run uv run pytest tests/unit/test_optional_models.py",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run astral-sh/setup-uv@v6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "verify",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Initialize containers",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run astral-sh/setup-uv@v6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run uv sync --locked --extra boosting",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run uv run ruff check src tests scripts migrations",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run uv run ruff format --check src tests scripts migrations",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run uv run mypy src/equity",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run uv run python -m compileall -q src tests scripts migrations",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run uv run python scripts/security_check.py",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run uv run python scripts/audit_dependencies.py",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run uv run pytest --cov=equity --cov-report=term-missing",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run uv run equity export-openapi",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run git diff --exit-code contracts/openapi.json",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build runtime image",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run astral-sh/setup-uv@v6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Stop containers",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  "earlier_failed_runs": [
+    {
+      "id": 47659578976,
+      "reason": "Workflow context invalid before jobs started; moved service-container context to the test step"
+    },
+    {
+      "id": 47659715957,
+      "reason": "Strict PyPI matching failed on unpublished application; explicit installed third-party audit added; no vulnerabilities ignored"
+    }
+  ],
+  "verified_code_test_summary": {
+    "core": {
+      "passed": 112,
+      "skipped": 1,
+      "warnings": 1,
+      "seconds": 28.05
+    },
+    "optional_boosting": {
+      "passed": 2,
+      "seconds": 2.46
+    },
+    "skip_reason": "Cached optional FinBERT runtime/weights absent in GitHub runner; this test passed locally with pinned hash-verified weights",
+    "warning": "StarletteDeprecationWarning: core runner uses httpx with TestClient; httpx2 preferred"
+  }
+}

@@ -1,3 +1,22 @@
+# Current data coverage — continuation
+
+Executed 2026-12-06. Original historical inputs are immutable; prior audit evidence follows this current update. No third large news archive was needed or requested.
+
+- Prices: all 20 companies plus SPY, 2010 through 2026-12-04; actual Yahoo AAPL/SPY checks show 4,257 bars each, no missing XNYS sessions in requested range, observed dividends/splits. Retrospective adjusted histories are not historical observed vintages.
+- SEC: 88,242 facts, 1,061 directly reconciled issuer quarters and 866 complete revenue/net-income/EPS quarters across 20 current issuers. Fourteen same-filing cumulative derivations are separately labeled. [Per-company coverage](financial-data-reconciliation.md) and financial-coverage.json retain periods/concepts/coverage gaps. Visa company-wide EPS absent; XOM current holding-company CIK starts recently and is not silently merged with a predecessor.
+- Macro: 227,369 accepted vintage rows across 12 series. Thirty-three temporally impossible VIX rows quarantined; VIX excluded from historical feature eligibility. [Series coverage](macro-data-validation.md). Current CPI YoY is missing; required feature completeness causes abstention rather than fabricated inflation.
+- News: original 13,057,514-row CSV profiled with bounded scans; 19,912 selected historical associations preserved. Current collection added 2,711, totaling 22,623. Online near duplicates 152; candidate multi-company associations 2,011; 22,471 clusters. Modern NLP provenance is not historically deployable in 2015–2020.
+- Events: official filing-item identity/acceptance/source evidence across the watchlist; no semantic severity truth claim. 993 non-overlapping development-only earnings filing studies across 19 issuers; incomplete/overlapping windows excluded.
+- Features: 85,140 rows per 7/30/90-session panel; missing financial/macro inputs reduce eligibility. Retrospective news panel 30,220 rows; exact matched ablation input 8,418.
+- Current outputs: 52 unapproved financial estimates; 60 stock/horizon requests abstain on incomplete inputs. All 20 policy signals WAIT.
+- Profiles: 20 actual current Finnhub industry profiles. No historical GICS or universe membership/delisting coverage is claimed.
+
+Redistribution rights are not inferred from API access. Raw/curated datasets, original news and binary model artifacts remain ignored by Git.
+
+---
+
+## Previous audit record (superseded where current evidence differs)
+
 # Data coverage audit
 
 Audit date 2026-12-06. The local files are the controlling evidence. Full archive counts, dates and

@@ -1,134 +1,109 @@
-# Independent backend completion audit
+# Backend completion audit — financial intelligence continuation
 
-Audited 2026-12-06. **Needs revision for full backend acceptance; usable within the verified local,
-single-owner research scope. Production acceptance is not granted.** No frontend was created.
-This audit supersedes earlier broad completion/readiness language in the README, inventory and
-validation notes. Historical evidence remains labeled separately from checks rerun in this phase.
+Assessment date: 2026-12-06. Backend only; no frontend or execution integration. Software verification and empirical investment-policy approval are separate. **Public production acceptance is withheld; all 20 policy signals remain WAIT.** This report records achieved work and remaining gaps rather than declaring every requested subfeature complete.
 
-## Scope and evidence
+The requirement-by-requirement classifications and evidence are in [requirements-traceability.md](requirements-traceability.md). Implemented but unobserved schedules, incomplete subfeatures and external blockers are explicitly distinguished.
 
-Reviewed the 36-page handbook through its preserved extraction, README, architecture, inventory,
-dataset inspection, research/validation reports, integration guide, all implementation modules,
-migrations, deployment configuration and test modules. Requirements were traced to executable code,
-HTTP routes, Parquet/model or SQL storage, and named tests in
-[requirements-traceability.md](requirements-traceability.md). Documentation alone was not counted as
-implementation. No original raw file, historical model artifact or active analytical snapshot pointer
-was rewritten. New experimental models are isolated under ignored `Data/audit_models/`.
+## 1. External providers
 
-Current evidence includes [model diagnostics](reports/completion-model-diagnostics.json),
-[coverage reconciliation](reports/completion-coverage/summary.json),
-[third-file range probe](reports/third-dataset-probe.json), and the final check receipt described in
-[production-readiness.md](production-readiness.md). The tests use explicitly synthetic financial data;
-their success is a software contract result, not evidence of profitable forecasts.
+IMPLEMENTED AND VERIFIED. Live SEC, Finnhub, FRED and Yahoo checks succeeded with private local configuration. Finnhub profiles/quotes/news/earnings/metrics worked; historical candles returned HTTP 403 and remain BLOCKED by entitlement. No paid endpoint was assumed. Receipts: reports/provider-activation.json, live-provider-validation.json, price-provider-validation-v2.json.
 
-## Previously missing or incomplete functionality
+## 2. SEC EDGAR
 
-Editable owner watchlists, persisted portfolio NAV history, portfolio return APIs, company technical
-indicator delivery, and a bounded research scanner were absent. Existing performance functions had no
-stored-history/API integration. Transaction reads omitted the durable sequence promised by the guide.
-Price, financial and quarterly monetary responses were opaque dictionaries with JSON numbers. OpenAPI
-advertised the framework's default validation envelope despite a custom runtime error handler.
+IMPLEMENTED AND VERIFIED. Current CIK mapping, Company Facts, recent and historical submissions, accession/acceptance, amendments and immutable API raw snapshots. Shared 0.4-second SEC pacing, quotas, retries/cache/cooldown and safe failure categories are tested. No private contact is committed.
 
-More consequential defects were demonstrated by source traces and regression tests: same-session price
-refresh could leave superseded predictions readable; SEC tag preference could select an older value
-over a newer available revision; partial SEC refreshes discarded other issuers from the current view;
-benchmark features/labels could bridge missing benchmark sessions; and quarterly release chronology
-was not validated. The PostgreSQL test search path could fall back to `public`, allowing a pre-existing
-migration table to bypass clean schema creation. Settings permitted more than two analytics threads and
-unbounded DuckDB memory configuration. Database readiness checked connectivity without schema
-revision, and concurrent cross-portfolio UUID collisions could surface as a generic DB error.
+## 3. Financial reconciliation
 
-The main empirical gaps were already present: no validated financial forecasts, no usable historical
-fundamental/news/combined comparison, no verified event corpus or event severity model, and no approved
-investment policy. An always-WAIT inference implementation was incorrectly easy to mistake for a
-completed four-action decision workflow. A fixed watchlist was easy to mistake for a market-wide
-scanner. No public identity system, actual container execution, or backup restore evidence existed.
+IMPLEMENTED AND VERIFIED for source-backed coverage: 88,242 original-value facts, 1,061 direct fiscal quarters, 866 complete revenue/net-income/EPS quarters, 14 explicit same-filing cumulative derivations, zero fiscal release-order inversions. EPS is never differenced. First available SEC filing is not independently verified earliest IR release. See financial-data-reconciliation.md and reports/financial-reconciliation.json.
 
-## Implemented and checked in this phase
+## 4. Per-company financial coverage
 
-- Migration `0004_watchlists_valuations` adds owner watchlists and append-only valuation snapshots.
-  CRUD operations enforce owner isolation. User lists do not silently expand the approved ingestion
-  universe or establish historical membership.
-- Recorded NAV APIs retain ledger fingerprints and price snapshot provenance. Cash-only records work
-  without quotes; open positions require complete current marks. Performance excludes external capital,
-  returns a labeled linked Modified Dietz approximation, handles unavailable XIRR, compares recorded
-  SPY adjusted closes, and invalidates affected snapshots after backdated ledger additions. No historic
-  NAV, FX rates, or exact cash-flow-time valuations were invented.
-- Typed monetary response schemas serialize prices, facts and quarterly estimates as decimal strings.
-  Ledger timestamps normalize to UTC; transaction reads include sequence. Custom error envelopes are
-  documented. `/ready` separately documents its structured 503 readiness body.
-- `/v1/companies/{symbol}/technicals` exposes the nine dated technical features. `/v1/scanner` ranks and
-  filters current research-watchlist predictions with explicit unapproved/WAIT metadata. It is **not a
-  market-wide scanner**.
-- Fixed readiness schema validation, cross-portfolio UUID collisions, and the temporal, snapshot
-  lineage, retention, resource configuration and PostgreSQL fixture
-  isolation defects above. Direct SEC/macro/news CLI work now shares the heavy-job lease.
-- Added complete source coverage/exclusion/duplicate rollups and frozen-model diagnostics, fixed
-  baseline comparisons, four development-only technical ablations and paired date-block uncertainty.
+Twenty current issuers are enumerated in financial-data-reconciliation.md and financial-coverage.json. Visa company-wide EPS is missing from Company Facts. XOM maps to the current holding-company CIK with short history; predecessor data is not silently merged. Bank ratios use appropriate net-interest revenue/suppression. Historical fiscal calendars and concept availability differ; missing ratios remain null.
 
-## Empirical findings
+## 5. Macroeconomic coverage
 
-The existing 21-session candidate remains unapproved. Relative Brier **0.252238** loses to logistic
-**0.249698** and the training-prior **0.249529**. Excess-return MAE **0.047305** loses to the training
-mean **0.046974**. Absolute-return Brier **0.246649** loses to logistic **0.243231**; downside Brier
-**0.150430** loses to logistic **0.147994**. Downside discrimination is measurable, but it does not
-establish calibration, decision utility or independent approval. Regression train/holdout gaps and
-2022 deterioration support instability/overfitting concerns; they do not identify a unique causal
-explanation. See [model-evaluation.md](model-evaluation.md) for targets, baselines, intervals, costs,
-features, regime results and limitations.
+Twelve FRED/ALFRED series, 227,369 accepted vintage rows, metadata/release calendars and revision-preserving timelines. Thirty-three impossible VIX temporal rows quarantined and VIX excluded from historical features. Vintage dates plus a conservative lag are explicit availability proxies. CPI YoY is currently missing, so required complete stock feature sets abstain. See macro-data-validation.md.
 
-Only **0.1525%** of raw news associations were selected, principally because **9,804,627** rows have no
-company association and **3,226,987** belong outside the fixed watchlist. Another **5,953** associated
-watchlist rows fall outside 2015–2020. There are **19,947** eligible rows and **35** duplicate canonical
-associations, giving **19,912** accepted articles. All **19,912** were scored; **zero** are missing
-scores. None has verified historical sentiment-model availability. Selected news covers 16 of the 20
-watchlist symbols, very unevenly. See [data-coverage.md](data-coverage.md).
+## 6. Verified corporate events
 
-## Remaining blockers and acceptance
+Official SEC filing identity/item metadata is source verified; semantic CEO/news narratives, severity, earliest issuer IR times and price causality are not established. The development study included 993 non-overlapping earnings filing associations across 19 issuers from 1,454 candidates; 59 overlaps and 402 insufficient windows excluded. 1/3/5/10/30-session CAR, observed volume/volatility and issuer-cluster uncertainty are recorded. No severity/causal impact model is invented.
 
-Full acceptance requires reconciled issuer fiscal calendars/first releases, macro vintages, verified
-historical NLP availability and event truth, matched multimodal evaluation under a newly reserved
-protocol, and independent policy approval. The existing 2021–2023 final holdout is already observed
-and cannot be recycled as untouched evidence. Historical membership/delistings and price/action
-vintages remain absent; survivorship bias remains.
+## 7. Historical news
 
-SEC needs a monitored contact User-Agent; the implemented Finnhub and FRED adapters need their free
-keys. These were absent from local settings. The third FNSPID file demonstrably contains newer AAPL
-associations, but its complete usable coverage and overlap are unverified. Obtain a targeted,
-schema-mapped subset and audit incremental coverage before requesting a full 23.23 GB download.
-This does not solve fiscal outcomes, event truth, discovery timestamps or model vintage.
+Original 13,057,514-row CSV profiled with bounded scans. Original 19,912 selected associations preserved; 2,711 new current associations yield 22,623. There are 152 online lexical near duplicates, 2,011 candidate multi-company associations and 22,471 clusters. Modern FinBERT weights are pinned and checksum verified; their 2026 publication proxy cannot justify historically deploying them in 2015–2020. No third large archive was required.
 
-Docker/Compose execution, remote CI, encrypted restore, load/security testing, public identity/tenant
-controls and data redistribution clearance are unverified or incomplete. The base image is pinned,
-but the uv build-stage image and CI actions still use version tags. There is no approved active model
-or operational model rollback pointer. Exact TWR with flows, historical FX, ledger correction events,
-automatic corporate-action reconciliation, and a raw-price/delisting execution simulator remain absent.
+## 8. Features
 
-Frontend work may consume the local APIs and their unavailable/WAIT states. It cannot assume every
-future screen has validated data or a fully specified production contract. See the updated
-[frontend integration guide](frontend-integration.md). **Local integration is supported; complete
-product, model, frontend and production acceptance remain withheld.**
+Versioned technical, financial, macro and descriptive news/event features retain source/availability lineage. The 7/30/90-session panels each have 85,140 input rows; complete-case coverage is substantially smaller. The retrospective news panel has 30,220 rows and matched ablations use 8,418 inputs. Trailing indicator/future invariance, fiscal-key lags, revision cutoffs, staleness and retrospective gates are tested. Unknown inputs are not fabricated.
 
-## Review coverage record
+## 9. Models evaluated
 
-The scoped inventory is the 28 requested primary requirements, their accounting/forecast subcontracts,
-three saved model/evaluation reports, and the raw-to-selected news reconciliation. All primary source
-modules were read; automated execution is not complete branch coverage. No dashboard rendering applies.
-The following records remaining demonstrated gaps, rather than an overall accuracy percentage.
+Seven engines: linear/logistic, ridge, Elastic Net, random forest, histogram boosting, XGBoost, LightGBM. Twenty-one stock development fits, eight matched ablations, 21 absolute financial development fits, six frozen stock final fits and three financial final fits completed. Twenty-one additional revenue-growth/net-income-growth/margin-change fits use development only; their final evaluation is blocked until future outcomes. Dedicated expected-volatility/anomaly models and longer horizons remain unvalidated. See research-experiment-results.md.
 
-| Category | Observed defects | Assessment |
-|---|---|---|
-| Usefulness and completeness | See requirement statuses / 28 | Matrix distinguishes functional verification from empirical acceptance; blocked modalities remain explicit. |
-| Analytical clarity | 0 / 3 evaluation reports | Targets, monetary units, observed holdout and research-proxy limitations identified; no profitable-signal claim. |
-| Visual/interaction consistency | N/A | Backend-only request; no UI created or tested. |
-| Source authority | Unknown / full external truth corpus | Source hashes and provenance checked; event truth, permanent issuer identity and vintage authority remain unverified. |
-| Value accuracy | 0 / 2 central recomputations | Frozen-model metrics and raw-to-scored counts independently recomputed; this does not certify every historical report field. |
-| Within-chart agreement | N/A | No charts in scope. |
-| Complete source details | 0 / 2 central recomputations | Reproducible scripts and machine-readable receipts retained; missing external evidence explicitly recorded. |
-| Cross-artifact consistency | 0 / 2 central comparisons | Coverage totals reconcile; recomputed candidate metrics agree with original saved values. |
-| Data-quality controls | See requirement statuses / 28 | Regression tests added; point-in-time membership, truth and vintages still absent. |
-| Conclusion support | 0 / 2 principal findings | WAIT/unapproved and the selection explanation follow the inspected evidence; no unsupported causal claim. |
+## 10. Baselines
 
-Counts are scoped checks, not complete verification. The engineering implementation is broader than
-these two central analytical recomputations; its actual tests and remaining infrastructure checks are
-listed separately in production-readiness.md.
+Historical mean/zero/prior, logistic, seasonal/last-quarter, equal-weight/momentum/cash comparisons are retained. Revenue final MAE/seasonal MAE is 0.5615; net income 1.0246; EPS 0.9533. A smaller error in one metric is not proof of deployable investment advantage. Full per-company errors and probability calibration are in the research JSON.
+
+## 11. Feature ablations
+
+All eight requested feature-group arms share exact matched development symbol/session inputs. Saved predictions support paired thirty-date-block uncertainty with 1,000 draws and seed 42 (reports/ablation-paired-v2.json). Modern historical NLP comparisons remain retrospective and cannot be promoted as historically deployable strategies.
+
+## 12. Forecast uncertainty
+
+Training/calibration/test are chronological with purged overlapping labels; boundary embargo and frozen choices protect final comparison. Residual/conformal intervals are calibrated outside training; final coverage varies and is not guaranteed under regime change. Stock metrics include date-block differences; financial differences use release-quarter clusters with few-cluster caveats. Fifty-two current financial estimates are explicitly unapproved. All 60 company/horizon stock requests abstained on missing complete inputs.
+
+## 13. Backtesting
+
+Daily marked adjusted-price simulations use 20bps turnover costs and 0/50bps sensitivity. Candidate/equal-weight/momentum total returns respectively: 7 sessions 1.50%/18.91%/25.44%; 30 sessions 26.10%/38.31%/80.76%; 90 sessions 46.04%/35.20%/31.98%. Comparisons are within each horizon/sample. Candidate maximum drawdowns: -19.24%, -24.81%, -18.35%. These are historical research simulations, never executed/live returns. Survivor selection, retrospective adjusted prices and limited regimes remain material.
+
+## 14. Approval decisions
+
+All candidates and policies remain unapproved. Independent policy/rights review, PIT universe/delisting/price vintages and complete valuation/event evidence are absent; some baseline comparisons are unfavorable. Frozen v2 choices preceded final outcomes. A pre-final serialization failure was recovered from existing development artifacts with a one-use resume claim; no final-based retuning occurred. New growth objectives do not reuse the exposed final period.
+
+## 15. Current signal distribution
+
+WAIT 20; BUY 0; HOLD 0; SELL 0. The deterministic gate abstains for stale, missing, unapproved or insufficiently validated inputs. No thresholds were weakened or LLM override added.
+
+## 16. Portfolio intelligence
+
+Existing Decimal accounting, fractional trades, cost basis, realized/unrealized P&L, dividends, fees, splits, cash flows, NAV, TWR/MWR, idempotency and concurrency checks remain. Added holding-specific source evidence, filing/deterioration/drawdown review rules, current Finnhub industry exposure and Decimal hypothetical shock scenarios. Cash is unchanged by equity shocks. Narrative materiality, historical GICS sectors and separate signal-transition alerts remain incomplete. USD only; no unsupported FX fabrication.
+
+## 17. Authentication and authorization
+
+IMPLEMENTED AND VERIFIED: explicit Alembic 0005, Argon2id, opaque hashed expiring access/refresh tokens, one-use rotation/concurrent replay family revocation, logout/all, disabled-by-default registration, owner isolation, roles, persistent limits, explicit CORS and safe errors. Account mode cannot use the local bearer fallback. Negative/cross-user/expiry/replay/rate/admin integration tests pass. Public TLS/proxy, recovery/MFA policy, penetration/load assessment and operational identity provisioning remain deployment blockers.
+
+## 18. Docker execution
+
+Native ARM canonical image build actually executed, then updated frozen-lock builds reused the trusted local image as a builder seed. Isolated Compose validates configuration, migrations, nonroot/read-only API, account bootstrap/login, missing-data 503, worker networking/jobs and synthetic ledger persistence. Actual restart/logging acceptance passed in reports/docker-runtime-v2.json: API/worker exit 0, database restart, persisted access session and ledger, unchanged scheduled-job count, worker heartbeat and structured request correlation. Original working database volumes were untouched.
+
+## 19. Backup and restoration
+
+IMPLEMENTED AND VERIFIED on a new disposable database: exported repeatable-read pg_dump custom archive, format validation, established Fernet authentication, owner-only key/archive, fresh restore_* target, schema/count/hash equality and exact seven-transaction synthetic Decimal replay. Existing-target and corruption rejection pass. Cryptography was upgraded to 51.0.1 after advisories were found. Archive plaintext is bounded to 128MiB; offsite retention/key-loss and representative production DR remain blocked.
+
+## 20. Actual GitHub Actions
+
+Changes are on codex/backend-intelligence-v2; main was not overwritten and no force push was used. Actual run 47661197153 on code aa0eab1 passed dependency sync, lint/format, mypy, compilation, secret exclusions, strict third-party audit, tests with disposable PostgreSQL/restoration, migration/OpenAPI checks, Docker build and optional boosting. Earlier invalid-context/unpublished-package audit failures were retained and fixed. The passing code includes the deployed API logging correction; reports/github-actions-v2.json preserves all steps. Documentation-only commits may have additional runs.
+
+## 21. Automated verification
+
+Latest full local PostgreSQL suite: 113 passed, zero skipped; 69% coverage in the preceding coverage run. Ruff lint/format, mypy (67 source files), compilation and OpenAPI export passed. Strict installed third-party audit: 118 packages, zero known vulnerabilities; this excludes only the unpublished application from PyPI matching, with source checks retained. Dependency collector emitted hash-pinning advice; installed versions are locked by uv.lock. FinBERT checksum/load/inference succeeded on a labeled synthetic compatibility fixture after its upgrade. Both raw original SHA256 hashes match. Corrected OpenMP-environment reruns and the pre-final serialization failure are documented, not hidden.
+
+## 22. Created and modified files
+
+Implementation spans providers, immutable data normalizers, financial/macro/news/features/research, account/migration/security, worker/monitoring, backup/restore, typed API contracts, tests and the requested documentation. A change inventory is recorded separately. Raw/curated datasets, binary models, local environments/keys, backups and state remain excluded from Git. No frontend files were added.
+
+## 23. Remaining blockers and incomplete scope
+
+Financial: missing first-IR/narrative severity/PIT universe/delisting/price-vintage/rights evidence; Visa EPS/XOM history; incomplete valuation inputs/current macro fields; new growth holdout and volatility/anomaly objectives. Engineering: long-running optional ML schedule evidence, full legacy pagination/filter/sort, dedicated inference latency/SLO platform, signal-transition alerts, public TLS/identity recovery/security/load review and offsite/large backup operations. These are explicitly classified; this report does not call every subfeature complete.
+
+## 24. Backend production acceptance
+
+WITHHELD. Core local account/portfolio software and bounded research infrastructure have substantial executed evidence; public deployment and approved investment decisions do not. A passing CI or favorable single backtest cannot remove data rights, empirical policy or operational deployment blockers.
+
+## 25. Frontend readiness
+
+Backend contract integration can proceed for implemented account, research, manual portfolio, watchlist and alert modules. Use OpenAPI and frontend-integration.md, preserve monetary strings, source versions, unavailable states and approval/interval metadata. The frontend must not fabricate missing financial information or reimplement critical portfolio calculations. Public launch/recommendation acceptance remains blocked. No frontend was created.
+
+### Remote test scope clarification
+
+The verified code run executed **112 passed, 1 skipped, 1 warning** in its core job; the optional boosting job passed two checks. The skipped check requires cached optional FinBERT weights/runtime, absent in GitHub and executed successfully locally. The warning is Starlette’s preference for httpx2 in TestClient. The encrypted restore test did execute remotely. Local full verification remained **113 passed, zero skipped**. No test was disabled to force these results.

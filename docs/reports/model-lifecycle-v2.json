@@ -1,0 +1,9 @@
+{
+  "channel": "shadow",
+  "activation_verified": true,
+  "rollback_verified": true,
+  "artifact_hash_verified": true,
+  "approved": false,
+  "audit_records": 4,
+  "live_policy_promotion": "BLOCKED: independent review, point-in-time data and rights gates unresolved"
+}

@@ -1,0 +1,150 @@
+{
+  "reference": "technical",
+  "data_basis": "Saved retrospective development predictions; no refits/selection changes",
+  "block_sessions": 30,
+  "draws": 1000,
+  "seed": 42,
+  "paired": {
+    "combined": {
+      "brier_delta": {
+        "mean": -0.0038058609762241765,
+        "date_block_95_interval": [
+          -0.012939871348587415,
+          0.004926324717423945
+        ],
+        "dates": 379,
+        "rows": 3379
+      },
+      "mae_delta": {
+        "mean": 0.012461173337984847,
+        "date_block_95_interval": [
+          0.00567516286723836,
+          0.01920964095387262
+        ],
+        "dates": 379,
+        "rows": 3379
+      }
+    },
+    "technical_fundamental_macro": {
+      "brier_delta": {
+        "mean": -0.001321988179996413,
+        "date_block_95_interval": [
+          -0.0035197279543228307,
+          0.0008415240294767115
+        ],
+        "dates": 379,
+        "rows": 3379
+      },
+      "mae_delta": {
+        "mean": 0.031605503508338746,
+        "date_block_95_interval": [
+          0.02444245859711387,
+          0.0387753842990766
+        ],
+        "dates": 379,
+        "rows": 3379
+      }
+    },
+    "news_events": {
+      "brier_delta": {
+        "mean": -0.0030755335509878444,
+        "date_block_95_interval": [
+          -0.006357414134575795,
+          0.0003176666757401272
+        ],
+        "dates": 379,
+        "rows": 3379
+      },
+      "mae_delta": {
+        "mean": 0.00587267559693127,
+        "date_block_95_interval": [
+          -0.00048822318044493225,
+          0.014640737692449942
+        ],
+        "dates": 379,
+        "rows": 3379
+      }
+    },
+    "macro": {
+      "brier_delta": {
+        "mean": 0.0016913973352789401,
+        "date_block_95_interval": [
+          -0.0008879673203495194,
+          0.004732202282571118
+        ],
+        "dates": 379,
+        "rows": 3379
+      },
+      "mae_delta": {
+        "mean": -0.002843612789700694,
+        "date_block_95_interval": [
+          -0.00695786646611527,
+          0.002767849087281103
+        ],
+        "dates": 379,
+        "rows": 3379
+      }
+    },
+    "technical_news": {
+      "brier_delta": {
+        "mean": 0.0008645405771743738,
+        "date_block_95_interval": [
+          -0.003134775937878909,
+          0.005235786487821907
+        ],
+        "dates": 379,
+        "rows": 3379
+      },
+      "mae_delta": {
+        "mean": 0.00217882688284109,
+        "date_block_95_interval": [
+          -0.0018337692189422234,
+          0.0052008362201935625
+        ],
+        "dates": 379,
+        "rows": 3379
+      }
+    },
+    "fundamental": {
+      "brier_delta": {
+        "mean": 0.02443690492463045,
+        "date_block_95_interval": [
+          0.012807878845309198,
+          0.039090492485202306
+        ],
+        "dates": 379,
+        "rows": 3379
+      },
+      "mae_delta": {
+        "mean": -0.0034379656315549362,
+        "date_block_95_interval": [
+          -0.007954877051180994,
+          0.0019228244505882339
+        ],
+        "dates": 379,
+        "rows": 3379
+      }
+    },
+    "technical_fundamental": {
+      "brier_delta": {
+        "mean": 0.0016371592549717794,
+        "date_block_95_interval": [
+          0.0002500077057497386,
+          0.003951049173319122
+        ],
+        "dates": 379,
+        "rows": 3379
+      },
+      "mae_delta": {
+        "mean": 0.03755937463829787,
+        "date_block_95_interval": [
+          0.028370152510052205,
+          0.04586794339038598
+        ],
+        "dates": 379,
+        "rows": 3379
+      }
+    }
+  },
+  "interpretation": "Negative favors additional feature arm; exploratory and not historically deployable"
+}
