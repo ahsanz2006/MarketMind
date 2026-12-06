@@ -6,10 +6,13 @@ from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 from filelock import FileLock
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
 from equity.core.clock import completed_session
 from equity.core.config import Settings
+from equity.core.errors import EquityError
 from equity.core.universe import BENCHMARK, SYMBOLS
 from equity.data.storage import atomic_json
 from equity.jobs.monitor import monitor
@@ -19,6 +22,7 @@ from equity.jobs.pipelines import (
     refresh_prices,
 )
 from equity.jobs.runner import run_job
+from equity.services.db import EXPECTED_SCHEMA_REVISION
 
 
 def schedule_tick(
@@ -137,6 +141,17 @@ def worker(
 ) -> None:
     if not 10 <= interval <= 3600:
         raise ValueError("Worker interval must be 10–3600 seconds")
+    try:
+        with factory() as session:
+            revision = session.scalar(text("SELECT version_num FROM alembic_version"))
+    except SQLAlchemyError:
+        raise EquityError(
+            "migrations_required", "Apply database migrations before starting the worker", 503
+        ) from None
+    if revision != EXPECTED_SCHEMA_REVISION:
+        raise EquityError(
+            "migrations_required", "Apply database migrations before starting the worker", 503
+        )
     stopped = threading.Event()
 
     def stop(signum: int, frame: Any) -> None:
@@ -146,7 +161,15 @@ def worker(
         signal.signal(signal.SIGTERM, stop)
         signal.signal(signal.SIGINT, stop)
     while not stopped.is_set():
-        schedule_tick(settings, factory)
+        result = schedule_tick(settings, factory)
+        atomic_json(
+            settings.state_dir / "worker-heartbeat.json",
+            {
+                "at": datetime.now(UTC),
+                "status": "idle",
+                "last_tick": {name: value["status"] for name, value in result.items()},
+            },
+        )
         if once:
             return
         # Bounded sleeps preserve responsiveness to shutdown/interrupts.

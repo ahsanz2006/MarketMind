@@ -64,7 +64,7 @@ def analytics(
 class SnapshotStore:
     def __init__(self, root: Path) -> None:
         self.root = root
-        self.root.mkdir(parents=True, exist_ok=True)
+        # Readers may have an empty read-only mount. Only writers create directories.
 
     @contextmanager
     def writer(self, dataset: str, metadata: dict[str, Any]) -> Iterator[Path]:
