@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+.venv
+Data
+data
+var
+reference
+docs
+__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.log
+*.joblib

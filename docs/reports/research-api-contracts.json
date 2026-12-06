@@ -1,0 +1,7 @@
+{
+  "current_market_signals": "passed",
+  "structured_news_events": "passed",
+  "real_earnings_forecasts": "503 as expected; reconciled financial inputs unavailable",
+  "real_event_studies": "503 as expected; no operator-supplied verified event timeline provided",
+  "no_synthetic_financial_results_in_real_datasets": true
+}

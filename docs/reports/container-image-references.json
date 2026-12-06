@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-06",
+  "python": {
+    "reference": "python:3.12.16-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "source": "https://hub.docker.com/v2/repositories/library/python/tags/3.12.16-slim"
+  },
+  "postgres": {
+    "reference": "postgres:16.16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+    "source": "https://hub.docker.com/v2/repositories/library/postgres/tags/16.16"
+  },
+  "architectures_verified": [
+    "arm64",
+    "amd64"
+  ],
+  "build_or_runtime_executed": false
+}

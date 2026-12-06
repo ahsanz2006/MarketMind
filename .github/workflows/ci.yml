@@ -1,0 +1,46 @@
+name: backend-ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+        env:
+          POSTGRES_DB: equity_test
+          POSTGRES_USER: equity
+          POSTGRES_PASSWORD: ci-disposable-password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U equity -d equity_test"
+          --health-interval 5s --health-timeout 3s --health-retries 15
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://equity:ci-disposable-password@127.0.0.1:5432/equity_test
+      POLARS_MAX_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.13'
+      - run: uv sync --locked
+      - run: uv run ruff check src tests scripts migrations
+      - run: uv run ruff format --check src tests scripts migrations
+      - run: uv run mypy src/equity
+      - run: uv run pytest --cov=equity --cov-report=term-missing
+      - run: uv run equity export-openapi
+      - run: git diff --exit-code contracts/openapi.json
+      - name: Build runtime image
+        run: docker build --tag equity-intelligence:ci .
+  optional-ml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.13'
+      - run: uv sync --locked --extra boosting
+      - run: uv run pytest tests/unit/test_optional_models.py

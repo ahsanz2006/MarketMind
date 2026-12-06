@@ -1,0 +1,18 @@
+{
+  "readiness_status": 200,
+  "readiness": {
+    "database": true,
+    "prices": true,
+    "signals": true,
+    "latest_price_session": "2026-12-04"
+  },
+  "signals_status": 200,
+  "as_of": "2026-12-04",
+  "horizon_sessions": 21,
+  "signal_rows": 20,
+  "all_wait_unapproved": true,
+  "company_stale": false,
+  "news_page_rows": 3,
+  "news_sentiment_coverage_on_page": "complete",
+  "database_context": "disposable local PostgreSQL instance; no persistent API process started"
+}

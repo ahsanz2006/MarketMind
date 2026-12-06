@@ -1,0 +1,109 @@
+{
+  "model_id": "1535e9ca51904f03b58d40707c2a0c84",
+  "cohorts": 32,
+  "final_cohort_equity": 1.3120085543278166,
+  "final_cohort_benchmark": 1.1035591484013334,
+  "cohort_drawdown": -0.2205642849615802,
+  "strategies": {
+    "model": {
+      "strategy": "model",
+      "metrics": {
+        "total_return": 0.41962999054982464,
+        "max_drawdown": -0.15969508748457995,
+        "annual_volatility": 0.1722815932852308,
+        "sharpe_zero_rf": 0.7686895654288078
+      },
+      "benchmark": {
+        "total_return": 0.35246857788345887,
+        "max_drawdown": -0.24496386398789805,
+        "annual_volatility": 0.17608593286312232,
+        "sharpe_zero_rf": 0.663485726241512
+      },
+      "turnover_notional_per_initial_nav": 83.98895489407995,
+      "cost_per_initial_nav": 0.08398895489407997,
+      "round_trip_cost_bps": 20.0,
+      "rebalance_sessions": 21,
+      "limitations": [
+        "Adjusted-price research proxy, fractional units",
+        "No delisting/market-impact/settlement model",
+        "Final holdings marked, not liquidated; no final exit charge",
+        "Fixed-universe survivor selection"
+      ]
+    },
+    "equal_weight": {
+      "strategy": "equal_weight",
+      "metrics": {
+        "total_return": 0.4681587619745118,
+        "max_drawdown": -0.149945131017987,
+        "annual_volatility": 0.14900976583719766,
+        "sharpe_zero_rf": 0.9394744011446108
+      },
+      "benchmark": {
+        "total_return": 0.35246857788345887,
+        "max_drawdown": -0.24496386398789805,
+        "annual_volatility": 0.17608593286312232,
+        "sharpe_zero_rf": 0.663485726241512
+      },
+      "turnover_notional_per_initial_nav": 85.04846964689641,
+      "cost_per_initial_nav": 0.0850484696468967,
+      "round_trip_cost_bps": 20.0,
+      "rebalance_sessions": 21,
+      "limitations": [
+        "Adjusted-price research proxy, fractional units",
+        "No delisting/market-impact/settlement model",
+        "Final holdings marked, not liquidated; no final exit charge",
+        "Fixed-universe survivor selection"
+      ]
+    },
+    "momentum": {
+      "strategy": "momentum",
+      "metrics": {
+        "total_return": 0.19014057286700625,
+        "max_drawdown": -0.29797060020057853,
+        "annual_volatility": 0.17327660330106642,
+        "sharpe_zero_rf": 0.42388296746597054
+      },
+      "benchmark": {
+        "total_return": 0.35246857788345887,
+        "max_drawdown": -0.24496386398789805,
+        "annual_volatility": 0.17608593286312232,
+        "sharpe_zero_rf": 0.663485726241512
+      },
+      "turnover_notional_per_initial_nav": 76.61255972320693,
+      "cost_per_initial_nav": 0.07661255972320702,
+      "round_trip_cost_bps": 20.0,
+      "rebalance_sessions": 21,
+      "limitations": [
+        "Adjusted-price research proxy, fractional units",
+        "No delisting/market-impact/settlement model",
+        "Final holdings marked, not liquidated; no final exit charge",
+        "Fixed-universe survivor selection"
+      ]
+    },
+    "cash": {
+      "strategy": "cash",
+      "metrics": {
+        "total_return": 0.0,
+        "max_drawdown": 0.0,
+        "annual_volatility": 0.0,
+        "sharpe_zero_rf": null
+      },
+      "benchmark": {
+        "total_return": 0.35246857788345887,
+        "max_drawdown": -0.24496386398789805,
+        "annual_volatility": 0.17608593286312232,
+        "sharpe_zero_rf": 0.663485726241512
+      },
+      "turnover_notional_per_initial_nav": 0.0,
+      "cost_per_initial_nav": 0.0,
+      "round_trip_cost_bps": 20.0,
+      "rebalance_sessions": 21,
+      "limitations": [
+        "Adjusted-price research proxy, fractional units",
+        "No delisting/market-impact/settlement model",
+        "Final holdings marked, not liquidated; no final exit charge",
+        "Fixed-universe survivor selection"
+      ]
+    }
+  }
+}

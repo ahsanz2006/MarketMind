@@ -1,0 +1,1567 @@
+
+--- PAGE 1 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 01
+ENGINEERING HANDBOOK / V1.0
+Equity
+Intelligence
+AI-powered company forecasting, financial news intelligence,
+investment decision support and portfolio tracking
+PROJECT PROFILE DESIGN BASELINE
+Market US-listed, established equities only; no crypto
+Implementation Python 3.12, FastAPI, PostgreSQL, Parquet, scikit-learn, local FinBERT
+Delivery Local, research-first; no broker, no actual order execution
+Data budget Free research sources; provider terms and access limits apply
+Prepared 05 December 2026 | Engineering specification + reference code
+Purpose. Build an auditable, evidence-based research product, not a guaranteed-profit system. The
+portfolio is a manually maintained ledger, not a custodial wallet.
+The companion ZIP contains the baseline source. This guide describes the full target architecture, the runnable baseline and
+the remaining implementation gates. Code not included in the ZIP is explicitly labeled as an extension example. No live
+financial forecasts are supplied.
+
+--- PAGE 2 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 02
+00 / Reading map and delivery status
+Follow the chapters in order. The document is intentionally structured as an engineering implementation
+plan: establish a valid data contract before training, verify model value before signals, and validate
+accounting before exposing the dashboard.
+01 · Scope and success criteria
+02 · System architecture and repository
+03 · Environment and execution
+04 · Free data acquisition plan
+05 · Market data ingestion and quality
+06 · Financial statements and macroeconomic vintages
+07 · Historical news and event intelligence
+08 · Feature engineering and temporal joins
+09 · Forecast targets and model training
+10 · Walk-forward validation and evaluation
+11 · Backtesting and strategy comparison
+12 · Decision engine, risks and explainability
+13 · Portfolio accounting and cash flows
+14 · Database and API engineering
+15 · Frontend and integration
+16 · Scheduling and operational resilience
+17 · Security and deployment
+18 · Testing, delivery and research plan
+19 · Source references and data checklist
+A · Baseline source code listings
+Implementation status at delivery
+Included: reference source for price ingestion, leakage-aware price features, calibrated 21-session
+relative-return classifier, expected excess return regressor, non-overlapping holdout backtest, manual
+USD portfolio ledger, local FastAPI endpoints, PostgreSQL bootstrap, provider adapters, news parsing
+and four unit tests. All Python files parsed; four unit tests passed. Not completed or verified: live
+provider connectivity, database integration, dependency installation on your Mac, full historical news
+import, multimodal training, quarterly earnings model, production frontend, automated scheduler,
+authentication for multiple users and deployment. The latter are specified as extensions, not falsely
+represented as finished code.
+
+--- PAGE 3 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 03
+01 / Scope and success criteria
+Product requirements
+The product ingests public financial data, creates reproducible forecasts for listed equities, displays the
+evidence behind a signal, and tracks a manually entered investment portfolio. It never sends orders,
+moves money or stores brokerage credentials. Use a fixed research watchlist of 20 established US
+equities initially; benchmark with SPY. This is not a historical constituent list, so disclose
+survivor-selection bias.
+Module Functional acceptance
+Company research Search supported ticker; show latest dated prices, reported financials, prediction
+horizon and evidence links.
+Forecasting Predict 21-session excess return and its positive probability; add 63-session and
+quarterly earnings later. Return no forecast if data insufficient or stale.
+News intelligence Capture publication and observation timestamps; classify event candidates;
+verify entity and provenance; update watchlist alerts.
+Portfolio Record deposits, withdrawals, purchases, sales, dividends, fees and splits;
+calculate cost basis, cash, realized/unrealized P&L and equity.
+Evaluation Compare holdout predictions with simple baselines; disclose transaction costs,
+coverage, missingness, drawdown and calibration.
+Safety No leverage, no short sales, no automatic trades. A decision can be WAIT/REVIEW
+when evidence is weak.
+Research question and measurable criteria
+Does adding point-in-time financial statements, macro releases, financial news sentiment and event
+features improve out-of-sample equity forecasts compared with a price-only model? Test the same
+dates, universe, labels and transaction assumptions in all ablations. A model can be statistically better
+yet economically useless; do not promise profitable performance.
+Acceptance gates: data integrity tests pass; no future availability leakage; baseline and enhanced
+models tested on an untouched chronological holdout; probability calibration and error reported; P&L;
+identities reconcile to the cent; stale data produces explicit errors; every signal links to model version
+and as-of timestamp. No target accuracy is promised before evaluation.
+Explicit exclusions
+No crypto, brokerage connection, real-time exchange entitlement, scraping around access controls,
+derivatives, tax computation, investment execution or user-specific regulated advisory service. A
+commercial public deployment requires separate legal review and data redistribution rights.
+
+--- PAGE 4 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 04
+02 / System architecture and repository
+A modular monolith with one Python application and independent worker processes is preferable to
+premature microservices. Keep provider logic separate from domain logic, the ML pipeline separate from
+HTTP delivery, and the transaction ledger separate from analytical storage. Split services only when
+workload, isolation or ownership justifies it.
+Layer Responsibility Technology
+Presentation Research, news, alerts, portfolio Next.js / React extension
+API Typed contracts, auth, query orchestration FastAPI
+Domain Portfolio ledger, decision policy Python / Decimal
+ML Features, training, calibration, inference scikit-learn; optional XGBoost
+Ingestion Adapters, retries, snapshots httpx, yfinance, Parquet
+Persistence Transactional rows / analytical facts PostgreSQL / Parquet
+Operations Scheduled independent jobs, logs cron initially; CI / containers
+Dependency direction
+Provider API -> raw immutable snapshot -> validated normalized dataset
+             -> point-in-time feature panel -> train/evaluate -> model registry
+             -> inference job -> versioned signals -> FastAPI -> UI
+Manual transactions -> validated append-only SQL ledger -> positions and P&L
+News -> normalize/dedupe -> event evidence + sentiment -> features / alerts
+Repository supplied with this report
+equity-intelligence/
+  app/
+    config.py             # typed settings
+    universe.py           # research universe / benchmark
+    providers.py          # price, SEC, Finnhub, FRED adapters
+    fundamentals.py       # SEC period selection
+    news.py               # normalization, historical importer, FinBERT
+    features.py           # price feature and label panel
+    train.py              # classifier, calibration, regressor
+    backtest.py           # non-overlapping cohort simulation
+    portfolio.py          # pure Decimal accounting domain
+    cli.py                # pipeline orchestration
+    api.py                # HTTP contracts and persistence
+  sql/001_init.sql         # initial schema
+  tests/test_core.py       # four local tests
+  .github/workflows/ci.yml
+  compose.yaml
+  pyproject.toml
+  .env.example
+  README.md
+Target additions: app/jobs/, app/domain/, app/repositories/, app/ml/ (earnings, event impact, risk),
+migrations/ (Alembic), frontend/, infra/, contracts/, research/ and data manifests. Do not put mutable
+notebook state or secrets into the production service.
+
+--- PAGE 5 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 05
+03 / Environment and execution
+Use Python 3.12 on Apple Silicon rather than your existing Python 3.14 for this project: ML library wheel
+availability is more predictable on 3.12. Use a separate virtual environment and Docker Desktop or a
+compatible local PostgreSQL installation. No cloud subscription required. Start without the optional NLP
+dependencies.
+Commands on macOS
+# If Homebrew is already available:
+brew install python@3.12
+# Install Docker Desktop separately or use an existing Docker runtime.
+cd equity-intelligence
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e '.[dev]'
+cp .env.example .env
+python -c 'import secrets; print(secrets.token_urlsafe(48))'
+# Replace API_TOKEN and SEC_USER_AGENT in .env; never commit this file.
+docker compose up -d db
+docker compose ps
+pytest -q
+First baseline run
+python -m app.cli prices --start 2015-01-01
+python -m app.cli features
+python -m app.cli train --validation-start 2021-01-01 --test-start 2023-01-01
+python -m app.cli backtest
+python -m app.cli predict
+uvicorn app.api:app --host 127.0.0.1 --port 8000
+# Browse http://127.0.0.1:8000/docs
+The dates above are initial research splits; once you inspect the holdout do not tune on it. If provider
+failures occur, fix connectivity or switch to cached snapshots before training. The baseline refresh
+replaces its Parquet file atomically. The target system must retain immutable versioned snapshots
+instead of overwriting all history.
+Local contract checks
+curl http://127.0.0.1:8000/health
+# Set TOKEN in your shell to the value in .env (do not share it).
+curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8000/v1/signals
+curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8000/v1/portfolio
+# Optional NLP after baseline works:
+python -m pip install -e '.[nlp]'
+Production reproducibility: pin exact package versions after a successful install, record Python/OS and
+dependency hashes, commit a lockfile, and rerun CI on fresh environments. Do not upgrade
+dependencies in a model-serving process without validation.
+
+--- PAGE 6 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 06
+04 / Free data acquisition plan
+Source What to obtain Access / constraints
+yfinance [1] Daily OHLCV, adjusted close, dividends,
+splits; SPY and watchlist
+No key; unofficial, personal research use; no
+SLA.
+SEC EDGAR [2] Companyfacts XBRL JSON, submissions and
+accession timestamps
+No key; identify User-Agent; max 10 req/s
+aggregate.
+FNSPID [3] Historical financial news; optionally price
+archive
+Free research dataset; large files and rights
+review.
+Finnhub [4] Company news, publication times, headline
+and URL
+Free API key; endpoint and rate limits; free
+historical news 1 year per docs.
+FRED/ALFRED [5] CPI, unemployment, policy rates, yield
+data; vintages
+Free account/key; release timing and series
+rights.
+FinBERT [6] Local sentiment model Public model weights; no paid inference API
+required.
+Alpha Vantage [7] Optional alternate data or news endpoint Free key; 25 requests/day standard;
+real-time/15-min US prices premium.
+GDELT [8] Optional news discovery and event
+metadata
+No key for public dataset / DOC search;
+coverage and terms vary.
+Download order
+First run the market adapter; do not download 29 GB of news yet. Then acquire Finnhub and FRED keys,
+ingest SEC JSON for the 20 selected symbols, and test headline inference on 100 items. After the
+baseline is validated, obtain a historical news subset. The original FNSPID repository currently lists
+nasdaq_exteral_data.csv at about 23.2 GB and All_external.csv at about 5.73 GB [3]. Neither should be
+opened in Excel. On a 16 GB RAM Mac, process chunks or stream an approved subset to Parquet.
+Use a manifest for every dataset: source URL, download time, provider revision, hash, row count, date
+range, license/terms snapshot, symbols and schema. Preserve raw files locally; do not publish
+redistributed market/news data without permission. Data acquisition and training should be separate
+commands.
+mkdir -p data/raw/news data/raw/sec data/raw/macro data/curated data/models
+# Optional only; very large. Resume support via curl -C - where permitted.
+curl -L -C - -o data/raw/news/All_external.csv \
+  https://huggingface.co/datasets/Zihan1004/FNSPID/resolve/main/Stock_news/All_external.csv
+shasum -a 256 data/raw/news/All_external.csv
+head -c 4096 data/raw/news/All_external.csv
+Inspect the actual header before selecting a file. The included importer expects Date, Stock_symbol,
+Article_title and Url, which must be mapped if the archive differs. The author repository recommends the
+Nasdaq archive; verify timestamps and duplication before use.
+
+--- PAGE 7 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 07
+05 / Market data ingestion and quality
+Canonical bar contract
+Field Definition
+symbol Canonical instrument identifier; retain permanent security ID in production.
+session US exchange trading date (not Pakistan calendar day).
+open/high/low/close Provider-reported daily OHLC; check split convention.
+adj_close Provider-adjusted series for returns, not the actual execution price.
+volume Provider volume; document adjustments.
+dividend, split Corporate action observations, for audit and explicit accounting.
+observed_at When your process obtained the record, UTC.
+Use actual completed US exchange sessions; NYSE calendars account for holidays and daylight saving.
+The CLI waits 30 minutes after scheduled market close as a conservative local policy, but that does not
+guarantee data publication. Use a missing-bar threshold and fail closed rather than forward-fill security
+prices across missing sessions. A 21-session horizon is approximately one month, not 21 calendar days.
+Ingestion lifecycle
+Pull daily histories using the provider adapter; validate finite positive price fields, duplicates, high/low
+relationships, currency, expected session coverage and gaps. Persist raw data and normalized data
+separately. Re-fetch a short overlap window daily to reconcile late corrections. Never silently reinterpret
+adjusted close as a trade price. Current vendor-adjusted histories may contain retroactive revisions: log
+this limitation, and acquire point-in-time prices for stronger production research.
+# Extension example: integrity checks on normalized bars.
+def validate_bars(frame):
+    assert not frame.duplicated(["symbol", "session"]).any()
+    assert (frame[["open", "high", "low", "close", "adj_close"]] > 0).all().all()
+    assert (frame.high >= frame[["open", "close", "low"]].max(axis=1)).all()
+    assert (frame.low <= frame[["open", "close", "high"]].min(axis=1)).all()
+    assert (frame.volume >= 0).all()
+    # In production: report failed rows instead of using assert for validation.
+Snapshot layout and rerun behaviour
+data/raw/prices/provider=yahoo/fetched=2026-12-05/batch.parquet
+data/curated/bars/year=2026/part-000.parquet
+data/manifests/<snapshot_id>.json
+# A failed fetch should leave the prior accepted snapshot intact.
+The included reference implementation uses one bars.parquet for simplicity. Production promotion
+should be transactional: write a new version, validate it, then atomically update the active manifest
+pointer. Avoid parallel writers for the same snapshot. Track provider latency, failed symbols, missing
+sessions and last successful run.
+
+--- PAGE 8 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 08
+06 / Financial statements and
+macroeconomic vintages
+SEC fundamentals ingestion
+Use SEC company_tickers.json to map ticker to CIK, then Companyfacts for standardized US-GAAP tags.
+Use Submissions for filing acceptance timestamps and accession lineage. Apply a descriptive User-Agent
+including a monitored contact; limit requests to below the SEC fair-access ceiling [2]. A company may
+use different tags or fiscal calendars. Do not assume every issuer has the same coverage.
+# Extension: fetch and cache a small SEC issuer set.
+import json
+from app.config import settings
+from app.providers import sec_companyfacts, get_json
+from pathlib import Path
+s = settings()
+lookup = get_json("https://www.sec.gov/files/company_tickers.json",
+                  headers={"User-Agent": s.sec_user_agent})
+by_symbol = {v["ticker"]:v["cik_str"] for v in lookup.values()}
+from app.universe import SYMBOLS
+for symbol in SYMBOLS:
+    payload = sec_companyfacts(by_symbol[symbol], s.sec_user_agent)
+    path = Path(f"data/raw/sec/{symbol}.json")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload))
+Normalize facts correctly
+Each fact needs issuer ID, tag, unit, duration start/end, value, accession, form and available_at. For a
+duration metric (revenue/profit), distinguish single-quarter versus year-to-date figures; the included
+helper accepts approximately 70-110 day durations and does not infer Q4 from annual data. Derive Q4
+as full year minus Q1-Q3 only when units, fiscal year, restatement vintage and definitions reconcile; flag
+derived values. For balance sheet values, use point-in-time periods. For EPS, distinguish diluted from
+basic and do not simply sum EPS across quarters.
+Select the latest fact revision available strictly before each feature cutoff, not the latest restatement in
+the downloaded file. If only a filing date exists, conservatively exclude same-day facts. For precise live
+signals, use acceptanceDateTime in UTC, linked by accession. Add separate release events from issuer
+IR announcements if their timestamps are independently verified.
+Economic data
+FRED/ALFRED series: FEDFUNDS or DFF (policy rates), CPIAUCSL (CPI), UNRATE (unemployment), DGS10
+(10-year yield), optional DEXPKUS if available/appropriate for FX. Confirm unit/frequency and terms.
+Monthly CPI dated January may be released in February; January date is not the availability date.
+Retrieve historical vintages as of each cutoff or cache vintage histories and align actual release
+availability.
+from app.providers import fred_observations
+from app.config import settings
+obs = fred_observations("CPIAUCSL", "2020-06-01", settings().fred_api_key)
+# Keep observation date, realtime_start, realtime_end, value, fetch time.
+# '.' means missing; do not convert it to zero.
+
+--- PAGE 9 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 09
+07 / Historical news and event intelligence
+The central NLP goal is not generic sentiment. It is to extract a company-specific event, assess evidence,
+track event freshness and estimate whether its historical analogues were associated with subsequent
+abnormal returns. The same announcement can be interpreted differently by the market depending on
+expectations and prior price movements.
+Event schema and evidence
+Field Required semantics
+event_type leadership_exit, leadership_return, earnings, guidance, product, legal,
+regulatory, macro, other
+entity Resolved security and issuer; distinguish similar names and ticker collisions
+published_at / observed_at UTC article publication and when the system actually saw it
+event_at When the event occurred, nullable when unknown
+verification candidate / corroborated / primary-source-confirmed / disputed
+source_url, evidence Original URL and permitted brief supporting evidence; no invented claims
+sentiment, relevance Scores, model version and uncertainty; not return probability
+event_cluster_id Multiple reports of the same event; deduplicate syndicated stories
+Illustrative event sequence: a CEO departure announcement, negative market response, then a
+reinstatement announcement. The actual event must be supported by primary sources (issuer IR or
+SEC). NVIDIA published separate announcements on November 12 and November 23, 2026 [9]. Treat the
+event as historical evidence and test the price reaction rather than asserting causation from temporal
+association.
+Historical filtering and local FinBERT
+from app.news import import_fnspid, sentiment_scores, event_candidates
+from app.universe import SYMBOLS
+# Map source column names after inspecting actual file header.
+import_fnspid("data/raw/news/All_external.csv", SYMBOLS,
+              "2015-01-01", "2024-01-01", "data/curated/news.parquet")
+print(sentiment_scores(["Company raises full-year earnings guidance"]))
+print(event_candidates("Board announces chief executive resignation"))
+The importer reads 100,000 rows per chunk and keeps matching headlines/URLs. Store the filtered
+subset as Parquet; for a larger universe write partitioned files per chunk instead of collecting them all in
+memory. FinBERT returns positive/negative/neutral probabilities; compute positive minus negative as a
+feature in [-1,1]. Cache by text hash + pinned model revision. The bundled keyword rules emit
+candidates, not confirmed event facts. Do not conflate a CEO of a competitor with the issuer. Test
+negation, rumor, historical retrospectives and ambiguous entities.
+
+--- PAGE 10 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 10
+Live news adapter
+from datetime import date, timedelta
+from app.providers import finnhub_news
+from app.news import normalize_news
+from app.config import settings
+end = date.today(); start = end - timedelta(days=1)
+records = finnhub_news("NVDA", str(start), str(end), settings().finnhub_api_key)
+articles = normalize_news("NVDA", records)
+# Upsert by (source, external_id, symbol); preserve observed_at on replay.
+A provider ticker association is only a starting signal. Verify entity references, deduplicate URL and
+normalized title hashes, cluster near duplicates, and prioritize primary disclosures. Rate-limit calls
+globally; fetch overlapping windows to recover delayed articles. Never silently treat an empty feed as
+proof that no events occurred.
+
+--- PAGE 11 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 11
+08 / Feature engineering and temporal
+joins
+Decision clock and label contract
+Define a prediction cutoff after a completed US market session. The baseline uses only daily price
+information, then measures performance from the next session open through the open 21 sessions later.
+That avoids assuming execution at a close already used as a feature. In the enhanced pipeline, assign
+articles and filings by their actual availability time, not the article date alone. Store both event time and
+observation time. Historical archival news may lack actual first-observed timestamps; label that
+approximation, use conservative lags and quantify sensitivity.
+Group Candidate features
+Price 1/5/21/63-session total returns, 21-session volatility, 50-day moving average ratio,
+volume ratio
+Relative SPY and sector 21-session returns; excess momentum
+Financial Quarterly YoY revenue/EPS growth, profit margin, debt/assets, trailing FCF,
+missingness
+Valuation P/E or earnings yield when EPS positive, EV/sales if enterprise value can be
+reconstructed point-in-time
+News 1/5/21-session weighted sentiment, count, negative share, event flags, source
+coverage
+Macro Policy rate, latest released CPI YoY, yield slope, unemployment; vintage-correct
+As-of join extension example
+# Both tables are UTC timestamped. Repeat by symbol, then concatenate.
+import pandas as pd
+def join_asof(feature_rows, release_rows):
+    left = feature_rows.sort_values("cutoff_at")
+    right = release_rows.sort_values("available_at")
+    return pd.merge_asof(left, right, left_on="cutoff_at",
+                         right_on="available_at", direction="backward",
+                         allow_exact_matches=False)
+For each feature date, reconstruct the latest known quarterly snapshot; a simple join on report period is
+invalid. If aggregating news, use intervals (previous cutoff, current cutoff] and carry timestamps to
+prevent after-hours leakage. In historical backfills, use conservative available_at estimates if no
+observed_at exists, never substitute download date as actual historical availability.
+Aggregation extension example
+def news_window(articles, symbol, cutoff, window_days=7):
+    start = cutoff - pd.Timedelta(days=window_days)
+    x = articles[(articles.symbol == symbol) &
+                 (articles.available_at > start) &
+                 (articles.available_at <= cutoff)]
+    x = x.drop_duplicates("event_cluster_id")
+    return {"news_count": len(x), "sentiment_mean": x.sentiment.mean(),
+            "negative_fraction": (x.sentiment < -0.25).mean() if len(x) else None}
+Separate no-news from no-coverage flags. Fit imputers/scalers on training only. Use consistent feature
+order and schema at inference. Run a future-perturbation test: modifying observations after a cutoff
+
+--- PAGE 12 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 12
+must not alter earlier feature rows. Never include future_return, label_end, target, outcome or revised
+data among input features.
+
+--- PAGE 13 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 13
+09 / Forecast targets and model training
+Forecasts and labels
+Market model: 21-session adjusted-open return of stock minus benchmark over the same holding
+interval. Classification label = 1 if excess return is positive; regression predicts expected excess return.
+Note that outperformance is not the same as positive absolute return. Add a separate absolute-return
+model and a downside-event classifier (e.g. next-month minimum daily return from entry below -8%)
+before producing actionable signals. Define the threshold in advance, not after inspecting results.
+Company profitability model: predict next reported quarterly revenue, operating income, net income
+and/or diluted EPS. Use only previously released figures at a decision date. Ground labels in the first
+reported outcome, retain revised figures as separate targets, align issuer fiscal quarters, and compare
+against prior-year same-quarter and last-quarter baselines. Evaluate MAE and scale-normalized errors;
+avoid MAPE for zero/negative profit.
+# Extension: quarterly target creation from one row per issuer/fiscal quarter.
+# The upstream normalizer must ensure contiguous fiscal quarters.
+def add_earnings_targets(quarters):
+    q = quarters.sort_values(["symbol", "fiscal_index"]).copy()
+    g = q.groupby("symbol")
+    q["next_eps"] = g["eps_first_reported"].shift(-1)
+    q["next_release_at"] = g["first_release_at"].shift(-1)
+    next_index = g["fiscal_index"].shift(-1)
+    q.loc[next_index != q.fiscal_index + 1, "next_eps"] = float("nan")
+    q["eps_lag4"] = g["eps_first_reported"].shift(4)
+    return q
+Train a pooled cross-company regressor because an individual company has relatively few quarterly
+observations. Train on snapshots keyed by publication date and use next_release_at to purge
+overlapping targets at validation boundaries. Include issuer/sector features only if the encoding is
+trained without leakage. Output prediction intervals using time-ordered residual calibration; report
+empirical interval coverage and limitations under regime shifts.
+Baseline estimator choices
+The ZIP uses HistGradientBoostingClassifier/Regressor for small tabular datasets, plus logistic regression
+as a benchmark and a separate logistic calibration model fitted on validation. XGBoost or LightGBM are
+optional candidates, not prerequisites. A deep recurrent network is not inherently superior. Compare
+each against naïve and linear alternatives, with identical data and splits. Record feature manifest,
+training snapshot hashes, package lock, hyperparameters, random seed, dates and model ID.
+python -m app.cli features
+python -m app.cli train --validation-start 2021-01-01 --test-start 2023-01-01
+# Inspect data/models/baseline.json for holdout metrics.
+
+--- PAGE 14 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 14
+10 / Walk-forward validation and
+evaluation
+All rows from the same date belong in the same split. Do not randomly split correlated company-day
+rows. The reference split trains before 2021, calibrates using 2021-2022, and evaluates on 2023 onward.
+Purge training examples with label_end on/after validation start and validation examples overlapping
+test start. Keep the holdout locked; for iterative model work create development folds before it.
+Walk-forward extension
+import pandas as pd
+def expanding_folds(rows, boundaries):
+    for train_end, val_end in zip(boundaries, boundaries[1:]):
+        train_end, val_end = pd.Timestamp(train_end), pd.Timestamp(val_end)
+        train = rows[(rows.session < train_end) & (rows.label_end < train_end)]
+        valid = rows[(rows.session >= train_end) & (rows.session < val_end) &
+                     (rows.label_end < val_end)]
+        yield train, valid
+# Example dev boundaries: 2019-01-01, 2020-01-01, 2021-01-01,
+# 2022-01-01. Reserve a separate final calibration period and final holdout.
+Metric Use
+ROC-AUC / PR-AUC Ranking and positive-class discrimination; compare to baseline.
+Brier score / reliability curve Probability calibration; lower Brier generally better.
+Precision@K / rank correlation Daily cross-sectional stock ranking quality.
+MAE, median AE Magnitude error in earnings and return predictions.
+Coverage and abstention How often data valid, and how often decision engine declines a signal.
+Interval coverage Empirical probability of forecast outcomes inside uncertainty bounds.
+Bootstrap / sensitivity Block by date or cohort to respect dependence, not independent rows.
+Ablation matrix: A price-only; B A+fundamentals; C B+macro; D C+sentiment; E D+event features. Fit
+all on matched date/symbol coverage; otherwise an apparent improvement may be a selection effect.
+Evaluate stability across sectors, bull/bear periods, earnings days and different market regimes.
+Compare confidence intervals on incremental performance. Fixed universe survivorship bias remains
+unless historical membership and delisted histories are sourced.
+Promotion policy
+Only publish a candidate model after training reproducibility, calibration, baseline comparison and data
+freshness checks pass. Keep last known accepted model, its data schema, artifact hash and a rollback
+pointer. Use shadow inference for new models; never overwrite an active artifact mid-request. Joblib can
+execute code during deserialization: only load trusted locally generated artifacts.
+
+--- PAGE 15 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 15
+11 / Backtesting and strategy comparison
+A prediction model answers a statistical question; a backtest answers a trading-policy question. The
+supplied non-overlapping cohort test ranks by expected excess return, enters at next adjusted open,
+holds 21 sessions and deducts an illustrative round-trip cost of 20 basis points. The benchmark uses the
+same dates. This is a research simulation, not an execution simulator or real portfolio.
+python -m app.cli backtest
+# data/backtest.parquet: signal_date, exit_date, return, benchmark_return,
+# count, equity, benchmark, cohort_drawdown
+Required next-generation simulator
+Track cash and positions daily, apply raw fills and corporate actions exactly once, include bid/ask spread,
+fees, slippage, settlement assumptions, market holidays, delistings and cash dividends. Do not count
+dividend-adjusted returns plus dividends twice. Model orders at next executable open, never a
+previously observed close. Use a conservative price and liquidity assumption. Rebalance at predeclared
+weekly/monthly dates. Simulate buy-and-hold SPY, equal-weight universe, momentum, and cash as
+separate benchmarks.
+# Extension: daily equity metrics for a validated daily NAV series.
+import numpy as np
+def daily_metrics(nav):
+    r = nav.pct_change().dropna()
+    years = (nav.index[-1] - nav.index[0]).days / 365.25
+    peak = nav.cummax()
+    return {"total_return": nav.iloc[-1] / nav.iloc[0] - 1,
+            "cagr": (nav.iloc[-1] / nav.iloc[0]) ** (1 / years) - 1,
+            "max_drawdown": (nav / peak - 1).min(),
+            "annual_vol": r.std() * np.sqrt(252),
+            "sharpe_zero_rf": r.mean()/r.std()*np.sqrt(252) if r.std() else None}
+The bundled cohort drawdown is measured only at cohort boundaries and may understate intra-cohort
+losses. Do not call it daily maximum drawdown. Do not compute a daily annualized Sharpe from monthly
+cohorts without changing sampling assumptions. Report turnover, benchmark relative return, exposure,
+worst month, stress periods and cost sensitivity. A strategy selected on the final holdout invalidates its
+status as a holdout.
+Risk-event evaluation
+For confirmed event classes, use an event study: estimate pre-event market/sector beta on an earlier
+uncontaminated window; calculate cumulative abnormal return over specified 1/3/5-session windows.
+Compare to matched controls, account for overlapping announcements and clustered uncertainty.
+Correlation is not proof that one news event caused the price movement.
+
+--- PAGE 16 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 16
+12 / Decision engine, risks and
+explainability
+Do not directly map positive sentiment or relative-outperformance probability to BUY. A stock can fall
+while beating the benchmark. The supplied predictor deliberately labels outputs REVIEW until
+absolute-return forecasts, calibration, valuation and risk checks are validated. For long-term decision
+support, prefer horizon-specific labels and an explicit abstain state.
+Decision Proposed meaning
+BUY Candidate for further research: positive absolute-return evidence, acceptable
+valuation and downside, sufficient data.
+HOLD Existing position: thesis remains intact; no high-confidence exit evidence.
+SELL / REDUCE Existing position: confirmed material thesis deterioration, risk or valuation reason;
+review evidence.
+WAIT / REVIEW Data stale/missing, insufficient confidence, conflicting signals, or uncertain event.
+Policy extension (illustrative, not validated thresholds)
+def decision_policy(s, owns_stock):
+    if not s["fresh"] or not s["model_approved"] or not s["coverage_ok"]:
+        return "WAIT", "Data or model gate failed"
+    if s["confirmed_thesis_break"] and owns_stock:
+        return "REDUCE_REVIEW", "Material deterioration; review evidence"
+    if s["p_downside"] > .35:
+        return "REVIEW", "Elevated modeled downside"
+    if (s["p_positive_absolute"] >= .65 and s["expected_absolute"] > .02
+            and s["valuation_ok"] and s["expected_excess"] > 0):
+        return "BUY_REVIEW", "Positive return and valuation gates passed"
+    return ("HOLD_REVIEW" if owns_stock else "WAIT"), "Insufficient new evidence"
+Thresholds above are hypotheses, not investment advice or proven values. Tune policy only on
+development data; use calibration, confidence intervals and risk sensitivity. An existing investor may
+have a different horizon and tax situation; do not provide personalized orders. In production, a missing
+required input is a gate failure, not zero.
+Explainability and alerts
+Store each prediction with symbol, cutoff, model ID, feature snapshot ID, horizon, probability, expected
+return, signal, coverage and reasons. Use model-appropriate feature attribution (e.g. permutation
+importance for global evaluation and SHAP for a separately validated supported model), and
+deterministic evidence summaries. Never claim attribution is causation. For news, show source,
+publication date, observed date, event type and confirmation. A risk alert is not proof of imminent loss;
+avoid redundant notifications through event clustering and cooldowns. No LLM is required for the initial
+product: FinBERT + rules + templated explanations can run locally at zero inference API cost.
+
+--- PAGE 17 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 17
+13 / Portfolio accounting and cash flows
+The ledger is a record of what the user actually bought/sold elsewhere or hypothetically entered. A
+deposit is not a gain. A sale changes cash and realized P&L; but does not constitute a withdrawal. Record
+transactions with immutable UUID, timestamp, instrument, quantity, unit price, fees, currency and
+optional source note. The baseline uses USD, average-cost basis, no negative cash, no short positions.
+Event Cash effect Basis / P&L effect
+Deposit + amount Increase net contributions
+Withdrawal - amount Decrease net contributions
+Buy - quantity × price - fee Add quantity and purchase cost
+Sell + proceeds - fee Remove average basis; realized gain = net
+proceeds - basis
+Dividend + amount - fee Increase dividend income
+Fee - amount Increase expenses
+Split None Multiply quantity by ratio; unchanged total basis
+Worked example
+Deposit $500. Buy two shares at $100 each, paying $1 fee. Cash = $299, total basis = $201. Sell one
+share at $130 with $1 fee. Cash = $428, realized P&L; = $129 - $100.50 = $28.50. Remaining share at
+$120 gives unrealized P&L; = $19.50. NAV = $548 and total P&L; = $48. This reconciles to realized +
+unrealized + income - separate expenses. Marking a portfolio with a missing quote must yield unknown
+NAV rather than treating the position as worthless.
+Portfolio performance measures
+Net contributions = deposits minus withdrawals. NAV = cash plus current position market values. Total
+P&L; = NAV minus net contributions (assuming a zero opening balance). A simple ratio of P&L; to
+contributions is misleading when cash flow timing differs; use time-weighted return for strategy
+performance and XIRR/money-weighted return for the investor experience. For daily time-weighted
+return, value immediately before and after external cash flows or use a documented Modified Dietz
+approximation. Maintain snapshot dates, FX conversion source and timestamps. PKR conversion is a
+separate reporting layer; do not confuse currency gains with equity gains.
+# Example manual ledger API request. Choose a unique id on the client.
+curl -X POST http://127.0.0.1:8000/v1/transactions \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"id":"f82f261a-3f35-4fa0-84d6-b02d29301354","kind":"DEPOSIT", 
+       "occurred_at":"2026-01-01T12:00:00Z","amount":"500.00"}'
+The reference API serializes writes with a PostgreSQL advisory transaction lock and rolls back invalid
+ledgers. Retry with the same UUID; reused IDs with a different payload cause a conflict. Production
+additions: multi-user authorization, transaction sequencing for identical timestamps, correction/reversal
+events, corporate action reconciliation, historical marks, FX lots, data privacy controls and accounting
+tests for rounding. Average cost is not a claim about applicable tax basis rules.
+
+--- PAGE 18 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 18
+14 / Database and API engineering
+Store the financial ledger, user access, instruments, alerts and model metadata in PostgreSQL; store
+bulk price/news/feature snapshots in Parquet partitioned by date or symbol. The baseline schema is in
+sql/001_init.sql. PostgreSQL initialization scripts run only for a new Docker volume. Do not delete a
+populated database merely to apply changes: add Alembic migrations and back up before applying
+them.
+Endpoint Purpose / response contract
+GET /health Liveness only; add readiness including DB, price snapshot and
+active model.
+GET /v1/signals Dated 21-session probabilities and expected excess returns; 503
+if missing/stale.
+POST /v1/transactions Validate append-only transaction; 201, 409 conflicting id, 422
+invalid event.
+GET /v1/portfolio Cash, positions, P&L, missing marks and as-of date.
+GET /v1/companies/{symbol} (planned) Company profile, fundamentals, history and forecast versions.
+GET /v1/news (planned) Filter by ticker/date/event type; paginated with links.
+GET /v1/alerts (planned) Risk events, confidence, evidence, acknowledgment.
+GET /v1/backtests/{id} (planned) Metrics, equity curve, assumptions and artifact manifest.
+API design rules
+Use versioned typed request/response models, consistent UTC ISO timestamps, decimal strings for
+monetary values, cursor pagination for news, and machine-readable error codes. Separate schema
+validation from domain validation. SQL values must be bound parameters. Restrict request size and
+query ranges. Treat the local API token as a development-only control; browser-facing multi-user access
+requires identity, authorization, session management and per-owner data filtering.
+# Extension schema ideas (use versioned migrations, not ad-hoc production DDL).
+CREATE TABLE model_registry (
+  model_id text PRIMARY KEY, artifact_sha256 text NOT NULL,
+  feature_schema_version text NOT NULL, dataset_snapshot text NOT NULL,
+  trained_at timestamptz NOT NULL, status text NOT NULL,
+  metrics jsonb NOT NULL
+);
+CREATE TABLE alert_events (
+  id uuid PRIMARY KEY, symbol text NOT NULL, event_cluster_id text NOT NULL,
+  observed_at timestamptz NOT NULL, severity text NOT NULL,
+  evidence jsonb NOT NULL, UNIQUE(symbol,event_cluster_id)
+);
+Add unique stable instrument IDs rather than relying on ticker alone for renamed or merged companies.
+Keep immutable data lineage. Prefer SQL transaction boundaries at application service level. Add foreign
+keys and indexes appropriate to real query patterns after validating migrations and data ownership.
+
+--- PAGE 19 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 19
+15 / Frontend and integration
+Target Next.js with TypeScript for a professional research dashboard. Use server-side fetching or a
+backend-for-frontend so the private local API token never appears in client JavaScript. The reference ZIP
+does not include a full UI; the following are scaffold and server-page examples. Keep the first version
+local until access controls are implemented.
+Dashboard information architecture
+Route Screen contents
+/ Market summary, freshness, ranked research candidates, recent alerts
+/companies/[symbol] Price history, financial statements, forecasts and explanation, news
+chronology
+/portfolio NAV, cash, contributions, realized/unrealized P&L, holdings, transaction
+editor
+/news Event clusters, source evidence, ticker filters, confidence and chronology
+/research Model metrics, ablation, backtest assumptions, historical performance
+/settings Watchlist, display currency, alert settings, methodology/disclaimer
+# Separate terminal; Node LTS installed first.
+npx create-next-app@latest frontend --ts --eslint --app
+cd frontend
+# In .env.local (server-only variables; do not prefix token NEXT_PUBLIC_):
+# EQUITY_API_URL=http://127.0.0.1:8000
+# EQUITY_API_TOKEN=<same local secret>
+# npm run dev -- --hostname 127.0.0.1
+Extension example: frontend/app/page.tsx
+type Signal = { symbol: string; probability: number; expected_excess: number;
+  signal: string; model_id: string };
+export default async function Home() {
+  const res = await fetch(`${process.env.EQUITY_API_URL}/v1/signals`, {
+    headers: { Authorization: `Bearer ${process.env.EQUITY_API_TOKEN}` },
+    cache: 'no-store',
+  });
+  if (!res.ok) return <main>Research data unavailable or stale.</main>;
+  const body: { as_of: string; horizon_sessions: number; data: Signal[] } = await res.json();
+  return <main><h1>Equity Intelligence</h1>
+    <p>As of {body.as_of}; {body.horizon_sessions} trading sessions.</p>
+    <p>Research forecasts, not guaranteed outcomes.</p>
+    <table><thead><tr><th>Symbol</th><th>Outperformance probability</th>
+      <th>Expected excess return</th><th>State</th></tr></thead><tbody>
+      {body.data.map(s => <tr key={s.symbol}><td>{s.symbol}</td>
+        <td>{(100*s.probability).toFixed(1)}%</td>
+        <td>{(100*s.expected_excess).toFixed(2)}%</td><td>{s.signal}</td></tr>)}
+    </tbody></table></main>;
+}
+Add accessible charts with Recharts or Plotly, skeleton loading states, error boundaries, keyboard
+navigation and mobile layouts. Use source timestamps beside every price/forecast. Never show a
+probability as a guarantee or obscure a negative outcome. The frontend should display decimal money
+strings without recalculating accounting in floating point. Mutations need server-side authorization and
+CSRF protection where cookie-based sessions are used.
+
+--- PAGE 20 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 20
+16 / Scheduling and operational resilience
+Run collection and inference in separate workers rather than using FastAPI request handlers. A scheduler
+is not a data source: it orchestrates provider calls. Daily EOD inference is enough for the baseline; event
+intelligence can update throughout the day independently, with explicit feed latency and limits. For free
+tiers, schedule budgets rather than aggressive scraping.
+Job Suggested research cadence
+Price refresh Once after US close with retry; validate latest completed session.
+News Every 30-60 minutes for small watchlist if permitted; prioritize
+holdings.
+SEC filings Every 30-60 minutes or daily for baseline; respectful rate limit.
+Macro Daily release-aware job; store vintages.
+Feature build/inference After validated price snapshot; separately after verified material
+events for enhanced model.
+Retrain Monthly/quarterly or drift-triggered after evaluation; not after each
+headline.
+Portfolio marks After accepted prices; ledger changes recompute immediately.
+Extension example: daily baseline job
+#!/usr/bin/env bash
+set -euo pipefail
+cd /absolute/path/equity-intelligence
+source .venv/bin/activate
+python -m app.cli prices --start 2015-01-01
+python -m app.cli features
+python -m app.cli predict
+# cron or launchd should call this wrapper once per planned session.
+# Production: use a job lease/lock to prevent overlapping writes.
+Use exchange_calendars rather than assuming the NYSE closes at a fixed Pakistan time; US DST changes
+relative time. Retry network errors with jitter and capped backoff; respect Retry-After, distinguish quota
+responses and schema changes, and stop on permanent authentication failures. Persist job runs with
+started_at, finished_at, status, attempt, input/output snapshot IDs and error category. Alert on stale
+prices, low coverage, abnormal missingness and repeated failures.
+Operational budgets
+For 20 symbols and 24 hourly polls, company-news calls could reach 480 per day; confirm free
+entitlements and rate quotas before enabling. Alpha Vantage standard free allowance is 25/day, so it
+cannot power frequent per-symbol polling for this universe. Use batch endpoints where permitted,
+cache, and schedule high-priority holdings first. When free limits are reached, serve dated cached data
+or abstain; never rotate accounts to bypass limits.
+
+--- PAGE 21 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 21
+17 / Security and deployment
+Local-first deployment uses a Mac, PostgreSQL Docker container, backend bound to 127.0.0.1 and
+optional Next.js server. This is not a public multi-tenant production service. The development compose
+file uses a local placeholder database password; change secrets and enable TLS/network isolation for
+any nonlocal deployment.
+Extension example: backend container
+FROM python:3.12-slim
+WORKDIR /app
+COPY pyproject.toml ./
+COPY app ./app
+RUN pip install --no-cache-dir . && useradd --create-home appuser
+USER appuser
+EXPOSE 8000
+CMD ["uvicorn","app.api:app","--host","0.0.0.0","--port","8000"]
+In a container, database host must be the compose service name (db) or private service endpoint, not
+localhost. Mount accepted model/data artifacts read-only for the API; allow write access only to workers.
+Do not copy .env, raw copyrighted datasets or user ledgers into an image. Build and scan immutable
+images; pin dependency versions and image digests; never use untrusted serialized models.
+Security and privacy checklist
+Use a secret manager or environment injection; never log keys, auth headers or personal records. Add
+OIDC/session auth for multiple users, ownership checks on every portfolio query and write, scoped roles,
+TLS, restrictive CORS, CSRF controls, rate limits and audit logs. Encrypt backups; test restore; establish
+retention/deletion. For news ingestion, use fixed provider URLs, avoid arbitrary URL fetches (SSRF),
+sanitize HTML, restrict links and treat external text as untrusted. If an LLM is later added, isolate it from
+secrets and tools, validate structured outputs, require evidence, and defend against prompt injection
+embedded in news.
+For a public Azure deployment, use containerized API and scheduled jobs, managed PostgreSQL, object
+storage, secret management and monitoring. Free local development does not imply free hosted
+operation. Azure resource use may incur costs. Public commercial market-data display and investment
+recommendation features require provider licensing and jurisdiction-specific legal review before launch.
+
+--- PAGE 22 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 22
+18 / Testing, delivery and research plan
+Test layer Required verification
+Unit Cash and cost basis identities, oversell, negative cash, splits, no quote;
+feature future-perturbation; filing vintage selection.
+Contract Provider payload fixture schema, invalid/empty response, 429, 5xx,
+timestamp timezone, duplicates.
+Integration PostgreSQL migration, transaction rollback/idempotency, concurrent writes,
+API 401/422/503, artifact loading.
+ML Split leakage, feature schema, baseline comparison, reproducibility,
+calibration, out-of-sample metrics, coverage.
+UI Missing quote, stale signal, empty data, transaction validation, mobile layout,
+accessibility.
+Operations Job retry/lock, partial download, recovery from invalid snapshot, rollback
+model, backup/restore.
+The delivered tests cover four cases: ledger reconciliation/missing quotes; invalid sell; filing cutoff;
+feature invariance under future data changes. They passed in the authoring environment. They do not
+validate provider authentication, production readiness, forecasts or database concurrency. Add
+fixture-based tests before live provider calls and integration tests against disposable PostgreSQL.
+Implementation order and exit gates
+Phase Deliverable Gate
+1 Local environment, data manifest, fixed universe Prices + tests; no credentials in Git
+2 Price-only ML and backtest Holdout metrics and baseline
+documented
+3 SEC and ALFRED normalization Temporal join/vintage tests; coverage
+report
+4 FNSPID and live news / FinBERT Dedupe, entity validation, coverage;
+event fixtures
+5 Multimodal model and earnings forecasts Ablation, intervals, locked test
+6 Decision policy and alerts Validated absolute/downside model;
+abstain
+7 Portfolio API and UI Ledger reconciliation; API + DB tests
+8 Worker scheduling and deploy Failure recovery, privacy, licensing review
+Each phase should end with a Git commit, reproducible commands, test results, a short ADR and
+updated README. Do not advance from research to real investment guidance solely because the UI
+looks polished. For an academic report, include methodology, limitations, data rights, model comparison
+and failed experiments as well as success cases.
+
+--- PAGE 23 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 23
+19 / Source references and data checklist
+Source pages checked on 05 December 2026. Free entitlements can change; verify current plan details
+before enabling ingestion. The original FNSPID repository contains conflicting statements about
+commercial use; use for private research only until rights are clarified. Market and article content may
+have separate redistribution rights.
+[1] yfinance documentation and personal-use notice
+https://github.com/ranaroussi/yfinance
+[2] SEC EDGAR public APIs
+https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+SEC fair access guidance
+https://www.sec.gov/about/developer-resources
+SEC ticker/CIK mapping
+https://www.sec.gov/files/company_tickers.json
+[3] FNSPID source repository
+https://github.com/Zdong104/FNSPID_Financial_News_Dataset
+FNSPID download files
+https://huggingface.co/datasets/Zihan1004/FNSPID/tree/main
+Research paper
+https://arxiv.org/abs/2402.06698
+[4] Finnhub free account
+https://finnhub.io/register
+Finnhub API docs
+https://finnhub.io/docs/api
+[5] FRED API key
+https://fred.stlouisfed.org/docs/api/api_key.html
+FRED vintage observations
+https://fred.stlouisfed.org/docs/api/fred/series_observations.html
+[6] FinBERT local model
+https://huggingface.co/ProsusAI/finbert
+[7] Alpha Vantage free key
+https://www.alphavantage.co/support/
+Alpha Vantage API documentation
+https://www.alphavantage.co/documentation/
+[8] GDELT data and APIs
+https://www.gdeltproject.org/data.html
+[9] NVIDIA CEO transition press release
+https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition/default.aspx
+NVIDIA reinstatement announcement
+https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-
+Board-Director/
+Acquisition checklist
+Required immediately: no keys for historical prices; use yfinance via CLI. Create Finnhub and FRED keys
+for later phases. SEC needs only your project/contact User-Agent. Alpha Vantage is optional, GDELT is
+optional, FNSPID archive is deferred until Phase 4, and FinBERT weights download automatically when
+you first call the model. Keep keys in .env only; do not paste them into screenshots or chat.
+
+--- PAGE 24 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 24
+A / Baseline source code listings
+These are the exact reference files from the companion ZIP, with visual wrapping for PDF readability. Use the ZIP for
+copy/paste and execution. Extension examples above are not fully integrated.
+pyproject.toml
+[project]
+name = "equity-intelligence"
+version = "0.1.0"
+requires-python = ">=3.11,<3.13"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "pydantic-settings>=2,<3", "sqlalchemy>=2,<3", 
+    "psycopg[binary]>=3,<4", "pandas>=2.2,<3", "numpy>=1.26,<3", "pyarrow>=16", "scikit-learn>=1.5,<2", 
+    "joblib>=1.4", "httpx>=0.27,<1", "yfinance>=0.2.54,<2", "tenacity>=9,<10", "exchange-calendars>=4.5,<5"]
+[project.optional-dependencies]
+nlp = ["torch>=2.4", "transformers>=4.45,<5"]
+dev = ["pytest>=8,<10", "ruff>=0.9"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+[tool.ruff]
+line-length = 100
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+include = ["app*"]
+.env.example
+DATABASE_URL=postgresql+psycopg://equity:localdev@localhost:5432/equity
+API_TOKEN=replace-with-random-secret
+SEC_USER_AGENT=EquityResearch research@example.com
+FINNHUB_API_KEY=
+FRED_API_KEY=
+ALPHA_VANTAGE_API_KEY=
+DATA_DIR=data
+.gitignore
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+data/
+*.joblib
+node_modules/
+compose.yaml
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: equity
+      POSTGRES_USER: equity
+      POSTGRES_PASSWORD: localdev
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U equity"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  pgdata:
+
+--- PAGE 25 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 25
+sql/001_init.sql
+CREATE TABLE IF NOT EXISTS instruments (
+    symbol text PRIMARY KEY, name text NOT NULL,
+    cik text, sector text, currency char(3) NOT NULL DEFAULT 'USD'
+);
+CREATE TABLE IF NOT EXISTS articles (
+    source text NOT NULL, external_id text NOT NULL,
+    symbol text NOT NULL, published_at timestamptz NOT NULL,
+    observed_at timestamptz NOT NULL DEFAULT now(),
+    headline text NOT NULL, url text NOT NULL, summary text,
+    PRIMARY KEY(source, external_id, symbol)
+);
+CREATE TABLE IF NOT EXISTS signals (
+    symbol text NOT NULL, as_of date NOT NULL,
+    model_id text NOT NULL, horizon integer NOT NULL,
+    probability double precision NOT NULL CHECK (probability BETWEEN 0 AND 1),
+    expected_return double precision, action text NOT NULL,
+    generated_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY(symbol, as_of, model_id, horizon)
+);
+CREATE TABLE IF NOT EXISTS portfolio_transactions (
+    id uuid PRIMARY KEY, portfolio_id text NOT NULL,
+    kind text NOT NULL CHECK (kind IN ('BUY','SELL','DEPOSIT','WITHDRAW','DIVIDEND','FEE','SPLIT')),
+    occurred_at timestamptz NOT NULL,
+    symbol text, quantity numeric(24,8), price numeric(24,8),
+    amount numeric(24,8), fee numeric(24,8) NOT NULL DEFAULT 0,
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS tx_portfolio_time
+    ON portfolio_transactions(portfolio_id, occurred_at, id);
+CREATE INDEX IF NOT EXISTS news_symbol_time ON articles(symbol, published_at);
+app/config.py
+from functools import lru_cache
+from pathlib import Path
+from pydantic_settings import BaseSettings, SettingsConfigDict
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    database_url: str = "postgresql+psycopg://equity:localdev@localhost:5432/equity"
+    api_token: str = ""
+    sec_user_agent: str = ""
+    finnhub_api_key: str = ""
+    fred_api_key: str = ""
+    alpha_vantage_api_key: str = ""
+    data_dir: Path = Path("data")
+@lru_cache
+def settings() -> Settings:
+    return Settings()
+app/universe.py
+# Fixed research universe, NOT a historical S&P membership list.
+SYMBOLS = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "JPM", "V", "WMT", "JNJ",
+           "PG", "KO", "PEP", "COST", "HD", "UNH", "XOM", "CVX", "IBM", "CSCO"]
+BENCHMARK = "SPY"
+
+--- PAGE 26 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 26
+app/providers.py
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+import httpx
+import pandas as pd
+import yfinance as yf
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+@retry(stop=stop_after_attempt(4), wait=wait_exponential(min=2, max=30),
+       retry=retry_if_exception_type((httpx.TransportError,)), reraise=True)
+def get_json(url, *, params=None, headers=None):
+    # 429/5xx handled here; permanent 4xx fail immediately.
+    with httpx.Client(timeout=30, follow_redirects=False) as client:
+        for attempt in range(4):
+            response = client.get(url, params=params, headers=headers)
+            if response.status_code == 429 or response.status_code >= 500:
+                delay = response.headers.get("Retry-After", "")
+                time.sleep(min(60, int(delay)) if delay.isdigit() else 2 ** attempt)
+                continue
+            response.raise_for_status()
+            return response.json()
+        response.raise_for_status()
+def prices(symbol: str, start: str, end: str | None = None):
+    frame = yf.Ticker(symbol).history(start=start, end=end, auto_adjust=False,
+                                      actions=True, raise_errors=True)
+    if frame.empty:
+        raise ValueError(f"No prices: {symbol}")
+    frame = frame.rename(columns={"Open":"open", "High":"high", "Low":"low",
+        "Close":"close", "Adj Close":"adj_close", "Volume":"volume",
+        "Dividends":"dividend", "Stock Splits":"split"})
+    frame["session"] = pd.to_datetime(frame.index.date)
+    frame["symbol"] = symbol
+    frame["observed_at"] = datetime.now(timezone.utc)
+    cols = ["symbol","session","open","high","low","close","adj_close","volume",
+            "dividend","split","observed_at"]
+    out = frame[cols].sort_values("session").reset_index(drop=True)
+    if out["session"].duplicated().any() or (out[["open","close","adj_close"]] <= 0).any().any():
+        raise ValueError(f"Invalid bars: {symbol}")
+    return out
+def atomic_parquet(frame, path: Path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp.parquet")
+    frame.to_parquet(tmp, index=False)
+    tmp.replace(path)
+def sec_companyfacts(cik, user_agent):
+    if "@" not in user_agent:
+        raise ValueError("Set SEC_USER_AGENT to project name and contact email")
+    time.sleep(0.25)
+    url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json"
+    return get_json(url, headers={"User-Agent": user_agent})
+def finnhub_news(symbol, start, end, key):
+    if not key:
+        raise ValueError("FINNHUB_API_KEY is missing")
+    return get_json("https://finnhub.io/api/v1/company-news",
+        params={"symbol":symbol,"from":start,"to":end}, headers={"X-Finnhub-Token":key})
+def fred_observations(series, vintage, key):
+    if not key:
+        raise ValueError("FRED_API_KEY is missing")
+    return get_json("https://api.stlouisfed.org/fred/series/observations", params={
+        "series_id":series,"api_key":key,"file_type":"json",
+        "realtime_start":vintage,"realtime_end":vintage})["observations"]
+
+--- PAGE 27 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 27
+app/fundamentals.py
+import pandas as pd
+# Companyfacts tags vary by issuer; validate coverage with filings.
+TAGS = {"revenue": ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"],
+        "profit": ["NetIncomeLoss", "ProfitLoss"],
+        "eps": ["EarningsPerShareDiluted"], "assets": ["Assets"],
+        "liabilities": ["Liabilities"]}
+def quarterly_facts(payload, metric):
+    units = "USD/shares" if metric == "eps" else "USD"
+    facts = payload["facts"]["us-gaap"]
+    records = []
+    for priority, tag in enumerate(TAGS[metric]):
+        for x in facts.get(tag, {}).get("units", {}).get(units, []):
+            if x.get("form") not in ("10-Q","10-K","10-Q/A","10-K/A"):
+                continue
+            start, end = x.get("start"), x.get("end")
+            if not end or not x.get("filed"):
+                continue
+            if metric not in ("assets", "liabilities"):
+                if not start or not 70 <= (pd.Timestamp(end)-pd.Timestamp(start)).days <= 110:
+                    continue  # do not treat year-to-date or annual values as quarters
+            records.append({"metric":metric,"tag":tag,"priority":priority,
+                "period_end":pd.Timestamp(end),"filed":pd.Timestamp(x["filed"]),
+                "accession":x.get("accn"),"value":float(x["val"])})
+    return pd.DataFrame(records)
+def known_quarters(facts, as_of):
+    # With date-only SEC data, conservatively exclude same-day filings.
+    # Use submissions acceptanceDateTime for intraday precision in production.
+    if facts.empty:
+        return facts.copy()
+    f = facts[facts.filed < pd.Timestamp(as_of)].copy()
+    f = f.sort_values(["period_end","filed","priority"],ascending=[True,False,True])
+    return f.drop_duplicates(["metric","period_end"],keep="first")
+
+--- PAGE 28 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 28
+app/news.py
+import hashlib
+import re
+from datetime import datetime, timezone
+import pandas as pd
+EVENTS = {
+    "leadership_exit": r"\b(resign(?:s|ed|ation)?|steps? down|ousted)\b",
+    "leadership_return": r"\b(reinstat(?:ed|ement)|returns? as ceo)\b",
+    "earnings": r"\b(earnings|quarterly results|guidance)\b",
+    "regulatory": r"\b(investigation|antitrust|lawsuit|export restriction)\b",
+    "product": r"\b(product launch|unveils|launches)\b",
+}
+def event_candidates(text):
+    # Candidate tags only; cannot confirm entity, negation, or actual occurrence.
+    return [name for name, pattern in EVENTS.items() if re.search(pattern,text,re.I)]
+def normalize_news(symbol, records):
+    out=[]
+    for x in records:
+        if not x.get("headline") or not x.get("datetime") or not x.get("url"):
+            continue
+        url=x["url"]
+        out.append({"source":"finnhub","external_id":str(x.get("id") or 
+    hashlib.sha256(url.encode()).hexdigest()),
+          "symbol":symbol,"published_at":datetime.fromtimestamp(x["datetime"],timezone.utc),
+          "observed_at":datetime.now(timezone.utc),"headline":x["headline"],
+          "summary":x.get("summary", ""),"url":url})
+    return out
+def sentiment_scores(texts):
+    from transformers import pipeline
+    model = pipeline("text-classification", model="ProsusAI/finbert", device=-1)
+    scores = model(list(texts), top_k=None, truncation=True, max_length=512, batch_size=16)
+    return [({x["label"].lower():x["score"] for x in s}.get("positive",0) -
+             {x["label"].lower():x["score"] for x in s}.get("negative",0)) for s in scores]
+def import_fnspid(path, symbols, start, end, output):
+    # Inspect the CSV header before running; author file uses these column names.
+    parts=[]
+    wanted={"Date","Stock_symbol","Article_title","Url"}
+    for chunk in pd.read_csv(path,usecols=lambda c:c in wanted,chunksize=100_000):
+        if not wanted.issubset(chunk.columns):
+            raise ValueError(f"Unexpected CSV schema: {list(chunk.columns)}")
+        ts=pd.to_datetime(chunk.Date,utc=True,errors="coerce")
+        mask=chunk.Stock_symbol.isin(symbols) & 
+    ts.between(pd.Timestamp(start,tz="UTC"),pd.Timestamp(end,tz="UTC"),inclusive="left")
+        part=chunk.loc[mask].copy()
+        part["published_at"]=ts[mask]
+        parts.append(part)
+    result=pd.concat(parts,ignore_index=True).drop_duplicates(["Stock_symbol","Url"])
+    if result.empty:
+        raise ValueError("Empty filtered FNSPID subset")
+    result.to_parquet(output,index=False)
+
+--- PAGE 29 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 29
+app/features.py
+import numpy as np
+import pandas as pd
+FEATURES = ["ret_1", "ret_5", "ret_21", "ret_63", "vol_21", "ma_ratio",
+            "volume_ratio", "market_ret_21", "relative_21"]
+HORIZON = 21
+def build_panel(bars: pd.DataFrame, benchmark="SPY", horizon=HORIZON):
+    # Align to benchmark sessions; missing sessions are NOT forward-filled.
+    bars = bars.copy().sort_values(["symbol", "session"])
+    market = bars[bars.symbol == benchmark].set_index("session")["adj_close"]
+    if market.empty or market.index.has_duplicates:
+        raise ValueError("Benchmark required, unique sessions")
+    market_ret = market.pct_change(21, fill_method=None)
+    market_open = (bars[bars.symbol == benchmark].set_index("session")["open"] *
+        (bars[bars.symbol == benchmark].set_index("session")["adj_close"] /
+         bars[bars.symbol == benchmark].set_index("session")["close"]))
+    m_future = market_open.shift(-(horizon+1)) / market_open.shift(-1) - 1
+    rows = []
+    for symbol, g in bars[bars.symbol != benchmark].groupby("symbol"):
+        g = g.set_index("session").reindex(market.index)
+        g["symbol"] = symbol
+        p = g.adj_close
+        for n in (1,5,21,63):
+            g[f"ret_{n}"] = p.pct_change(n, fill_method=None)
+        g["vol_21"] = g.ret_1.rolling(21).std() * np.sqrt(252)
+        g["ma_ratio"] = p / p.rolling(50).mean() - 1
+        g["volume_ratio"] = g.volume / g.volume.rolling(21).mean() - 1
+        g["market_ret_21"] = market_ret
+        g["relative_21"] = g.ret_21 - market_ret
+        adjusted_open = g.open * g.adj_close / g.close
+        g["future_return"] = adjusted_open.shift(-(horizon+1)) / adjusted_open.shift(-1) - 1
+        g["excess_return"] = g.future_return - m_future
+        g["label_end"] = pd.Series(market.index, index=market.index).shift(-(horizon+1))
+        g["target"] = (g.excess_return > 0).where(g.excess_return.notna())
+        rows.append(g.reset_index())
+    if not rows:
+        raise ValueError("No equities")
+    return pd.concat(rows, ignore_index=True).replace([np.inf,-np.inf],np.nan)
+
+--- PAGE 30 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 30
+app/train.py
+from pathlib import Path
+import hashlib
+import json
+import joblib
+import pandas as pd
+from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import brier_score_loss, roc_auc_score, mean_absolute_error
+from app.features import FEATURES, HORIZON
+def fit_models(panel, validation_start, test_start, output: Path):
+    rows=panel.dropna(subset=FEATURES+["target","excess_return","label_end"]).copy()
+    val_start,test_start=pd.Timestamp(validation_start),pd.Timestamp(test_start)
+    train=rows[(rows.session<val_start)&(rows.label_end<val_start)]
+    val=rows[(rows.session>=val_start)&(rows.session<test_start)&(rows.label_end<test_start)]
+    test=rows[rows.session>=test_start]
+    if min(len(train),len(val),len(test)) < 50 or any(x.target.nunique()<2 for x in (train,val,test)):
+        raise ValueError("Insufficient data/classes for chronological splits")
+    # Fixed parameters: no tuning against test. Calibration fitted only on validation.
+    classifier=HistGradientBoostingClassifier(max_iter=150,max_leaf_nodes=15,
+        learning_rate=.06,l2_regularization=2,early_stopping=False,random_state=42)
+    classifier.fit(train[FEATURES],train.target.astype(int))
+    cal=LogisticRegression()
+    cal.fit(classifier.predict_proba(val[FEATURES])[:,1].reshape(-1,1),val.target.astype(int))
+    reg=HistGradientBoostingRegressor(max_iter=150,max_leaf_nodes=15,
+        learning_rate=.06,l2_regularization=2,early_stopping=False,random_state=42)
+    reg.fit(train[FEATURES],train.excess_return)
+    baseline=make_pipeline(StandardScaler(),LogisticRegression(max_iter=1000))
+    baseline.fit(train[FEATURES],train.target.astype(int))
+    p=cal.predict_proba(classifier.predict_proba(test[FEATURES])[:,1].reshape(-1,1))[:,1]
+    p0=baseline.predict_proba(test[FEATURES])[:,1]
+    r=reg.predict(test[FEATURES])
+    y=test.target.astype(int)
+    metrics={"auc":float(roc_auc_score(y,p)),"brier":float(brier_score_loss(y,p)),
+        "baseline_auc":float(roc_auc_score(y,p0)),"baseline_brier":float(brier_score_loss(y,p0)),
+        "return_mae":float(mean_absolute_error(test.excess_return,r)),
+        "train_rows":len(train),"validation_rows":len(val),"test_rows":len(test)}
+    model_id=hashlib.sha256(pd.util.hash_pandas_object(train[FEATURES+["target"]],index=True).values.tobytes
+    ()).hexdigest()[:16]
+    artifact={"model_id":model_id,"features":FEATURES,"horizon":HORIZON,"classifier":classifier,
+              "calibrator":cal,"regressor":reg,"metrics":metrics,"test_start":str(test_start.date())}
+    output.parent.mkdir(parents=True,exist_ok=True)
+    joblib.dump(artifact,output)
+    scored=test[["symbol","session","future_return","excess_return","label_end"]].copy()
+    scored["probability"]=p; scored["expected_excess"]=r
+    scored.to_parquet(output.with_name("holdout_predictions.parquet"),index=False)
+    output.with_suffix(".json").write_text(json.dumps({"model_id":model_id,**metrics},indent=2))
+    return metrics
+
+--- PAGE 31 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 31
+app/backtest.py
+import numpy as np
+import pandas as pd
+def evaluate_nonoverlap(pred, top_k=5, cost_bps=20):
+    # Holdout only; one cohort every 22 sessions, equal weight, no leverage.
+    # cost_bps is a round-trip estimate (entry + exit), not a quote.
+    days=sorted(pred.session.unique())
+    records=[]; last_exit=None
+    for day in days:
+        if last_exit is not None and pd.Timestamp(day)<last_exit:
+            continue
+        g=pred[pred.session==day].dropna(subset=["future_return","excess_return","expected_excess"])
+        if g.empty:
+            continue
+        top=g.sort_values("expected_excess",ascending=False).head(top_k)
+        last_exit=pd.Timestamp(top.label_end.max())
+        gross=float(top.future_return.mean())
+        market=float((top.future_return-top.excess_return).mean())
+        net=gross-cost_bps/10_000
+        records.append({"signal_date":day,"exit_date":last_exit,"return":net,
+                        "benchmark_return":market,"count":len(top)})
+    out=pd.DataFrame(records)
+    if out.empty: raise ValueError("No backtest cohorts")
+    out["equity"]=(1+out["return"]).cumprod()
+    out["benchmark"]=(1+out.benchmark_return).cumprod()
+    peak=np.maximum.accumulate(np.r_[1.,out.equity.values])[1:]
+    out["cohort_drawdown"]=out.equity/peak-1
+    return out
+
+--- PAGE 32 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 32
+app/portfolio.py
+from dataclasses import dataclass
+from decimal import Decimal as D
+from collections import defaultdict
+@dataclass
+class Position:
+    quantity: D = D("0")
+    cost: D = D("0")
+def replay(transactions, marks):
+    """USD-only average cost; transactions sorted by time and immutable ID."""
+    cash=contributions=realized=income=expenses=D("0")
+    positions=defaultdict(Position)
+    for t in transactions:
+        kind=t["kind"]; fee=D(str(t.get("fee") or 0)); amount=D(str(t.get("amount") or 0))
+        q=D(str(t.get("quantity") or 0)); price=D(str(t.get("price") or 0))
+        if min(fee,amount,q,price)<0: raise ValueError("Negative input")
+        if kind=="DEPOSIT": cash+=amount; contributions+=amount
+        elif kind=="WITHDRAW": cash-=amount; contributions-=amount
+        elif kind=="DIVIDEND": cash+=amount-fee; income+=amount-fee
+        elif kind=="FEE": cash-=amount; expenses+=amount
+        elif kind in ("BUY","SELL","SPLIT"):
+            symbol=t.get("symbol")
+            if not symbol or q<=0: raise ValueError("Symbol and positive quantity required")
+            pos=positions[symbol]
+            if kind=="BUY":
+                if price<=0: raise ValueError("Positive price required")
+                cost=q*price+fee; cash-=cost; pos.cost+=cost; pos.quantity+=q
+            elif kind=="SELL":
+                if price<=0 or q>pos.quantity: raise ValueError("Invalid sell")
+                basis=pos.cost*q/pos.quantity; proceeds=q*price-fee
+                cash+=proceeds; realized+=proceeds-basis; pos.cost-=basis; pos.quantity-=q
+            else: pos.quantity*=q  # q is split ratio; total basis unchanged
+        else: raise ValueError("Unknown transaction kind")
+        if cash<0: raise ValueError("Negative cash balance")
+    holdings=[]; value=unrealized=D("0"); missing=[]
+    for symbol,pos in positions.items():
+        if not pos.quantity: continue
+        if symbol not in marks: missing.append(symbol); continue
+        mark=D(str(marks[symbol])); mv=pos.quantity*mark; value+=mv; unrealized+=mv-pos.cost
+        holdings.append({"symbol":symbol,"quantity":pos.quantity,"cost":pos.cost,"value":mv,"unrealized":mv-
+    pos.cost})
+    total=None if missing else cash+value
+    return {"cash":cash,"net_contributions":contributions,"market_value":total,
+            "total_pnl":None if total is None else total-contributions,"realized":realized,
+            "unrealized":None if missing else unrealized,"income":income,"fees":expenses,
+            "missing_marks":missing,"holdings":holdings}
+
+--- PAGE 33 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 33
+app/cli.py
+import argparse
+from datetime import date,timedelta
+import json
+import joblib
+import pandas as pd
+import exchange_calendars as xc
+from app.config import settings
+from app.universe import SYMBOLS,BENCHMARK
+from app.providers import prices,atomic_parquet
+from app.features import build_panel,FEATURES
+from app.train import fit_models
+from app.backtest import evaluate_nonoverlap
+def completed_session():
+    cal=xc.get_calendar("XNYS")
+    now=pd.Timestamp.now(tz="UTC")
+    local=now.tz_convert("America/New_York").date()
+    session=cal.date_to_session(pd.Timestamp(local),direction="previous")
+    if now < cal.session_close(session)+pd.Timedelta(minutes=30):
+        session=cal.previous_session(session)
+    return pd.Timestamp(session).tz_localize(None).normalize()
+def main():
+    parser=argparse.ArgumentParser(); 
+    parser.add_argument("command",choices=["prices","features","train","backtest","predict"])
+    parser.add_argument("--start",default="2015-01-01"); 
+    parser.add_argument("--validation-start",default="2021-01-01")
+    parser.add_argument("--test-start",default="2023-01-01"); args=parser.parse_args()
+    d=settings().data_dir; model=d/"models"/"baseline.joblib"
+    if args.command=="prices":
+        cutoff=completed_session(); end=(cutoff+pd.Timedelta(days=1)).date().isoformat()
+        bars=pd.concat([prices(s,args.start,end) for s in SYMBOLS+[BENCHMARK]],ignore_index=True)
+        atomic_parquet(bars,d/"bars.parquet")
+    elif args.command=="features": 
+    atomic_parquet(build_panel(pd.read_parquet(d/"bars.parquet")),d/"features.parquet")
+    elif args.command=="train": print(json.dumps(fit_models(pd.read_parquet(d/"features.parquet"),args.valid
+    ation_start,args.test_start,model),indent=2))
+    elif args.command=="backtest":
+        result=evaluate_nonoverlap(pd.read_parquet(model.with_name("holdout_predictions.parquet")))
+        atomic_parquet(result,d/"backtest.parquet"); print(result.tail().to_string(index=False))
+    else:
+        # Only load trusted local artifacts; joblib can execute code.
+        m=joblib.load(model); panel=pd.read_parquet(d/"features.parquet")
+        as_of=panel.session.max(); latest=panel[panel.session==as_of].dropna(subset=FEATURES).copy()
+        if as_of!=completed_session(): raise ValueError("Stale input: update prices and features")
+        if latest.empty: raise ValueError("No valid latest features")
+        latest["probability"]=m["calibrator"].predict_proba(m["classifier"].predict_proba(latest[FEATURES])[
+    :,1].reshape(-1,1))[:,1]
+        latest["expected_excess"]=m["regressor"].predict(latest[FEATURES]); latest["model_id"]=m["model_id"]
+        latest["signal"]="REVIEW"  # do not present an unvalidated strategy as advice
+        atomic_parquet(latest[["symbol","session","probability","expected_excess","model_id","signal"]],d/"s
+    ignals.parquet")
+if __name__=="__main__": main()
+
+--- PAGE 34 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 34
+app/api.py
+import secrets
+from datetime import datetime,timezone
+from decimal import Decimal
+from uuid import UUID,uuid4
+from typing import Literal
+import pandas as pd
+from fastapi import FastAPI, Depends, HTTPException, Header
+from pydantic import BaseModel, Field
+from sqlalchemy import create_engine,text
+from app.config import settings
+from app.portfolio import replay
+from app.cli import completed_session
+app=FastAPI(title="Equity Intelligence",version="0.1.0")
+engine=create_engine(settings().database_url,pool_pre_ping=True)
+def authorize(authorization: str=Header(default="")):
+    token=settings().api_token
+    if len(token)<32 or not secrets.compare_digest(authorization,"Bearer "+token):
+        raise HTTPException(401,"Unauthorized")
+class Tx(BaseModel):
+    id: UUID=Field(default_factory=uuid4)
+    kind: Literal["BUY","SELL","DEPOSIT","WITHDRAW","DIVIDEND","FEE","SPLIT"]
+    occurred_at: datetime
+    symbol: str|None=Field(default=None,max_length=12,pattern=r"^[A-Z0-9.\-]+$")
+    quantity: Decimal|None=Field(default=None,gt=0)
+    price: Decimal|None=Field(default=None,gt=0)
+    amount: Decimal|None=Field(default=None,gt=0)
+    fee: Decimal=Field(default=0,ge=0)
+@app.get("/health")
+def health(): return {"status":"ok"}
+@app.get("/v1/signals",dependencies=[Depends(authorize)])
+def signals():
+    f=settings().data_dir/"signals.parquet"
+    if not f.exists(): raise HTTPException(503,"Predictions not generated")
+    df=pd.read_parquet(f)
+    if df.session.max()!=completed_session(): raise HTTPException(503,"Predictions stale")
+    return {"as_of":str(df.session.max().date()),"horizon_sessions":21,
+            "data":df.sort_values("probability",ascending=False).to_dict("records")}
+def rows(conn):
+    return [dict(x) for x in conn.execute(text("SELECT * FROM portfolio_transactions WHERE 
+    portfolio_id='local' ORDER BY occurred_at,id")).mappings()]
+@app.post("/v1/transactions",dependencies=[Depends(authorize)],status_code=201)
+def transaction(t: Tx):
+    if t.occurred_at.tzinfo is None or t.occurred_at>datetime.now(timezone.utc):
+        raise HTTPException(422,"Timezone-aware, non-future timestamp required")
+    if t.kind in ("DEPOSIT","WITHDRAW","DIVIDEND","FEE") and t.amount is None:
+        raise HTTPException(422,"Amount required")
+    payload=t.model_dump(); payload["portfolio_id"]="local"
+    with engine.begin() as conn:
+        conn.execute(text("SELECT pg_advisory_xact_lock(90210)"))
+        existing=conn.execute(text("SELECT * FROM portfolio_transactions WHERE 
+    id=:id"),{"id":t.id}).mappings().first()
+        if existing:
+            if all(existing[k]==v for k,v in payload.items()): return {"id":t.id,"duplicate":True}
+            raise HTTPException(409,"Transaction ID reused with different payload")
+        conn.execute(text("""INSERT INTO portfolio_transactions
+            (id,portfolio_id,kind,occurred_at,symbol,quantity,price,amount,fee)
+            VALUES (:id,:portfolio_id,:kind,:occurred_at,:symbol,:quantity,:price,:amount,:fee)"""),payload)
+        try: replay(rows(conn),{})
+        except ValueError as e: raise HTTPException(422,str(e)) from e
+    return {"id":t.id}
+@app.get("/v1/portfolio",dependencies=[Depends(authorize)])
+def portfolio():
+    f=settings().data_dir/"bars.parquet"
+
+--- PAGE 35 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 35
+    if not f.exists(): raise HTTPException(503,"Price data unavailable")
+    bars=pd.read_parquet(f); latest=bars[bars.session==bars.session.max()]
+    if latest.session.max()!=completed_session(): raise HTTPException(503,"Price data stale")
+    marks=latest.set_index("symbol").close.to_dict()
+    with engine.connect() as conn: result=replay(rows(conn),marks)
+    return {"as_of":str(latest.session.max().date()),**result}
+tests/test_core.py
+from decimal import Decimal as D
+import pandas as pd
+import pytest
+from app.portfolio import replay
+from app.features import build_panel
+from app.fundamentals import known_quarters
+def test_portfolio():
+    t=[{"kind":"DEPOSIT","amount":500},{"kind":"BUY","symbol":"ABC","quantity":2,"price":100,"fee":1},
+       {"kind":"SELL","symbol":"ABC","quantity":1,"price":130,"fee":1}]
+    r=replay(t,{"ABC":120})
+    assert r["cash"]==D("428")
+    assert r["realized"]==D("28.5") and r["unrealized"]==D("19.5")
+    assert r["total_pnl"]==D("48")
+    assert replay(t,{})["total_pnl"] is None
+def test_invalid_sell():
+    with pytest.raises(ValueError): replay([{"kind":"SELL","symbol":"ABC","quantity":1,"price":10}],{})
+def test_filing_cutoff():
+    f=pd.DataFrame({"metric":["profit","profit"],"period_end":pd.to_datetime(["2020-03-31"]*2),
+        "filed":pd.to_datetime(["2020-05-01","2020-08-01"]),"priority":[0,0],"value":[10,99]})
+    assert known_quarters(f,"2020-06-01").iloc[0].value==10
+def test_feature_invariance():
+    dates=pd.bdate_range("2020-01-01",periods=110)
+    bars=pd.concat([pd.DataFrame({"session":dates,"symbol":s,"open":range(100,210),"close":range(100,210),
+        "adj_close":range(100,210),"volume":1000}) for s in ("ABC","SPY")])
+    a=build_panel(bars); changed=bars.copy(); changed.loc[changed.session>dates[80],"adj_close"]*=2
+    b=build_panel(changed)
+    from app.features import FEATURES
+    pd.testing.assert_frame_equal(a.loc[a.session<=dates[80],FEATURES],b.loc[b.session<=dates[80],FEATURES])
+.github/workflows/ci.yml
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[dev]'
+      - run: python -m compileall -q app
+      - run: pytest -q
+
+--- PAGE 36 ---
+EQUITY INTELLIGENCE  /  ENGINEERING HANDBOOK V1.0  •  RESEARCH SYSTEM
+Private research prototype  |  No live trading 36
+README.md
+# Equity Intelligence - reference baseline
+Private research prototype, no brokerage integration, no live investment advice.
+Python 3.12 recommended. Install Docker Desktop or a compatible local PostgreSQL.
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -e '.[dev]'
+cp .env.example .env
+python -c 'import secrets; print(secrets.token_urlsafe(48))'
+# Paste random value into API_TOKEN in .env; never commit it.
+docker compose up -d db
+python -m app.cli prices
+python -m app.cli features
+python -m app.cli train
+python -m app.cli backtest
+python -m app.cli predict
+uvicorn app.api:app --host 127.0.0.1 --port 8000
+```
+Open http://127.0.0.1:8000/docs. For protected endpoints use header Authorization: Bearer <token>.
+API uses a single local portfolio. Not suitable for a publicly exposed service. No frontend or continuous 
+    scheduler is bundled; follow the PDF extension guide. No provider calls or database integration tests 
+    were performed in the authoring environment. Source adapters for news, SEC and macro are provided but 
+    are not yet joined to the baseline model. Historical prices are from an unofficial source and may be 
+    revised. The baseline universe is fixed and suffers survivor selection bias. The backtest reports cohort
+     results only, not a daily mark-to-market performance series.
+```bash
+pytest -q
+```
+Manual transaction order matters for identical timestamps; use distinct timestamps or define a sequence 
+    before real use. Do not store personal financial records in an unprotected deployment. Do not load 
+    joblib artifacts from untrusted sources.

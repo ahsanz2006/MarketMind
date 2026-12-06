@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "equity-intelligence"
+version = "0.1.0"
+description = "Auditable local equity research and manual portfolio accounting"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pydantic-settings>=2.8,<3",
+  "sqlalchemy>=2.0,<3", "alembic>=1.15,<2", "psycopg[binary]>=3.2,<4",
+  "polars>=1.30,<2", "duckdb>=1.3,<2", "pyarrow>=19,<24",
+  "numpy>=2,<3", "scipy>=1.15,<2", "scikit-learn>=1.6,<2", "joblib>=1.4,<2",
+  "httpx>=0.28,<1", "exchange-calendars>=4.8,<5", "filelock>=3.18,<4",
+  "typer>=0.15,<1", "yfinance>=0.2.60,<2"
+]
+[project.optional-dependencies]
+boosting = ["xgboost>=3,<4", "lightgbm>=4.6,<5"]
+nlp = ["torch>=2.6,<3", "transformers>=4.50,<5"]
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "pytest-cov>=6,<8", "ruff>=0.11,<1", "mypy>=1.15,<2", "types-requests>=2.32"]
+[project.scripts]
+equity = "equity.cli:app"
+[tool.hatch.build.targets.wheel]
+packages = ["src/equity"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["postgres: requires TEST_DATABASE_URL pointing to disposable PostgreSQL", "nlp: requires cached FinBERT weights"]
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008"]
+[tool.mypy]
+python_version = "3.12"
+files = ["src/equity"]
+ignore_missing_imports = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_unused_ignores = true

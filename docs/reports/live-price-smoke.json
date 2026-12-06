@@ -1,0 +1,11 @@
+{
+  "provider": "yahoo/yfinance",
+  "status": "passed",
+  "symbol": "SPY",
+  "rows": 4,
+  "first_session": "2026-12-01",
+  "last_session": "2026-12-04",
+  "raw_snapshot": "Data/raw/api/yahoo/26803b599e9440c9a4dec1f66be6eeec.parquet",
+  "historical_research_snapshots_promoted": false,
+  "limitations": "Unofficial EOD source; one symbol/date-window check, not a reliability SLA"
+}

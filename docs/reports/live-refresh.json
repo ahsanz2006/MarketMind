@@ -1,0 +1,46 @@
+{
+  "refresh": {
+    "prices": {
+      "dataset": "bars",
+      "as_of": "2026-12-04",
+      "symbols": 21
+    },
+    "features": {
+      "bars_snapshot": "f0cc760106b04191900e272f514bc0bf",
+      "horizon_sessions": 21,
+      "symbols": [
+        "AAPL",
+        "AMZN",
+        "COST",
+        "CSCO",
+        "CVX",
+        "GOOGL",
+        "HD",
+        "IBM",
+        "JNJ",
+        "JPM",
+        "KO",
+        "META",
+        "MSFT",
+        "NVDA",
+        "PEP",
+        "PG",
+        "SPY",
+        "UNH",
+        "V",
+        "WMT",
+        "XOM"
+      ],
+      "rows": 85140,
+      "feature_version": "1"
+    }
+  },
+  "inference": {
+    "rows": 20,
+    "as_of": "2026-12-04",
+    "action": "WAIT",
+    "approved": false
+  },
+  "historical_backtest_after_refresh": "identical to original recorded result; immutable source provenance used",
+  "candidate_approved": false
+}

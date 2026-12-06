@@ -1,0 +1,151 @@
+{
+  "source": "https://huggingface.co/datasets/Zihan1004/FNSPID/resolve/main/Stock_news/nasdaq_exteral_data.csv",
+  "full_download": false,
+  "purpose": "Bounded schema/date/entity probe only; no full-file coverage estimate",
+  "head": {
+    "status": 206,
+    "content_range": "bytes 0-1048575/23232979597",
+    "bytes_read": 1048576,
+    "boundary_rows_first_five_fields": [
+      [
+        "Unnamed: 0",
+        "Date",
+        "Article_title",
+        "Stock_symbol",
+        "Url"
+      ],
+      [
+        "0.0",
+        "2023-12-16 23:00:00 UTC",
+        "Interesting A Put And Call Options For August 2024",
+        "A",
+        "https://www.nasdaq.com/articles/interesting-a-put-and-call-options-for-august-2024"
+      ],
+      [
+        "1.0",
+        "2023-12-12 00:00:00 UTC",
+        "Wolfe Research Initiates Coverage of Agilent Technologies (A) with Outperform Recommendation",
+        "A",
+        "https://www.nasdaq.com/articles/wolfe-research-initiates-coverage-of-agilent-technologies-a-with-outperform-recommendation"
+      ]
+    ],
+    "last_line_prefix": ""
+  },
+  "tail": {
+    "status": 206,
+    "content_range": "bytes 23231931021-23232979596/23232979597",
+    "bytes_read": 1048576,
+    "boundary_rows_first_five_fields": [
+      [
+        "elections for members of the Federal National Council",
+        " which"
+      ],
+      [
+        "advises the government",
+        " and for an expansion of the body\u2019s"
+      ],
+      [
+        "legislative and regulatory powers. A government committee now"
+      ]
+    ],
+    "last_line_prefix": "Claudia Carpenter at "
+  },
+  "targeted_range_probe": {
+    "target": "AAPL",
+    "steps": [
+      {
+        "offset": 11616489798,
+        "status": 206,
+        "bytes_read": 262144,
+        "symbols": [
+          "OCUL"
+        ]
+      },
+      {
+        "offset": 5808244899,
+        "status": 206,
+        "bytes_read": 262144,
+        "symbols": [
+          "DXCM"
+        ]
+      },
+      {
+        "offset": 2904122449,
+        "status": 206,
+        "bytes_read": 262144,
+        "symbols": [
+          "BRK"
+        ]
+      },
+      {
+        "offset": 1452061224,
+        "status": 206,
+        "bytes_read": 262144,
+        "symbols": [
+          "AMZN"
+        ]
+      },
+      {
+        "offset": 726030612,
+        "status": 206,
+        "bytes_read": 262144,
+        "symbols": [
+          "AGM-A"
+        ]
+      },
+      {
+        "offset": 363015306,
+        "status": 206,
+        "bytes_read": 262144,
+        "symbols": [
+          "ACHC"
+        ]
+      },
+      {
+        "offset": 181507653,
+        "status": 206,
+        "bytes_read": 262144,
+        "symbols": [
+          "ABBV"
+        ]
+      },
+      {
+        "offset": 90753826,
+        "status": 206,
+        "bytes_read": 262144,
+        "symbols": [
+          "AAPL"
+        ]
+      }
+    ],
+    "observed_articles": [
+      {
+        "published_at": "2023-10-25 00:00:00 UTC",
+        "symbol": "AAPL",
+        "source_url": "https://www.nasdaq.com/articles/is-spdr-msci-usa-strategicfactors-etf-qus-a-strong-etf-right-now-10"
+      },
+      {
+        "published_at": "2023-10-25 00:00:00 UTC",
+        "symbol": "AAPL",
+        "source_url": "https://www.nasdaq.com/articles/us-stocks-nasdaq-sp-500-futures-fall-as-alphabet-leads-retreat-in-mega-cap-stocks"
+      },
+      {
+        "published_at": "2023-10-24 00:00:00 UTC",
+        "symbol": "AAPL",
+        "source_url": "https://www.nasdaq.com/articles/us-stocks-wall-street-eyes-higher-open-as-treasury-yields-retreat-earnings-in-focus"
+      },
+      {
+        "published_at": "2023-10-24 00:00:00 UTC",
+        "symbol": "AAPL",
+        "source_url": "https://www.nasdaq.com/articles/exclusive-apple-to-make-tools-and-parts-to-fix-phones-computers-available-nationwide-white"
+      },
+      {
+        "published_at": "2023-10-24 00:00:00 UTC",
+        "symbol": "AAPL",
+        "source_url": "https://www.nasdaq.com/articles/the-zacks-analyst-blog-highlights-meta-platforms-apple-amazon-alphabet-and-microsoft"
+      }
+    ],
+    "assumption": "Binary search assumes sampled file order by ticker; no absence inference if probe fails",
+    "maximum_additional_payload_bytes": 3670016
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "model": "ProsusAI/finbert",
+  "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+  "weights_sha256": "e5897858ff819aad7629b96ce521ae5477952d03634ef5dd30ed2d76357a9f00",
+  "smoke_articles": 100,
+  "elapsed_seconds": 6.48,
+  "peak_rss_bytes": 972816384,
+  "accuracy_evaluation": "not performed; no labeled sentiment validation corpus supplied",
+  "financial_return_validation": "not performed",
+  "full_run": {
+    "source_snapshot": "03349e5c2c3f4f69b9f3ff4cf5b4f6c2",
+    "model": "ProsusAI/finbert",
+    "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+    "scored": 19912,
+    "max_articles": null,
+    "partial": false,
+    "events_verification": "candidate only"
+  },
+  "full_elapsed_seconds": 187.24,
+  "full_peak_rss_bytes": 1004552192,
+  "output_checks": {
+    "rows": 19912,
+    "unique_articles": 19912,
+    "invalid_probability_sums": 0,
+    "invalid_sentiment": 0,
+    "historically_verified_model_rows": 0
+  },
+  "missing_scored_articles": 0,
+  "final_scored_snapshot": "b0562d9adebd4fb086fefd0ee90cd80b",
+  "historical_feature_gate": "blocked: no verified exact weight/training vintage supplied"
+}

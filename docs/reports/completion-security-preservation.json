@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-06 10:48:56.866845+00:00",
+  "configured_secret_values_checked": 2,
+  "matching_files": [],
+  "env_mode": "0o600",
+  "env_git_ignored": true,
+  "raw": {
+    "stock_prices": {
+      "sha256": "03da4fce7ebea90d5715ba3501773d410ae663b617027b338ef000a9955dab91",
+      "unchanged": true
+    },
+    "news": {
+      "sha256": "5d4c018036bd82ca821da71b7a9c0c7db3289642e0fc6f897ea69f4a0c5135c3",
+      "unchanged": true
+    }
+  },
+  "configured_providers": {
+    "sec_contact_present": false,
+    "finnhub_key_present": false,
+    "fred_key_present": false
+  },
+  "frontend_files_created": false,
+  "scan_scope": "Nonignored repository files versus actual configured secret values; does not prove absence of unknown secrets"
+}

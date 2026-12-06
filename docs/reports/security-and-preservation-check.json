@@ -1,0 +1,7 @@
+{
+  "configured_secrets_in_nonignored_files": "none found",
+  "private_env_permissions": "0600",
+  "raw_original_checksums": "match original full-scan receipts",
+  "frontend_directory": "not created",
+  "git_remote": "not configured; nothing pushed"
+}

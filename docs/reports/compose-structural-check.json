@@ -1,0 +1,8 @@
+{
+  "yaml_parse": "passed",
+  "loopback_ports": "passed",
+  "api_data_read_only": "passed",
+  "secrets_required": "passed",
+  "docker_build": "not executed; Docker CLI/runtime unavailable",
+  "compose_runtime": "not executed; Docker CLI/runtime unavailable"
+}

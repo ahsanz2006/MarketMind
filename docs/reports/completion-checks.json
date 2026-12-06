@@ -1,0 +1,77 @@
+{
+  "checked_at": "2026-12-06 10:51:36.890040+00:00",
+  "python": "Python 3.12.16",
+  "static_checks": [
+    {
+      "command": "uv run ruff check src tests scripts migrations",
+      "exit_code": 0,
+      "output": "All checks passed!"
+    },
+    {
+      "command": "uv run ruff format --check src tests scripts migrations",
+      "exit_code": 0,
+      "output": "76 files already formatted"
+    },
+    {
+      "command": "uv run mypy src/equity",
+      "exit_code": 0,
+      "output": "Success: no issues found in 49 source files"
+    },
+    {
+      "command": "uv run python -m compileall -q src tests scripts migrations",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "uv run equity export-openapi",
+      "exit_code": 0,
+      "output": "{\n  \"path\": \"contracts/openapi.json\"\n}"
+    },
+    {
+      "command": "uv run python scripts/validate_compose.py",
+      "exit_code": 0,
+      "output": "Compose YAML structural assertions passed; no container/runtime claim."
+    }
+  ],
+  "tests": {
+    "command": "TEST_DATABASE_URL=<fresh disposable loopback PostgreSQL> uv run --extra boosting --extra nlp --env-file <thread/OpenMP-only environment file> pytest -q --cov=equity --cov-report=term-missing",
+    "exit_code": 0,
+    "passed": 87,
+    "skipped": 0,
+    "warnings": 1,
+    "elapsed_seconds": 14.26,
+    "statement_coverage_percent": 75,
+    "warning": "Starlette httpx TestClient deprecation",
+    "scope": "Synthetic contracts plus cached FinBERT replay and optional boosting smoke; not financial or live provider validation"
+  },
+  "postgres": {
+    "version": "16.16",
+    "fresh_cluster": true,
+    "loopback_port": 55433,
+    "schema_search_path": "unique test schema only; no public fallback",
+    "migrations": "base -> head; head -> base -> head",
+    "schema_revision": "0004_watchlists_valuations",
+    "stopped_after_checks": true
+  },
+  "required_documents": 8,
+  "document_links_missing": [],
+  "configured_secret_scan_passed": true,
+  "original_raw_preserved": true,
+  "openapi_sha256": "a3a07a469d0903f181b8215e56c748b7bebee9dcd063dffc87a77c1f0a47fe55",
+  "docker_available": false,
+  "docker_compose_runtime": "NOT EXECUTED",
+  "remote_ci": "NOT EXECUTED",
+  "backup_restore": "NOT EXECUTED",
+  "financial_and_multimodal_empirical_acceptance": "BLOCKED",
+  "policy_approved": false,
+  "backend_acceptance": "local tested research scope only; full backend acceptance withheld",
+  "frontend_readiness": "local integration with documented gaps only; no frontend implementation",
+  "production_ready": false,
+  "external_runtime_tools": {
+    "docker": false,
+    "pg_dump": false,
+    "pg_restore": false
+  },
+  "frontend_artifact_files": [],
+  "final_documents_checked": true
+}

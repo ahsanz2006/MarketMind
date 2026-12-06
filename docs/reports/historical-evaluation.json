@@ -1,0 +1,224 @@
+{
+  "date_count": 730,
+  "rows": 9490,
+  "top_k": 5,
+  "mean_precision_at_k": 0.5372602739726028,
+  "mean_daily_rank_correlation": 0.009688971307483784,
+  "paired_uncertainty": {
+    "brier_delta_vs_train_prior": {
+      "mean": 0.00270936888530105,
+      "date_block_95_interval": [
+        0.00022108538139823034,
+        0.006120971756688042
+      ],
+      "block_sessions": 21,
+      "draws": 1000,
+      "seed": 42,
+      "interpretation": "Negative favors candidate; descriptive holdout estimate"
+    },
+    "mae_delta_vs_zero": {
+      "mean": 0.0002513197161711208,
+      "date_block_95_interval": [
+        -0.00021335692661287545,
+        0.0006618218885997561
+      ],
+      "block_sessions": 21,
+      "draws": 1000,
+      "seed": 42,
+      "interpretation": "Negative favors candidate; descriptive holdout estimate"
+    }
+  },
+  "coverage_by_symbol": [
+    {
+      "symbol": "AAPL",
+      "holdout_rows": 730,
+      "first": "2021-01-04",
+      "last": "2023-11-27"
+    },
+    {
+      "symbol": "AMZN",
+      "holdout_rows": 730,
+      "first": "2021-01-04",
+      "last": "2023-11-27"
+    },
+    {
+      "symbol": "COST",
+      "holdout_rows": 730,
+      "first": "2021-01-04",
+      "last": "2023-11-27"
+    },
+    {
+      "symbol": "CVX",
+      "holdout_rows": 730,
+      "first": "2021-01-04",
+      "last": "2023-11-27"
+    },
+    {
+      "symbol": "IBM",
+      "holdout_rows": 730,
+      "first": "2021-01-04",
+      "last": "2023-11-27"
+    },
+    {
+      "symbol": "JNJ",
+      "holdout_rows": 730,
+      "first": "2021-01-04",
+      "last": "2023-11-27"
+    },
+    {
+      "symbol": "JPM",
+      "holdout_rows": 730,
+      "first": "2021-01-04",
+      "last": "2023-11-27"
+    },
+    {
+      "symbol": "KO",
+      "holdout_rows": 730,
+      "first": "2021-01-04",
+      "last": "2023-11-27"
+    },
+    {
+      "symbol": "MSFT",
+      "holdout_rows": 730,
+      "first": "2021-01-04",
+      "last": "2023-11-27"
+    },
+    {
+      "symbol": "PEP",
+      "holdout_rows": 730,
+      "first": "2021-01-04",
+      "last": "2023-11-27"
+    },
+    {
+      "symbol": "V",
+      "holdout_rows": 730,
+      "first": "2021-01-04",
+      "last": "2023-11-27"
+    },
+    {
+      "symbol": "WMT",
+      "holdout_rows": 730,
+      "first": "2021-01-04",
+      "last": "2023-11-27"
+    },
+    {
+      "symbol": "XOM",
+      "holdout_rows": 730,
+      "first": "2021-01-04",
+      "last": "2023-11-27"
+    }
+  ],
+  "limitations": [
+    "Date-block uncertainty is exploratory and regime-dependent",
+    "No historical membership or delisted-return coverage; survivorship bias remains"
+  ],
+  "model_id": "1535e9ca51904f03b58d40707c2a0c84",
+  "lockfile_sha256": "01c4ea2358494d78e8673b8392b8ca7dc824d0194599161172486058b3a231d9",
+  "source_manifests": {
+    "bars": "495b3141d5524094bde6c38cbddc42a5",
+    "features": "8de9e70d3e8e40c88c0fdcb979123e6d",
+    "news": "03c279f7faec44c28c23d3443eac28ed"
+  },
+  "cost_sensitivity": {
+    "0": {
+      "strategy": "model",
+      "metrics": {
+        "total_return": 0.5210422499303167,
+        "max_drawdown": -0.15791801558615304,
+        "annual_volatility": 0.17200244401761816,
+        "sharpe_zero_rf": 0.9043343998118853
+      },
+      "benchmark": {
+        "total_return": 0.35382104646134205,
+        "max_drawdown": -0.24496386398789805,
+        "annual_volatility": 0.1761009440976442,
+        "sharpe_zero_rf": 0.6653494248439936
+      },
+      "turnover_notional_per_initial_nav": 87.06129375938285,
+      "cost_per_initial_nav": 0.0,
+      "round_trip_cost_bps": 0,
+      "rebalance_sessions": 21,
+      "limitations": [
+        "Adjusted-price research proxy, fractional units",
+        "No delisting/market-impact/settlement model",
+        "Final holdings marked, not liquidated; no final exit charge",
+        "Fixed-universe survivor selection"
+      ]
+    },
+    "10": {
+      "strategy": "model",
+      "metrics": {
+        "total_return": 0.46946136128617066,
+        "max_drawdown": -0.15875967673998959,
+        "annual_volatility": 0.1721103638504753,
+        "sharpe_zero_rf": 0.8365772724330582
+      },
+      "benchmark": {
+        "total_return": 0.35314447422423,
+        "max_drawdown": -0.24496386398789805,
+        "annual_volatility": 0.17609319298271442,
+        "sharpe_zero_rf": 0.6644180617035781
+      },
+      "turnover_notional_per_initial_nav": 85.50715799975029,
+      "cost_per_initial_nav": 0.04275357899987515,
+      "round_trip_cost_bps": 10,
+      "rebalance_sessions": 21,
+      "limitations": [
+        "Adjusted-price research proxy, fractional units",
+        "No delisting/market-impact/settlement model",
+        "Final holdings marked, not liquidated; no final exit charge",
+        "Fixed-universe survivor selection"
+      ]
+    },
+    "20": {
+      "strategy": "model",
+      "metrics": {
+        "total_return": 0.41962999054982464,
+        "max_drawdown": -0.15969508748457995,
+        "annual_volatility": 0.1722815932852308,
+        "sharpe_zero_rf": 0.7686895654288078
+      },
+      "benchmark": {
+        "total_return": 0.35246857788345887,
+        "max_drawdown": -0.24496386398789805,
+        "annual_volatility": 0.17608593286312232,
+        "sharpe_zero_rf": 0.663485726241512
+      },
+      "turnover_notional_per_initial_nav": 83.98895489407995,
+      "cost_per_initial_nav": 0.08398895489407997,
+      "round_trip_cost_bps": 20,
+      "rebalance_sessions": 21,
+      "limitations": [
+        "Adjusted-price research proxy, fractional units",
+        "No delisting/market-impact/settlement model",
+        "Final holdings marked, not liquidated; no final exit charge",
+        "Fixed-universe survivor selection"
+      ]
+    },
+    "50": {
+      "strategy": "model",
+      "metrics": {
+        "total_return": 0.28004925320386587,
+        "max_drawdown": -0.17468530790920545,
+        "annual_volatility": 0.1731710273997555,
+        "sharpe_zero_rf": 0.5650052436585302
+      },
+      "benchmark": {
+        "total_return": 0.35044493412602695,
+        "max_drawdown": -0.24496386398789805,
+        "annual_volatility": 0.1760670844850348,
+        "sharpe_zero_rf": 0.6606830009437167
+      },
+      "turnover_notional_per_initial_nav": 79.64079126873932,
+      "cost_per_initial_nav": 0.1991019781718483,
+      "round_trip_cost_bps": 50,
+      "rebalance_sessions": 21,
+      "limitations": [
+        "Adjusted-price research proxy, fractional units",
+        "No delisting/market-impact/settlement model",
+        "Final holdings marked, not liquidated; no final exit charge",
+        "Fixed-universe survivor selection"
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "original_model_id": "1535e9ca51904f03b58d40707c2a0c84",
+  "reproduction_model_id": "75cc68f10aa24e2aa0a06708e418226a",
+  "rows": 9490,
+  "prediction_columns": [
+    "p_target",
+    "p_absolute_target",
+    "p_downside_target",
+    "expected_excess_return",
+    "lower_excess_return",
+    "upper_excess_return",
+    "expected_future_return",
+    "lower_future_return",
+    "upper_future_return"
+  ],
+  "absolute_tolerance": 1e-12,
+  "max_absolute_difference": 0.0,
+  "status": "passed",
+  "approved": false,
+  "source_files_archived": 47,
+  "lockfile_sha256": "01c4ea2358494d78e8673b8392b8ca7dc824d0194599161172486058b3a231d9",
+  "interpretation": "Fixed protocol repeated only for reproducibility; holdout already observed; no tuning or promotion"
+}

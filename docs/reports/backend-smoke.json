@@ -1,0 +1,33 @@
+{
+  "/health": {
+    "status": 200
+  },
+  "/ready": {
+    "status": 503
+  },
+  "/v1/companies/AAPL?limit=5": {
+    "status": 200,
+    "rows": 5,
+    "stale": true
+  },
+  "/v1/news?limit=3": {
+    "status": 200
+  },
+  "/v1/models": {
+    "status": 200
+  },
+  "/v1/backtests/1535e9ca51904f03b58d40707c2a0c84": {
+    "status": 200
+  },
+  "/v1/portfolios": {
+    "status": 200
+  },
+  "/v1/signals": {
+    "status": 503
+  },
+  "news_cursor": {
+    "status": "passed",
+    "first_page_rows": 3,
+    "next_page_rows": 3
+  }
+}

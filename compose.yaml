@@ -1,0 +1,58 @@
+name: equity-intelligence
+x-backend: &backend
+  build: .
+  env_file: .env
+  environment:
+    EQUITY_DATABASE_URL: postgresql+psycopg://equity:${POSTGRES_PASSWORD:?Generate .env first}@db:5432/equity
+    EQUITY_DATA_DIR: /app/Data
+    EQUITY_STATE_DIR: /app/var
+  depends_on:
+    db:
+      condition: service_healthy
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+services:
+  db:
+    image: postgres:16.16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+    environment:
+      POSTGRES_USER: equity
+      POSTGRES_DB: equity
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate .env first}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U equity -d equity"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    mem_limit: 1g
+  migrate:
+    <<: *backend
+    command: ["alembic", "upgrade", "head"]
+    profiles: [tools]
+  api:
+    <<: *backend
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["./Data:/app/Data:ro", "api-state:/app/var"]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 1g
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  worker:
+    <<: *backend
+    user: "${EQUITY_WORKER_UID:-10001}:${EQUITY_WORKER_GID:-10001}"
+    profiles: [tools]
+    entrypoint: ["equity"]
+    command: ["--help"]
+    volumes: ["./Data:/app/Data", "./var:/app/var"]
+    mem_limit: 5g
+    cpus: 2
+volumes:
+  pgdata:
+  api-state:

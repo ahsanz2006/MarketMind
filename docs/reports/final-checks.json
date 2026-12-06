@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-06",
+  "python": "3.12.16",
+  "pytest": {
+    "passed": 73,
+    "skipped": 0,
+    "warnings": 1,
+    "seconds": 9.75,
+    "statement_coverage_percent": 69
+  },
+  "ruff": "passed",
+  "format": "passed",
+  "mypy": {
+    "status": "passed",
+    "modules": 48
+  },
+  "compileall": "passed",
+  "compose": "structural checks passed; runtime/build not executed",
+  "frontend": "not created",
+  "packages": {
+    "fastapi": "0.165.2",
+    "sqlalchemy": "2.1.10",
+    "polars": "1.44.2",
+    "duckdb": "1.5.6",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "torch": "2.15.0",
+    "transformers": "4.57.6"
+  },
+  "current_prices_as_of": "2026-12-04",
+  "current_signal_rows": 20,
+  "all_actions": "WAIT",
+  "model_approved": false,
+  "container_images": "official tag metadata verified; multi-architecture digests pinned; build/runtime not executed"
+}

@@ -1,0 +1,12 @@
+{
+  "stock_prices": {
+    "path": "Data/raw/stock_prices/full_history.zip",
+    "bytes": 589525596,
+    "sha256": "03da4fce7ebea90d5715ba3501773d410ae663b617027b338ef000a9955dab91"
+  },
+  "news": {
+    "path": "Data/raw/news/All_external.csv",
+    "bytes": 5731397037,
+    "sha256": "5d4c018036bd82ca821da71b7a9c0c7db3289642e0fc6f897ea69f4a0c5135c3"
+  }
+}
