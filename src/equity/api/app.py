@@ -53,6 +53,7 @@ from equity.api.schemas import (
 from equity.core.clock import completed_session
 from equity.core.config import Settings, get_settings
 from equity.core.errors import EquityError
+from equity.core.logging import configure_logging
 from equity.domain.ledger import Transaction, replay
 from equity.domain.risk import RiskLimits, portfolio_risk
 from equity.services.auth import (
@@ -97,6 +98,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):  # type: ignore[no-untyped-def]
+        configure_logging()
         yield
         engine.dispose()
 

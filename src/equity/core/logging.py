@@ -25,5 +25,13 @@ def configure_logging() -> None:
     handler = logging.StreamHandler()
     handler.setFormatter(JSONFormatter())
     logging.basicConfig(level=logging.INFO, handlers=[handler], force=True)
-    for name in ("httpx", "httpcore", "sqlalchemy.engine", "yfinance"):
+    for name in (
+        "httpx",
+        "httpcore",
+        "httpx2",
+        "httpcore2",
+        "huggingface_hub",
+        "sqlalchemy.engine",
+        "yfinance",
+    ):
         logging.getLogger(name).setLevel(logging.CRITICAL)
