@@ -69,11 +69,15 @@ def fingerprint(settings: Settings, connection: Connection | None = None) -> dic
         "watchlists",
         "alerts",
         "valuation_snapshots",
+        "shadow_predictions",
+        "shadow_settlements",
+        "portfolio_signal_states",
     ):
         digest = hashlib.sha256()
         count = 0
+        order = "portfolio_id,symbol" if table == "portfolio_signal_states" else "id"
         rows = connection.execution_options(stream_results=True).execute(
-            text(f'SELECT row_to_json(t)::text FROM (SELECT * FROM "{table}" ORDER BY id) t')
+            text(f'SELECT row_to_json(t)::text FROM (SELECT * FROM "{table}" ORDER BY {order}) t')
         )
         for row in rows:
             digest.update(

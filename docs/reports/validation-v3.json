@@ -1,0 +1,127 @@
+{
+  "checked_at": "2026-12-07 05:52:56.203959+00:00",
+  "branch": "codex/backend-intelligence-v2",
+  "python": "3.12.16",
+  "uv_sync_locked": "executed successfully at start of continuation; optional boosting/NLP extras restored for runtime checks",
+  "ruff_check": "passed src tests scripts migrations",
+  "ruff_format_check": "130 files already formatted",
+  "mypy": "passed 78 source files",
+  "compileall": "passed src tests scripts migrations",
+  "openapi_export": "passed; regenerated contracts/openapi.json",
+  "configured_secret_contact_scan": "passed across 259 publishable files before this receipt; no general secret-audit guarantee",
+  "full_pytest": {
+    "passed": 126,
+    "skipped": 1,
+    "seconds": 19.25,
+    "statement_coverage_percent": 66,
+    "skip_reason": "Docker-dependent encrypted backup test; local daemon unavailable",
+    "postgres": "Disposable UUID schemas on native PostgreSQL; explicit migration through 0006; actual prospective public-schema records retained"
+  },
+  "subsequent_targeted_pytest": {
+    "passed": 8,
+    "seconds": 1.11,
+    "reason": "Final cached-vintage preservation adjustment"
+  },
+  "live_api_routes": 11,
+  "combined_development_predictions_reproduced_exactly": true,
+  "serving_horizons_refreshed": 5,
+  "frozen_v2_reports_unchanged_from": "8aad0cf",
+  "frozen_v2_files": [
+    {
+      "path": "docs/reports/ablation-paired-v2.json",
+      "sha256": "0a3b15a60f98cac7b9485fa8ba48c6088060b1239e6ac50d45e5628e687ae945"
+    },
+    {
+      "path": "docs/reports/backup-restore-v2.json",
+      "sha256": "b04abb3f632f40638075ab7d8415beb1e36826c7fc5eb752c6d41c4ad114d4f3"
+    },
+    {
+      "path": "docs/reports/change-inventory-v2.json",
+      "sha256": "26740455e0ce1d4f0c335384306beea19cfe0b7783b4c6d65b9ed1160a5a347a"
+    },
+    {
+      "path": "docs/reports/company-profiles-v2.json",
+      "sha256": "9945018f3c5a5226c93bf66dcf44c28bf642af5c2bb38d4a61dac1e96b38db66"
+    },
+    {
+      "path": "docs/reports/current-forecasts-v2.json",
+      "sha256": "96695b73ef28ad9ea155212e8c8af58054898b3a03d1117f8325ff153758eb95"
+    },
+    {
+      "path": "docs/reports/dependency-audit-v2.json",
+      "sha256": "863da7611cdd2197961bbb9fd16d840cc8e807557056c303094ba2eee62efb13"
+    },
+    {
+      "path": "docs/reports/docker-runtime-v2.json",
+      "sha256": "c934f4ce3ac9cc45a8599b0dcb6452a6efcf9d5e934f6ba95abb11494ecab747"
+    },
+    {
+      "path": "docs/reports/feature-definitions-v2.json",
+      "sha256": "503b040a415642bfcf35cf8d9e3bd257e7f5ce98f56dc726916526f9f9fac6cf"
+    },
+    {
+      "path": "docs/reports/features_v2_30.json",
+      "sha256": "73fccbb0e355ec16b92eb897268f75b93eeed2e42f2d4ed52449d652211f0047"
+    },
+    {
+      "path": "docs/reports/features_v2_30_retrospective.json",
+      "sha256": "ec4ab8884c5659cfd64c9a601e77006c4dc2329603aa44b6711b47aaf765f299"
+    },
+    {
+      "path": "docs/reports/features_v2_7.json",
+      "sha256": "0e65ee7e6520863c079a921f789747ddf1e4796d2c736afea341129ee187ebda"
+    },
+    {
+      "path": "docs/reports/features_v2_90.json",
+      "sha256": "a8fb029e2a026d85e91159dc92407fcade38dea88cc2225c796754c6d13dab96"
+    },
+    {
+      "path": "docs/reports/final-validation-v2.json",
+      "sha256": "85cc556f26450aa19c272b44a78c63929f71644fbcc3f8b0d8029f5b4e7a80a1"
+    },
+    {
+      "path": "docs/reports/github-actions-v2.json",
+      "sha256": "6d680b36932170158b99ab9b00eac288d45879aea342d1b516e215c346d0e8e6"
+    },
+    {
+      "path": "docs/reports/growth-development-v2.json",
+      "sha256": "f1a1fba2563406ccbacb9b2427da5b462bc01feff12454fb968df122f14c8ba4"
+    },
+    {
+      "path": "docs/reports/model-lifecycle-v2.json",
+      "sha256": "866efd596afa93b448e716815eeb53dbd85fb3a076513e703348792d3d0f3d9b"
+    },
+    {
+      "path": "docs/reports/price-provider-validation-v2.json",
+      "sha256": "c34f932bb600f3570b3b02861e134993adf2a325d94b4392c60b98a2566d4616"
+    },
+    {
+      "path": "docs/reports/raw-integrity-v2.json",
+      "sha256": "aa208a97d5abb9356c178013455deb2eeabc9c6ab2ad9e4c20641dba7aebf71f"
+    },
+    {
+      "path": "docs/reports/research-protocol-v2.json",
+      "sha256": "1b4832a5fc076a9b25fa5031d9081f0b22e9bdf5bc15e75b89235b6f928e9df2"
+    },
+    {
+      "path": "docs/reports/research-v2-development.json",
+      "sha256": "88c923bd97e8f4ba7f82764226051b218e5bec7eb642b5b51ec5779a4a92da9e"
+    },
+    {
+      "path": "docs/reports/research-v2-frozen-selection.json",
+      "sha256": "6006a5662954588298ac2146a5b4fd2c12f7fafee97769e7313ee1a3dae54d38"
+    },
+    {
+      "path": "docs/reports/research-v2-results.json",
+      "sha256": "67512217c6171e1988c485207274f9fdb0d2a0d8b5c073116b51c45ab520b26e"
+    }
+  ],
+  "remote_ci": {
+    "status": "pending new commit/push; no result claimed yet"
+  },
+  "limitations": [
+    "No repeat of prior ARM deployment audit",
+    "Unit/integration fixtures are synthetic; they do not prove predictive quality",
+    "No matured real prospective outcomes or independently human-labeled event accuracy"
+  ]
+}

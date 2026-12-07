@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-07 05:46:15.717412+00:00",
+  "previous_serving_snapshots": {
+    "7": "b39155ec53f04633a1a13c94e26109fa",
+    "30": "32939f2892ef4fc3b55eaa1ccf0d0925",
+    "90": "8eed7b0366304536b7dd7422a2939c4e",
+    "180": "9aeedce027884c7196280b7033cf0e2e",
+    "252": "303519785d2243008eafdcdc70ecd89a"
+  },
+  "refreshed_serving_snapshots": {
+    "7": "5e94f4297ded4915ba073a355b90a7bb",
+    "30": "4a828fbc6c6146c1a914aa9ff73d3383",
+    "90": "4c7c014bd380430faba819ebccf8bed5",
+    "180": "3c7e51c546e946d5b069027a63365430",
+    "252": "2a23a54979584670807466d575b680c6"
+  },
+  "frozen_training_and_predictions_unchanged": true,
+  "uses_source_metadata_without_repository_reports": true
+}

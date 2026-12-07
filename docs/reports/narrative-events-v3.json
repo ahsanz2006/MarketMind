@@ -1,0 +1,89 @@
+{
+  "documents": 5,
+  "candidates": 8,
+  "blocked": [
+    {
+      "source_url": "https://www.justice.gov/archives/opa/pr/justice-department-sues-apple-monopolizing-smartphone-markets",
+      "reason": "official_content_unavailable"
+    }
+  ],
+  "review_corpus": [
+    {
+      "symbol": "AAPL",
+      "source_url": "https://www.apple.com/newsroom/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/",
+      "source_sha256": "652bd1c71f7acaaf702d1c2f29f5fad6ebba34dd46542144061648a81744efc8",
+      "predicted_labels": [
+        "product_announcement"
+      ],
+      "labels": null,
+      "human_reviewed": false,
+      "reviewer": null,
+      "observed_at": "2026-12-07 05:38:28.665539+00:00"
+    },
+    {
+      "symbol": "NVDA",
+      "source_url": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing/",
+      "source_sha256": "59eb4c05517d45b418ee9e8d1f113dd3fd67260f08f4295e0ba779013f4293e4",
+      "predicted_labels": [
+        "product_announcement"
+      ],
+      "labels": null,
+      "human_reviewed": false,
+      "reviewer": null,
+      "observed_at": "2026-12-07 05:38:30.238848+00:00"
+    },
+    {
+      "symbol": "AAPL",
+      "source_url": "https://www.apple.com/newsroom/2024/08/apple-announces-chief-financial-officer-transition/",
+      "source_sha256": "221cef8b086b388f7e9c2142ecfa6ffe97e01b4c2d0834fccfe056220b6acac2",
+      "predicted_labels": [
+        "executive_appointment",
+        "product_announcement"
+      ],
+      "labels": null,
+      "human_reviewed": false,
+      "reviewer": null,
+      "observed_at": "2026-12-07 05:38:31.977552+00:00"
+    },
+    {
+      "symbol": "UNH",
+      "source_url": "https://www.unitedhealthgroup.com/newsroom/2025/2025-05-13-uhg-announces-leadership-transition.html",
+      "source_sha256": "51c7c50c3e007506af37f60c0fd285443992cf6da80b4f74de7da60ffec6193d",
+      "predicted_labels": [
+        "executive_departure",
+        "executive_appointment",
+        "guidance_withdrawal"
+      ],
+      "labels": null,
+      "human_reviewed": false,
+      "reviewer": null,
+      "observed_at": "2026-12-07 05:38:34.546520+00:00"
+    },
+    {
+      "symbol": "NVDA",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/nvda-20260902.htm",
+      "source_sha256": "2b6015b293e25cfdb1349e2033ab7d1178bd6e18983984a8fa11608e5346d0f8",
+      "predicted_labels": [
+        "acquisition"
+      ],
+      "labels": null,
+      "human_reviewed": false,
+      "reviewer": null,
+      "observed_at": "2026-12-07 05:38:35.970857+00:00"
+    }
+  ],
+  "classification_evaluation": {
+    "available": false,
+    "reviewed_documents": 0,
+    "minimum": 30,
+    "accuracy": null,
+    "reason": "Independent human ground truth insufficient; source candidates are not labels"
+  },
+  "limitations": [
+    "Official source wording does not make rules independently verified narrative meaning",
+    "Acquisition agreements distinguished from closed acquisitions; lawsuits are allegations, not findings of guilt",
+    "No earnings surprise without timestamped pre-announcement consensus",
+    "No severity or causal return claims",
+    "Small convenience review packet; independent human labels remain required"
+  ]
+}

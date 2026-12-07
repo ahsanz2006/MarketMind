@@ -1,0 +1,31 @@
+{
+  "batch_id": "cde7b360-9bbb-4031-99be-ae59bd73d793",
+  "records": 100,
+  "available": 100,
+  "unavailable": 0,
+  "failed": 0,
+  "duplicate": false,
+  "approved": false,
+  "replica_snapshot": "a9f5263098d8456ca1e27f6423c7b13f",
+  "settlement": {
+    "settled_new_vintages": 0,
+    "incomplete_outcomes": 0
+  },
+  "monitoring": {
+    "data": [],
+    "record_status_counts": {
+      "available": 100
+    },
+    "input_drift_flags": {
+      "outside_training_five_sd": 155,
+      "novel_missing_input": 100
+    },
+    "pending_policy_approval": true,
+    "rolling_limit": 5000,
+    "matured_cohorts": 0,
+    "limitation": "Descriptive overlapping cohorts; no independent-sample inference or automatic approval",
+    "unavailable_reason": "No matured prospective outcomes yet"
+  },
+  "forecast_snapshot": "df95a89555b143d18c0af5957b1530bb",
+  "initial_replica_snapshot": "56bf25efa7d1445ea7bbf71ad14c29be"
+}

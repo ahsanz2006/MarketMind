@@ -59,6 +59,26 @@ def selected(value: str) -> list[str]:
     return symbols
 
 
+@app.command("shadow-research")
+def shadow_research() -> None:
+    from equity.jobs.shadow import shadow_tick
+
+    settings = get_settings()
+    engine = make_engine(settings.database_url.get_secret_value())
+    try:
+        factory = sessions_for(engine)
+        output(
+            run_job(
+                "prospective_shadow",
+                lambda: shadow_tick(settings, factory),
+                factory,
+                settings.state_dir,
+            )
+        )
+    finally:
+        engine.dispose()
+
+
 @app.command("backup-database")
 def backup_database(
     container: str,

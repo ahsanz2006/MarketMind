@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-12-07 05:51:38.696670+00:00",
+  "checks": [
+    {
+      "path": "/v1/statements/reconciled",
+      "status": 200,
+      "rows": 50
+    },
+    {
+      "path": "/v1/valuations",
+      "status": 200,
+      "rows": 50
+    },
+    {
+      "path": "/v1/forecasts/research",
+      "status": 200,
+      "rows": 50
+    },
+    {
+      "path": "/v1/events/narratives",
+      "status": 200,
+      "rows": 8
+    },
+    {
+      "path": "/v1/research/shadow/predictions",
+      "status": 200,
+      "rows": 50
+    },
+    {
+      "path": "/v1/research/shadow/metrics",
+      "status": 200,
+      "rows": 0
+    },
+    {
+      "path": "/v1/research/models/performance",
+      "status": 200,
+      "rows": 17
+    },
+    {
+      "path": "/v1/data/freshness",
+      "status": 200,
+      "rows": 7
+    },
+    {
+      "path": "/v1/portfolios/page",
+      "status": 200,
+      "rows": 0
+    },
+    {
+      "path": "/v1/watchlists/page",
+      "status": 200,
+      "rows": 0
+    },
+    {
+      "path": "/v1/alerts/page",
+      "status": 200,
+      "rows": 0
+    }
+  ],
+  "scope": "Local authenticated read-only live-source snapshots and persistent prospective database; no investment approval"
+}

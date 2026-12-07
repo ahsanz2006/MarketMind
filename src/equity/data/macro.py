@@ -69,7 +69,13 @@ def macro_timeline(vintages: pl.DataFrame) -> pl.DataFrame:
                 known[observation["period"]] = observation["value"]
             latest = max(known)
             value = known[latest]
-            previous = [day for day in known if 350 <= (latest - day).days <= 380]
+            # Exact calendar-year counterpart; adjacent days are not annual denominators.
+            prior_day = (
+                latest.replace(year=latest.year - 1, day=min(latest.day, 28))
+                if latest.month == 2 and latest.day == 29
+                else latest.replace(year=latest.year - 1)
+            )
+            previous = [prior_day] if prior_day in known else []
             yoy = (
                 value / known[previous[0]] - 1
                 if len(previous) == 1 and value is not None and known[previous[0]] not in (None, 0)

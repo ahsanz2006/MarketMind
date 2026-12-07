@@ -114,6 +114,10 @@ def schedule_tick(
                 2592000,
                 lambda: retrain_candidate_development(settings),
             )
+        if (settings.state_dir / "candidate-selection-v3.json").exists():
+            from equity.jobs.shadow import shadow_tick
+
+            tasks["prospective_shadow"] = (3600, lambda: shadow_tick(settings, factory))
     results: dict[str, Any] = {}
     with FileLock(str(settings.state_dir / "scheduler.lock"), timeout=0):
         state = json.loads(path.read_text()) if path.exists() else {}

@@ -18,15 +18,22 @@ from sqlalchemy.orm import Session
 
 from equity.api.intelligence_schemas import (
     CorporateEventOut,
+    DatabasePage,
     FinancialForecastOut,
     FinancialIndicatorsOut,
+    ForecastAvailabilityOut,
     MacroOut,
+    ModelPerformanceOut,
+    NarrativeEventOut,
     NewsIntelligenceOut,
     ProfileOut,
     ReturnForecastOut,
+    ShadowOut,
+    ShadowWrite,
     SnapshotPage,
     SnapshotQuery,
     StatementOut,
+    ValuationMetricOut,
 )
 from equity.api.schemas import (
     AlertOut,
@@ -143,6 +150,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def db():  # type: ignore[no-untyped-def]
         with factory() as session:
             yield session
+
+    from equity.api.pagination import install_pagination
+
+    install_pagination(api, authorize, db)
 
     Auth = Annotated[str, Depends(authorize)]
     DB = Annotated[Session, Depends(db)]
@@ -358,6 +369,194 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def return_forecasts(_: Auth, query: Annotated[SnapshotQuery, Query()]) -> dict[str, Any]:
         return intelligence_page("return_forecasts", query)
 
+    @api.get("/v1/statements/reconciled", response_model=SnapshotPage[StatementOut])
+    def statements_reconciled(_: Auth, query: Annotated[SnapshotQuery, Query()]) -> dict[str, Any]:
+        return intelligence_page("statements_v3", query)
+
+    @api.get("/v1/valuations", response_model=SnapshotPage[ValuationMetricOut])
+    def valuation_metrics(_: Auth, query: Annotated[SnapshotQuery, Query()]) -> dict[str, Any]:
+        return intelligence_page("valuations", query)
+
+    @api.get("/v1/forecasts/research", response_model=SnapshotPage[ForecastAvailabilityOut])
+    def research_forecasts(_: Auth, query: Annotated[SnapshotQuery, Query()]) -> dict[str, Any]:
+        return intelligence_page("research_forecasts", query)
+
+    @api.get("/v1/research/shadow/predictions", response_model=DatabasePage[ShadowOut])
+    def shadow_predictions(
+        _: Auth,
+        session: DB,
+        symbol: str | None = None,
+        horizon: int | None = Query(default=None, ge=1, le=252),
+        status: str | None = None,
+        limit: int = Query(default=50, ge=1, le=200),
+        offset: int = Query(default=0, ge=0, le=500000),
+        as_of: AwareDatetime | None = None,
+    ) -> dict[str, Any]:
+        from equity.services.db import ShadowPrediction
+
+        cutoff = as_of or datetime.now(UTC)
+        if cutoff > datetime.now(UTC):
+            raise EquityError("invalid_cutoff", "Non-future cutoff required")
+        query = select(ShadowPrediction).where(ShadowPrediction.generated_at <= cutoff)
+        if symbol:
+            validate_symbol(symbol)
+            query = query.where(ShadowPrediction.symbol == symbol)
+        if horizon:
+            query = query.where(ShadowPrediction.horizon == horizon)
+        if status:
+            if status not in ("available", "unavailable", "failed"):
+                raise EquityError("invalid_status", "Unsupported forecast status")
+            query = query.where(ShadowPrediction.status == status)
+        rows = list(
+            session.scalars(
+                query.order_by(ShadowPrediction.generated_at.desc(), ShadowPrediction.id)
+                .offset(offset)
+                .limit(limit + 1)
+            )
+        )
+        return {
+            "data": [
+                dict(
+                    id=p.id,
+                    batch_id=p.batch_id,
+                    symbol=p.symbol,
+                    horizon=p.horizon,
+                    generated_at=p.generated_at.astimezone(UTC),
+                    entry_session=p.entry_session,
+                    exit_session=p.exit_session,
+                    status=p.status,
+                    record=p.record,
+                )
+                for p in rows[:limit]
+            ],
+            "as_of": cutoff,
+            "next_offset": offset + limit if len(rows) > limit else None,
+        }
+
+    @api.get("/v1/research/shadow/metrics")
+    def shadow_metrics(
+        _: Auth, session: DB, limit: int = Query(default=5000, ge=1, le=10000)
+    ) -> dict[str, Any]:
+        from equity.services.shadow import rolling_metrics
+
+        return rolling_metrics(session, limit)
+
+    @api.post("/v1/admin/research/shadow/record")
+    def shadow_record(payload: ShadowWrite, _: Admin, session: DB) -> dict[str, Any]:
+        import json
+
+        from equity.services.shadow import record_batch
+
+        path = config.state_dir / "candidate-selection-v3.json"
+        if not path.exists():
+            raise EquityError(
+                "shadow_configuration_unavailable", "Trusted candidate selection not installed", 503
+            )
+        with session.begin():
+            result = record_batch(session, config, json.loads(path.read_text()), payload.batch_id)
+        result["export_status"] = "worker_or_cli_replication_required"
+        return result
+
+    @api.post("/v1/admin/research/shadow/settle")
+    def shadow_settle(_: Admin, session: DB) -> dict[str, int]:
+        from equity.services.shadow import settle
+
+        with session.begin():
+            return settle(session, config)
+
+    @api.get("/v1/events/narratives", response_model=SnapshotPage[NarrativeEventOut])
+    def narrative_candidates(_: Auth, query: Annotated[SnapshotQuery, Query()]) -> dict[str, Any]:
+        return intelligence_page("narrative_events", query)
+
+    @api.get("/v1/research/models/performance", response_model=DatabasePage[ModelPerformanceOut])
+    def model_performance(
+        _: Auth,
+        family: str = Query(default="v3", pattern="^(v3|legacy|v2_final)$"),
+        limit: int = Query(default=50, ge=1, le=200),
+        offset: int = Query(default=0, ge=0, le=50000),
+        horizon: int | None = Query(default=None, ge=1, le=252),
+        as_of: AwareDatetime | None = None,
+    ) -> dict[str, Any]:
+        import json
+
+        root = (
+            config.data_dir
+            / {"v3": "research_models/v3", "legacy": "models", "v2_final": "research_models/final"}[
+                family
+            ]
+        )
+        cutoff = as_of or datetime.now(UTC)
+        if cutoff > datetime.now(UTC):
+            raise EquityError("invalid_cutoff", "Non-future cutoff required")
+        rows = []
+        paths = sorted(root.glob("*/manifest.json"))
+        if len(paths) > 50000:
+            raise EquityError(
+                "model_registry_limit", "Registry exceeds bounded manifest budget", 503
+            )
+        for path in paths:
+            if path.stat().st_mtime > cutoff.timestamp():
+                continue
+            value = json.loads(path.read_text())
+            if horizon is not None and value.get("horizon_sessions") != horizon:
+                continue
+            rows.append(
+                dict(
+                    model_id=value["model_id"],
+                    family=family,
+                    task=value.get("task", "stock_return"),
+                    horizon_sessions=value.get("horizon_sessions"),
+                    approved=False,
+                    validation_status="development_only"
+                    if family == "v3"
+                    else "unapproved_research",
+                    features=value.get("features", []),
+                    metrics=value.get("metrics", {}),
+                    source_versions=value.get("lineage", {"snapshot": value.get("snapshot")}),
+                )
+            )
+        return {
+            "data": rows[offset : offset + limit],
+            "as_of": cutoff,
+            "next_offset": offset + limit if len(rows) > offset + limit else None,
+        }
+
+    @api.get("/v1/data/freshness", response_model=Page)
+    def data_freshness(_: Auth) -> Page:
+        import json
+
+        from equity.data.storage import SnapshotStore
+
+        store = SnapshotStore(config.data_dir / "curated")
+        rows = []
+        for dataset in [
+            "bars",
+            "statements_v3",
+            "financial_indicators_v3",
+            "macro",
+            "valuations",
+            "narrative_events",
+            "research_forecasts",
+        ]:
+            try:
+                source = store.current(dataset, verify=True)
+                manifest = json.loads((source / "manifest.json").read_text())
+                rows.append(
+                    dict(
+                        dataset=dataset,
+                        status="available",
+                        snapshot_id=source.name,
+                        created_at=manifest["created_at"],
+                        interpretation="Snapshot creation age; domain availability clocks and source periods remain authoritative",
+                    )
+                )
+            except EquityError as exc:
+                rows.append(dict(dataset=dataset, status="unavailable", reason=exc.code))
+        return Page(
+            data=rows,
+            coverage="Current immutable snapshot lineage; availability does not approve forecasts or establish historical observed vintages",
+        )
+
     @api.get("/v1/profiles", response_model=SnapshotPage[ProfileOut])
     def company_profiles(_: Auth, query: Annotated[SnapshotQuery, Query()]) -> dict[str, Any]:
         return intelligence_page("company_profiles", query)
@@ -516,6 +715,94 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             row, duplicate = append_transaction(session, portfolio_id, owner, payload)
             result = TransactionReceipt(id=row.id, sequence=row.sequence, duplicate=duplicate)
         return result
+
+    @api.get(
+        "/v1/portfolios/{portfolio_id}/transactions/page",
+        response_model=DatabasePage[TransactionOut],
+    )
+    def transaction_page(
+        portfolio_id: str,
+        owner: Auth,
+        session: DB,
+        limit: int = Query(default=50, ge=1, le=200),
+        offset: int = Query(default=0, ge=0, le=500000),
+        sequence_watermark: int | None = Query(default=None, ge=0, le=9223372036854775807),
+        start: AwareDatetime | None = None,
+        end: AwareDatetime | None = None,
+        direction: str = Query(default="asc", pattern="^(asc|desc)$"),
+    ) -> dict[str, Any]:
+        from sqlalchemy import func
+
+        from equity.services.db import LedgerRow
+
+        owned_portfolio(session, portfolio_id, owner)
+        maximum = (
+            session.scalar(
+                select(func.max(LedgerRow.sequence)).where(LedgerRow.portfolio_id == portfolio_id)
+            )
+            or 0
+        )
+        watermark = min(sequence_watermark, maximum) if sequence_watermark is not None else maximum
+        query = select(LedgerRow).where(
+            LedgerRow.portfolio_id == portfolio_id, LedgerRow.sequence <= watermark
+        )
+        if start and end and start > end:
+            raise EquityError("invalid_range", "Start must precede end")
+        if start:
+            query = query.where(LedgerRow.occurred_at >= start)
+        if end:
+            query = query.where(LedgerRow.occurred_at <= end)
+        order = [LedgerRow.occurred_at, LedgerRow.sequence, LedgerRow.id]
+        rows = list(
+            session.scalars(
+                query.order_by(
+                    *[column.desc() if direction == "desc" else column for column in order]
+                )
+                .offset(offset)
+                .limit(limit + 1)
+            )
+        )
+        return {
+            "data": [
+                TransactionOut.model_validate(
+                    {**from_row(row).model_dump(), "sequence": row.sequence}
+                )
+                for row in rows[:limit]
+            ],
+            "as_of": datetime.now(UTC),
+            "next_offset": offset + limit if len(rows) > limit else None,
+            "sequence_watermark": watermark,
+        }
+
+    @api.get("/v1/alerts/page", response_model=DatabasePage[AlertOut])
+    def alert_page(
+        owner: Auth,
+        session: DB,
+        limit: int = Query(default=50, ge=1, le=200),
+        offset: int = Query(default=0, ge=0, le=500000),
+        as_of: AwareDatetime | None = None,
+        symbol: str | None = None,
+        severity: str | None = Query(default=None, max_length=16),
+    ) -> dict[str, Any]:
+        cutoff = as_of or datetime.now(UTC)
+        if cutoff > datetime.now(UTC):
+            raise EquityError("invalid_cutoff", "Non-future cutoff required")
+        query = select(Alert).where(Alert.owner_id == owner, Alert.created_at <= cutoff)
+        if symbol:
+            validate_symbol(symbol)
+            query = query.where(Alert.symbol == symbol)
+        if severity:
+            query = query.where(Alert.severity == severity)
+        rows = list(
+            session.scalars(
+                query.order_by(Alert.created_at.desc(), Alert.id).offset(offset).limit(limit + 1)
+            )
+        )
+        return {
+            "data": [AlertOut.model_validate(row) for row in rows[:limit]],
+            "as_of": cutoff,
+            "next_offset": offset + limit if len(rows) > limit else None,
+        }
 
     @api.get("/v1/portfolios/{portfolio_id}/transactions", response_model=list[TransactionOut])
     def get_tx(portfolio_id: str, owner: Auth, session: DB) -> list[TransactionOut]:

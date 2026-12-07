@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "raw_file": "Data/raw/api/yahoo_info/3fb72255170a46449a48b50f6c6a43b3.json",
+  "fields": {
+    "currency": "USD",
+    "financialCurrency": "USD",
+    "enterpriseValue": 5064002895872,
+    "enterpriseToEbitda": 29.53,
+    "trailingPE": 38.51559,
+    "forwardPE": 32.713406
+  }
+}

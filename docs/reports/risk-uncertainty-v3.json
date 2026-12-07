@@ -1,0 +1,102 @@
+{
+  "development_only": true,
+  "horizons": {
+    "90": {
+      "future_return": {
+        "paired_mae_delta": 0.01462592255648833,
+        "date_block_95_interval": [
+          0.00158774190133889,
+          0.02840916522699776
+        ],
+        "block_sessions": 90,
+        "dates": 915,
+        "baseline": "fixed_training_mean"
+      },
+      "realized_volatility": {
+        "paired_mae_delta": -0.02635557341447133,
+        "date_block_95_interval": [
+          -0.05543051730525792,
+          -0.005647608139455689
+        ],
+        "block_sessions": 90,
+        "dates": 915,
+        "baseline": "trailing_21_session_volatility"
+      },
+      "forward_drawdown": {
+        "paired_mae_delta": -0.0019521431811932869,
+        "date_block_95_interval": [
+          -0.009798718942470495,
+          0.0025927206413130397
+        ],
+        "block_sessions": 90,
+        "dates": 915,
+        "baseline": "fixed_training_mean"
+      }
+    },
+    "180": {
+      "future_return": {
+        "paired_mae_delta": 0.019121091818358308,
+        "date_block_95_interval": [
+          -0.003551570052152494,
+          0.04738629194268849
+        ],
+        "block_sessions": 180,
+        "dates": 825,
+        "baseline": "fixed_training_mean"
+      },
+      "realized_volatility": {
+        "paired_mae_delta": -0.032295638819094544,
+        "date_block_95_interval": [
+          -0.05481123875980703,
+          -0.004757684557388749
+        ],
+        "block_sessions": 180,
+        "dates": 825,
+        "baseline": "trailing_21_session_volatility"
+      },
+      "forward_drawdown": {
+        "paired_mae_delta": -0.003499278123313633,
+        "date_block_95_interval": [
+          -0.021075298809081863,
+          0.005495298026055365
+        ],
+        "block_sessions": 180,
+        "dates": 825,
+        "baseline": "fixed_training_mean"
+      }
+    },
+    "252": {
+      "future_return": {
+        "paired_mae_delta": 0.012566198615421098,
+        "date_block_95_interval": [
+          -0.019282785144179613,
+          0.03402825084983029
+        ],
+        "block_sessions": 252,
+        "dates": 753,
+        "baseline": "fixed_training_mean"
+      },
+      "realized_volatility": {
+        "paired_mae_delta": -0.039407721718796,
+        "date_block_95_interval": [
+          -0.06372340309835066,
+          -0.010850633351175552
+        ],
+        "block_sessions": 252,
+        "dates": 753,
+        "baseline": "trailing_21_session_volatility"
+      },
+      "forward_drawdown": {
+        "paired_mae_delta": -0.004365480769459622,
+        "date_block_95_interval": [
+          -0.030313256351742205,
+          0.00607671597975338
+        ],
+        "block_sessions": 252,
+        "dates": 753,
+        "baseline": "fixed_training_mean"
+      }
+    }
+  },
+  "interpretation": "Negative favors candidate; few independent long-horizon blocks, selection and regime limits remain; no automatic approval"
+}

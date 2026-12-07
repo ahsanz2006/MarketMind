@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 from datetime import date, datetime
+from typing import Any, Literal
 
 from pydantic import AwareDatetime, BaseModel, Field
 
@@ -9,6 +12,15 @@ class SnapshotQuery(BaseModel):
     offset: int = Field(default=0, ge=0, le=500000)
     limit: int = Field(default=50, ge=1, le=200)
     snapshot_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
+    horizon_sessions: int | None = Field(default=None, ge=1, le=252)
+    metric: str | None = Field(default=None, max_length=100)
+    series: str | None = Field(default=None, max_length=32)
+    event_type: str | None = Field(default=None, max_length=100)
+    status: str | None = Field(default=None, max_length=32)
+    start: date | None = None
+    end: date | None = None
+    sort_by: str | None = Field(default=None, max_length=50)
+    direction: Literal["asc", "desc"] = "desc"
 
 
 class SnapshotPage[T](BaseModel):
@@ -17,6 +29,8 @@ class SnapshotPage[T](BaseModel):
     as_of: AwareDatetime
     next_offset: int | None
     coverage: str
+    freshness: FreshnessOut | None = None
+    availability: str = "available"
 
 
 class StatementOut(BaseModel):
@@ -165,3 +179,115 @@ class ProfileOut(BaseModel):
     observed_at: datetime
     source: str
     historical_classification: bool
+
+
+class ValuationMetricOut(BaseModel):
+    symbol: str
+    metric: str
+    value: str | None
+    unit: str
+    status: str
+    reason: str
+    available_at: AwareDatetime
+    observed_at: AwareDatetime
+    source: str
+    source_field: str | None
+    source_sha256: str
+    bank_policy: bool
+    historical_point_in_time: bool
+    approved: bool
+
+
+class FreshnessOut(BaseModel):
+    source_created_at: AwareDatetime
+    newest_known_available_at: AwareDatetime | None
+    source_age_seconds: float
+    interpretation: str = "Source age is not a universal economic-data expiry threshold"
+
+
+class ForecastAvailabilityOut(BaseModel):
+    symbol: str
+    horizon_sessions: int
+    status: Literal["available", "unavailable", "failed"]
+    available_at: AwareDatetime
+    generated_at: AwareDatetime
+    model_id: str
+    feature_snapshot: str
+    artifact_sha256: str
+    input_coverage: str
+    missing_inputs: list[str]
+    reason: str
+    approved: Literal[False]
+    action: Literal["WAIT"]
+    entry_session: date | None = None
+    exit_session: date | None = None
+    expected_return: float | None = None
+    expected_excess_return: float | None = None
+    probability_positive: float | None = None
+    probability_outperform: float | None = None
+    probability_downside: float | None = None
+    expected_volatility: float | None = None
+    expected_drawdown: float | None = None
+    lower_return: float | None = None
+    upper_return: float | None = None
+    lower_volatility: float | None = None
+    upper_volatility: float | None = None
+    lower_drawdown: float | None = None
+    upper_drawdown: float | None = None
+    drift_flags: list[dict[str, str]] = []
+
+
+class DatabasePage[T](BaseModel):
+    data: list[T]
+    as_of: AwareDatetime
+    next_offset: int | None
+    sequence_watermark: int | None = None
+
+
+class ShadowOut(BaseModel):
+    id: str
+    batch_id: str
+    symbol: str
+    horizon: int
+    generated_at: AwareDatetime
+    entry_session: date | None
+    exit_session: date | None
+    status: Literal["available", "unavailable", "failed"]
+    record: dict[str, Any]
+
+
+class ShadowWrite(BaseModel):
+    batch_id: str = Field(
+        pattern=r"^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+    )
+
+
+class NarrativeEventOut(BaseModel):
+    candidate_id: str
+    symbol: str
+    event_type: str
+    stage: str
+    source_url: str
+    source_sha256: str
+    evidence_start: int
+    evidence_end: int
+    evidence_excerpt: str
+    uncertain_language: bool
+    verification: str
+    narrative_human_reviewed: bool
+    severity: float | None
+    model_version: str
+    available_at: AwareDatetime
+    observed_at: AwareDatetime
+
+
+class ModelPerformanceOut(BaseModel):
+    model_id: str
+    family: str
+    task: str | None
+    horizon_sessions: int | None
+    approved: bool
+    validation_status: str
+    features: list[str]
+    metrics: dict[str, Any]
+    source_versions: dict[str, Any]

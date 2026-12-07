@@ -17,6 +17,12 @@ def monitor(settings: Settings, factory: sessionmaker[Session]) -> dict[str, Any
     research = ResearchService(settings)
     now = datetime.now(UTC)
     created = 0
+    from equity.core.errors import EquityError
+
+    try:
+        current_signals = research.signals()
+    except EquityError:
+        current_signals = None
     with factory.begin() as session:
         query = select(Portfolio)
         if settings.auth_mode == "local":
@@ -27,6 +33,17 @@ def monitor(settings: Settings, factory: sessionmaker[Session]) -> dict[str, Any
             symbols = [h.symbol for h in replay(ledger, {}).holdings]
             _, marks, stale = research.marks(symbols)
             value = replay(ledger, marks)
+            if current_signals is not None:
+                from equity.services.signal_transitions import signal_transitions
+
+                created += signal_transitions(
+                    session,
+                    portfolio.id,
+                    portfolio.owner_id,
+                    symbols,
+                    current_signals["data"],
+                    current_signals["feature_snapshot"],
+                )
             from equity.services.holding_intelligence import holding_evidence
 
             intelligence = holding_evidence(settings, symbols, now)

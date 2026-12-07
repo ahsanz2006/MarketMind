@@ -1,0 +1,416 @@
+{
+  "7": {
+    "source": "67da4e2a5f2a47a1874983473af0fe67",
+    "latest_session": "2026-12-04",
+    "rows": 20,
+    "missing_by_symbol": [
+      {
+        "symbol": "AAPL",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "AMZN",
+        "missing": [
+          "liabilities_assets",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "COST",
+        "missing": [
+          "revenue_yoy",
+          "net_income_yoy",
+          "eps_yoy",
+          "profit_margin",
+          "liabilities_assets",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "CSCO",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "CVX",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "GOOGL",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "HD",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "IBM",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "JNJ",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "JPM",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "KO",
+        "missing": [
+          "liabilities_assets",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "META",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "MSFT",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "NVDA",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "PEP",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "PG",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "UNH",
+        "missing": [
+          "revenue_yoy",
+          "profit_margin",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "V",
+        "missing": [
+          "eps_yoy",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "WMT",
+        "missing": [
+          "liabilities_assets",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "XOM",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      }
+    ]
+  },
+  "30": {
+    "source": "edc42f6b54714e78adb7d2db60b5ed4e",
+    "latest_session": "2026-12-04",
+    "rows": 20,
+    "missing_by_symbol": [
+      {
+        "symbol": "AAPL",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "AMZN",
+        "missing": [
+          "liabilities_assets",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "COST",
+        "missing": [
+          "revenue_yoy",
+          "net_income_yoy",
+          "eps_yoy",
+          "profit_margin",
+          "liabilities_assets",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "CSCO",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "CVX",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "GOOGL",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "HD",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "IBM",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "JNJ",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "JPM",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "KO",
+        "missing": [
+          "liabilities_assets",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "META",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "MSFT",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "NVDA",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "PEP",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "PG",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "UNH",
+        "missing": [
+          "revenue_yoy",
+          "profit_margin",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "V",
+        "missing": [
+          "eps_yoy",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "WMT",
+        "missing": [
+          "liabilities_assets",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "XOM",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      }
+    ]
+  },
+  "90": {
+    "source": "cc70b2e8ec3144f1b95132ff3afade52",
+    "latest_session": "2026-12-04",
+    "rows": 20,
+    "missing_by_symbol": [
+      {
+        "symbol": "AAPL",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "AMZN",
+        "missing": [
+          "liabilities_assets",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "COST",
+        "missing": [
+          "revenue_yoy",
+          "net_income_yoy",
+          "eps_yoy",
+          "profit_margin",
+          "liabilities_assets",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "CSCO",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "CVX",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "GOOGL",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "HD",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "IBM",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "JNJ",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "JPM",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "KO",
+        "missing": [
+          "liabilities_assets",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "META",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "MSFT",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "NVDA",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "PEP",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "PG",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "UNH",
+        "missing": [
+          "revenue_yoy",
+          "profit_margin",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "V",
+        "missing": [
+          "eps_yoy",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "WMT",
+        "missing": [
+          "liabilities_assets",
+          "macro_CPIAUCSL_yoy"
+        ]
+      },
+      {
+        "symbol": "XOM",
+        "missing": [
+          "macro_CPIAUCSL_yoy"
+        ]
+      }
+    ]
+  }
+}

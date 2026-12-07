@@ -1,0 +1,191 @@
+{
+  "source_snapshot": "e6181760cd6d47518d8296ef51f7ec6d",
+  "snapshot": "f62286d583a34361b3fdc6d6a53bd232",
+  "enterprise_value": [
+    {
+      "symbol": "AAPL",
+      "status": "provider_reported",
+      "raw_sha256": "9a90e11136acd83f4d8ee29e49a7ca4a65b2ccb7cd9b3a36c30bd3b75a2cba41"
+    },
+    {
+      "symbol": "AMZN",
+      "status": "provider_reported",
+      "raw_sha256": "c78e6d4e88fb54a878ddf26730179b400cfbc037d23feec7c54720be0bd7bb41"
+    },
+    {
+      "symbol": "COST",
+      "status": "provider_reported",
+      "raw_sha256": "c731359ebd247e7c336568dd804c47a125b9be6221585a08916e32c59114037a"
+    },
+    {
+      "symbol": "CSCO",
+      "status": "provider_reported",
+      "raw_sha256": "4efbe104b89acb275b653e2c3b4ad3d18b7003839dc520e21469dd6df314719f"
+    },
+    {
+      "symbol": "CVX",
+      "status": "provider_reported",
+      "raw_sha256": "14b6d918c544d0e1168230bfcd3f2722dc714c6d19a7b3fdd24c57e438676595"
+    },
+    {
+      "symbol": "GOOGL",
+      "status": "provider_reported",
+      "raw_sha256": "4245b10fd7d9acd5c7aacde5bb4a81891e91bdf7ed10f5e932a7394a2416e520"
+    },
+    {
+      "symbol": "HD",
+      "status": "provider_reported",
+      "raw_sha256": "f8d36a47d5a74e58ed382eeacfbb349c2023c6a221200b86ac19180444c9d346"
+    },
+    {
+      "symbol": "IBM",
+      "status": "provider_reported",
+      "raw_sha256": "3de7b080006ae8b7d7cf600fb0af223a863f0a103ba5f6e612c28a5910b0c7f4"
+    },
+    {
+      "symbol": "JNJ",
+      "status": "provider_reported",
+      "raw_sha256": "1971a0858adadb049e447673c76b61b1020c8cca79c09f34d1ecb89a4c0e6419"
+    },
+    {
+      "symbol": "JPM",
+      "status": "not_applicable_financial_institution"
+    },
+    {
+      "symbol": "KO",
+      "status": "provider_reported",
+      "raw_sha256": "a9437803063a5276e95150f79defe96dec8c825c354804ec92c244150e44cf32"
+    },
+    {
+      "symbol": "META",
+      "status": "provider_reported",
+      "raw_sha256": "8bd1c16643aedfa75005f0a10008335e42ae271716705b2eeaddc64769c930ae"
+    },
+    {
+      "symbol": "MSFT",
+      "status": "provider_reported",
+      "raw_sha256": "9aba3328bd3527c86fa530141c3f9d29fe0db510783cee20dae1397dc8ac7d6e"
+    },
+    {
+      "symbol": "NVDA",
+      "status": "provider_reported",
+      "raw_sha256": "cd4760fa8a9c5775274ca7a33d0755ad6c3bb03420420d36b8745818ed233c2e"
+    },
+    {
+      "symbol": "PEP",
+      "status": "provider_reported",
+      "raw_sha256": "9eebb43ee2d1f5407f7ab0fd484447de4d439b797dc9653b6940f726b002e11a"
+    },
+    {
+      "symbol": "PG",
+      "status": "provider_reported",
+      "raw_sha256": "9ca90b8d21988f265c6bca1e97d503cee2dca984d2de69966b056c19b8cd12f7"
+    },
+    {
+      "symbol": "UNH",
+      "status": "not_applicable_financial_institution"
+    },
+    {
+      "symbol": "V",
+      "status": "provider_reported",
+      "raw_sha256": "684fd4be9a1154e99f909e4223723d66dd6e869de20347e7a717fe9c62b91a58"
+    },
+    {
+      "symbol": "WMT",
+      "status": "provider_reported",
+      "raw_sha256": "c9d4eb151dd334fdad43281592b65d62a08552f45943e1a22f7525f8d39d25de"
+    },
+    {
+      "symbol": "XOM",
+      "status": "provider_reported",
+      "raw_sha256": "8d7dcf0f566cfeea3b97c5b8b669796b45d567e59d9b56d89fb5a7482a2baa5a"
+    }
+  ],
+  "coverage": [
+    {
+      "metric": "current_ratio",
+      "status": "unavailable",
+      "len": 2
+    },
+    {
+      "metric": "forward_pe",
+      "status": "unavailable",
+      "len": 20
+    },
+    {
+      "metric": "ev_ebitda_ttm",
+      "status": "provider_reported",
+      "len": 18
+    },
+    {
+      "metric": "free_cash_flow_yield_ttm",
+      "status": "derived_from_provider",
+      "len": 18
+    },
+    {
+      "metric": "debt_equity",
+      "status": "unavailable",
+      "len": 2
+    },
+    {
+      "metric": "debt_equity",
+      "status": "provider_reported",
+      "len": 18
+    },
+    {
+      "metric": "dividend_yield_ttm",
+      "status": "unavailable",
+      "len": 1
+    },
+    {
+      "metric": "price_sales_ttm",
+      "status": "provider_reported",
+      "len": 20
+    },
+    {
+      "metric": "pe_ttm",
+      "status": "provider_reported",
+      "len": 20
+    },
+    {
+      "metric": "free_cash_flow_yield_ttm",
+      "status": "unavailable",
+      "len": 2
+    },
+    {
+      "metric": "current_ratio",
+      "status": "provider_reported",
+      "len": 18
+    },
+    {
+      "metric": "enterprise_value",
+      "status": "unavailable",
+      "len": 2
+    },
+    {
+      "metric": "enterprise_value",
+      "status": "provider_reported",
+      "len": 18
+    },
+    {
+      "metric": "dividend_yield_ttm",
+      "status": "provider_reported",
+      "len": 19
+    },
+    {
+      "metric": "ev_ebitda_ttm",
+      "status": "unavailable",
+      "len": 2
+    },
+    {
+      "metric": "historical_valuation_percentile",
+      "status": "unavailable",
+      "len": 20
+    },
+    {
+      "metric": "price_book",
+      "status": "provider_reported",
+      "len": 20
+    }
+  ]
+}

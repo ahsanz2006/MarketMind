@@ -56,7 +56,11 @@ def normalize_facts(
     accepted = accepted or {}
     records = []
     for metric, tags in TAGS.items():
-        if metric == "revenue" and bank:
+        if (
+            metric == "revenue"
+            and bank
+            and "RevenuesNetOfInterestExpense" in payload.get("facts", {}).get("us-gaap", {})
+        ):
             tags = ["RevenuesNetOfInterestExpense"]
         unit = "USD/shares" if metric == "eps" else "USD"
         for priority, tag in enumerate(tags):

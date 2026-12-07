@@ -80,7 +80,7 @@ def pg(postgres_url: str) -> Iterator[Engine]:
     with engine.begin() as conn:
         conn.execute(
             text(
-                "TRUNCATE refresh_credentials, login_sessions, accounts, rate_buckets, valuation_snapshots, watchlists, ledger, alerts, job_runs, portfolios"
+                "TRUNCATE shadow_settlements, shadow_predictions, portfolio_signal_states, refresh_credentials, login_sessions, accounts, rate_buckets, valuation_snapshots, watchlists, ledger, alerts, job_runs, portfolios"
             )
         )
     yield engine

@@ -1,0 +1,19 @@
+{
+  "version": "research-v3",
+  "scope": "Development-only feasibility, new prospective shadow; frozen v2 final files remain untouched",
+  "training_before": "2018-01-01",
+  "calibration": ["2018-01-01", "2020-01-01"],
+  "development": ["2020-01-01", "2024-01-01"],
+  "label_end_before": "2024-01-01",
+  "embargo_sessions": 5,
+  "horizons": [7, 30, 90, 180, 252],
+  "arms": ["technical", "fundamentals", "macro", "filing_events", "combined"],
+  "valuation_arm": "Unavailable for historical comparison: current provider ratios are observed now, historical comparable point-in-time price/share/earnings basis unverified",
+  "estimator": "HistGradientBoosting, max_iter=80,max_leaf_nodes=15,learning_rate=.06,l2_regularization=2,seed=42",
+  "missing_policy": "Technical inputs required; native missing-value routing for explicitly optional financial/macro inputs. No observation imputation; separate candidate identity from strict v2 model",
+  "risk_targets": ["annualized_realized_volatility_from_next_open_held_interval", "minimum_forward_adjusted_low_return_below_minus_8_percent", "maximum_forward_open_path_drawdown"],
+  "baselines": ["train_mean_return", "train_class_prior", "momentum_sign", "trailing_21_session_volatility", "train_mean_volatility", "train_mean_drawdown"],
+  "selection": "No final-based tuning; fixed combined candidate for prospective recording regardless of development results",
+  "prospective": "Predictions issued after protocol/model freeze; next XNYS open strictly after issuance; complete h-session outcomes only, immutable per-source settlements",
+  "automatic_approval": false
+}

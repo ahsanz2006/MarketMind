@@ -154,7 +154,11 @@ def normalize_statements(
     by_accession = {row["accessionNumber"]: row for row in filings}
     records = []
     for metric, (kind, concepts) in CONCEPTS.items():
-        if metric == "revenue" and bank:
+        if (
+            metric == "revenue"
+            and bank
+            and "RevenuesNetOfInterestExpense" in payload.get("facts", {}).get("us-gaap", {})
+        ):
             concepts = ["RevenuesNetOfInterestExpense"]
         required_unit = "USD/shares" if kind == "eps" else "shares" if kind == "shares" else "USD"
         for priority, concept in enumerate(concepts):

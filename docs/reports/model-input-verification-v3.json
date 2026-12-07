@@ -1,0 +1,37 @@
+{
+  "7": {
+    "rows_reproduced": 19960,
+    "maximum_absolute_difference": 0.0,
+    "feature_file_hash_verified": true,
+    "artifact_hash_verified_before_loading": true,
+    "legacy_ipc_serialization_hash": "Not canonical across Parquet roundtrip; immutable file hash and numerical predictions verified"
+  },
+  "30": {
+    "rows_reproduced": 19500,
+    "maximum_absolute_difference": 0.0,
+    "feature_file_hash_verified": true,
+    "artifact_hash_verified_before_loading": true,
+    "legacy_ipc_serialization_hash": "Not canonical across Parquet roundtrip; immutable file hash and numerical predictions verified"
+  },
+  "90": {
+    "rows_reproduced": 18300,
+    "maximum_absolute_difference": 0.0,
+    "feature_file_hash_verified": true,
+    "artifact_hash_verified_before_loading": true,
+    "legacy_ipc_serialization_hash": "Not canonical across Parquet roundtrip; immutable file hash and numerical predictions verified"
+  },
+  "180": {
+    "rows_reproduced": 16500,
+    "maximum_absolute_difference": 0.0,
+    "feature_file_hash_verified": true,
+    "artifact_hash_verified_before_loading": true,
+    "legacy_ipc_serialization_hash": "Not canonical across Parquet roundtrip; immutable file hash and numerical predictions verified"
+  },
+  "252": {
+    "rows_reproduced": 15060,
+    "maximum_absolute_difference": 0.0,
+    "feature_file_hash_verified": true,
+    "artifact_hash_verified_before_loading": true,
+    "legacy_ipc_serialization_hash": "Not canonical across Parquet roundtrip; immutable file hash and numerical predictions verified"
+  }
+}

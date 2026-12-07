@@ -128,7 +128,9 @@ def collect_statements(settings: Settings, symbols: list[str]) -> dict[str, Any]
             facts = normalize_statements(payload, symbol, observed, rows, bank=bank)
             if "statements" in prior and (prior["statements"] / f"{symbol}.parquet").exists():
                 old_facts = pl.read_parquet(prior["statements"] / f"{symbol}.parquet")
-                if bank:
+                if bank and "RevenuesNetOfInterestExpense" in payload.get("facts", {}).get(
+                    "us-gaap", {}
+                ):
                     old_facts = old_facts.with_columns(
                         pl.when(
                             (pl.col("metric") == "revenue")
