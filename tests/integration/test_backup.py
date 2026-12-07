@@ -4,7 +4,7 @@ import json
 import os
 import subprocess
 import time
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 from uuid import uuid4
@@ -18,7 +18,13 @@ from equity.core.config import Settings
 from equity.data.storage import atomic_json
 from equity.domain.ledger import Transaction, replay
 from equity.services.backup import backup, docker_command, fingerprint, restore
-from equity.services.db import make_engine, sessions_for
+from equity.services.db import (
+    PortfolioSignalState,
+    ShadowPrediction,
+    ShadowSettlement,
+    make_engine,
+    sessions_for,
+)
 from equity.services.portfolio import append_transaction, create_portfolio, transactions
 
 pytestmark = pytest.mark.postgres
@@ -68,6 +74,45 @@ def test_actual_encrypted_backup_and_isolated_restore(tmp_path):
                     "synthetic-backup-owner",
                     Transaction(occurred_at=datetime(2020, 1, index + 1, tzinfo=UTC), **payload),
                 )
+            prediction_id = str(uuid4())
+            stamp = datetime(2020, 1, 1, tzinfo=UTC)
+            session.add(
+                ShadowPrediction(
+                    id=prediction_id,
+                    batch_id=str(uuid4()),
+                    symbol="SYN",
+                    horizon=7,
+                    generated_at=stamp,
+                    entry_session=date(2020, 1, 2),
+                    exit_session=date(2020, 1, 13),
+                    status="available",
+                    record={
+                        "synthetic": True,
+                        "approved": False,
+                        "action": "WAIT",
+                        "reason": "synthetic backup fixture",
+                    },
+                )
+            )
+            session.flush()
+            session.add(
+                ShadowSettlement(
+                    id=str(uuid4()),
+                    prediction_id=prediction_id,
+                    bars_snapshot="a" * 32,
+                    evaluated_at=datetime(2020, 1, 14, tzinfo=UTC),
+                    outcome={"synthetic": True, "future_return": 0.0},
+                )
+            )
+            session.add(
+                PortfolioSignalState(
+                    portfolio_id=pid,
+                    symbol="SYN",
+                    action="WAIT",
+                    source_version="synthetic-v3",
+                    observed_at=stamp,
+                )
+            )
         with factory() as session:
             original = replay(transactions(session, pid), {"SYN": Decimal("61.25")})
         engine.dispose()

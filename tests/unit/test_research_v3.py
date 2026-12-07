@@ -160,6 +160,13 @@ def test_narrative_semantics_do_not_make_unreviewed_truth_or_completed_acquisiti
     )
     by = {r["event_type"]: r for r in rows}
     assert by["acquisition"]["stage"] == "proposed"
+    completed = classify_document(
+        "Synthetic Corp completed its acquisition of a firm.",
+        "SYN",
+        "https://www.sec.gov/example",
+        "c" * 64,
+    )
+    assert completed[0]["stage"] == "completed"
     assert "executive_appointment" in by and "guidance_withdrawal" in by
     assert all(r["narrative_human_reviewed"] is False and r["severity"] is None for r in rows)
     assert (

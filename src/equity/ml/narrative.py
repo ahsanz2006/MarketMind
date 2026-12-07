@@ -32,11 +32,11 @@ def classify_document(
         start, end = max(0, match.start() - 80), min(len(normalized), match.end() + 80)
         sentence = normalized[start:end]
         uncertain = bool(re.search(r"\b(not|denies|rumou?r|may|might|could|if)\b", sentence, re.I))
-        stage = (
-            "proposed"
-            if label == "acquisition" and re.search(r"agreement|agreed", match.group(), re.I)
-            else "announcement"
-        )
+        stage = "announcement"
+        if label == "acquisition":
+            stage = (
+                "proposed" if re.search(r"agreement|agreed", match.group(), re.I) else "completed"
+            )
         result.append(
             {
                 "candidate_id": hashlib.sha256(
