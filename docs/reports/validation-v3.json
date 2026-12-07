@@ -8,7 +8,7 @@
   "mypy": "passed 78 source files",
   "compileall": "passed src tests scripts migrations",
   "openapi_export": "passed; regenerated contracts/openapi.json",
-  "configured_secret_contact_scan": "passed across 259 publishable files before this receipt; no general secret-audit guarantee",
+  "configured_secret_contact_scan": "Passed again before documentation receipt commit; no general secret-audit guarantee",
   "full_pytest": {
     "passed": 126,
     "skipped": 1,
@@ -19,8 +19,8 @@
   },
   "subsequent_targeted_pytest": {
     "passed": 8,
-    "seconds": 1.11,
-    "reason": "Final cached-vintage preservation adjustment"
+    "seconds": 1.62,
+    "reason": "Final acquisition-stage assertion; remote full suite additionally covers the final executable code"
   },
   "live_api_routes": 11,
   "combined_development_predictions_reproduced_exactly": true,
@@ -117,7 +117,18 @@
     }
   ],
   "remote_ci": {
-    "status": "pending new commit/push; no result claimed yet"
+    "status": "success",
+    "code_commit": "66e877f43f958d87fe49cd002f8b03ad791d7d59",
+    "run_id": 47759809095,
+    "url": "https://github.com/ahsanz2006/MarketMind/actions/runs/47759809095",
+    "core_passed": 126,
+    "core_skipped": 1,
+    "core_warning": 1,
+    "core_seconds": 22.88,
+    "optional_boosting_passed": 2,
+    "encrypted_restore_nonempty_shadow_tables": true,
+    "runtime_image_build": "passed",
+    "scope": "Code commit 66e877f; subsequent documentation receipt commit does not alter executable code"
   },
   "limitations": [
     "No repeat of prior ARM deployment audit",
